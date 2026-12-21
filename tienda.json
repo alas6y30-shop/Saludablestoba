@@ -11,11 +11,9 @@
       "imagenes": [
         "img/kit-momentos.webp",
         "img/kit-momentos-2.webp",
-        "img/caja.webp",
-        "img/caja-2.webp",
-        "img/chocolate.webp",
-        "img/canela-2.webp",
-        "img/rodajas-2.webp",
+        "img/tile-momentos.webp",
+        "img/tile-infusiones.webp",
+        "img/macro-jamaica.webp",
         "img/infusor.webp"
       ],
       "contenido": [
@@ -51,11 +49,11 @@
       "imagenes": [
         "img/kit-bano.webp",
         "img/kit-bano-2.webp",
+        "img/tile-bano.webp",
         "img/guante.webp",
         "img/banda-2.webp",
         "img/redondo.webp",
-        "img/toalla-2.webp",
-        "img/bolsa.webp"
+        "img/toalla-2.webp"
       ],
       "contenido": [
         {
