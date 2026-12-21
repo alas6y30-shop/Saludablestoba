@@ -103,7 +103,7 @@ details p{margin:8px 0 0;color:var(--mut)}
   </div>
  </div>
 </header>
-<div class="trust"><div class="w" style="display:flex;flex-wrap:wrap;gap:10px 26px"><span>✓ Directo de la productora</span><span>✓ Pedido por WhatsApp</span><span id="pagos">✓ Pago por Nequi, transferencia o contra entrega</span></div></div>
+<div class="trust"><div class="w" style="display:flex;flex-wrap:wrap;gap:10px 26px"><span>✓ Directo de la productora</span><span>✓ Pedido por WhatsApp</span><span id="pagos">✓ Pago en línea, Nequi, transferencia o contra entrega</span></div></div>
 
 <main class="w">
  <h2 id="productos">Productos</h2>
@@ -120,9 +120,11 @@ details p{margin:8px 0 0;color:var(--mut)}
  </div>
 
  <h2 id="datos">Sus datos de entrega</h2>
- <p class="note" id="aviso" hidden>Escriba su nombre y dirección y marque la autorización de datos para enviar el pedido.</p>
+ <p class="note" id="aviso" hidden>Escriba su nombre, celular, ciudad y dirección, y marque la autorización de datos para enviar el pedido.</p>
  <form id="f">
   <label>Nombre<input id="nom" autocomplete="name"></label>
+  <label>Celular<input id="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
+  <label>Correo (para el recibo del pago)<input id="mail" type="email" autocomplete="email"></label>
   <label>Ciudad<input id="ciu" autocomplete="address-level2"></label>
   <label>Dirección<input id="dir" autocomplete="street-address"></label>
   <label>Forma de pago<select id="pag"><option>Nequi</option><option>Transferencia</option><option>Contra entrega</option></select></label>
@@ -161,58 +163,65 @@ details p{margin:8px 0 0;color:var(--mut)}
 
 <script>
 {
-// ====== EDITE AQUÍ ======
-const WHATSAPP = ''; // número con indicativo, sin + ni espacios. Ej: 573001234567
-const PRODUCTOS = [
- {n:'Miel de abejas pura', p:'Frasco 500 g', v:28000, img:''},
- {n:'Café orgánico tostado', p:'Bolsa 500 g', v:32000, img:''},
- {n:'Panela orgánica', p:'Bloque 1 kg', v:9000, img:''},
-];
-const OFERTA = ''; // Ej: 'Envío gratis en su primera compra desde $80.000'. Vacío = no se muestra.
-const OPINIONES = []; // Solo opiniones reales de clientes: {t:'texto', n:'Nombre, Ciudad'}
-// Cada producto puede llevar c:'Categoría' y tags:['Sin azúcar','Orgánico'] (solo si es cierto)
-// ========================
+// Toda la configuración (productos, precios, WhatsApp, envío, Wompi) está en tienda.json
 const $=i=>document.getElementById(i);
-const cop=v=>'$'+v.toLocaleString('es-CO');
+const cop=v=>'$'+Number(v).toLocaleString('es-CO');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const q=PRODUCTOS.map(()=>0);
-$('grid').innerHTML=PRODUCTOS.map((x,i)=>`<article class="card" data-c="${esc(x.c||'')}"><div class="ph">${x.img?`<img src="${esc(x.img)}" alt="${esc(x.n)}">`:`<b>${esc(x.n[0])}</b>`}</div><div class="cb"><h3>${esc(x.n)}</h3><small>${esc(x.p)}</small>${(x.tags||[]).length?`<div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<span class="pr">${cop(x.v)}</span><button class="add" data-i="${i}" data-d="1">Agregar al pedido</button><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Quitar ${esc(x.n)}">−</button><output id="q${i}">0</output><button data-i="${i}" data-d="1" aria-label="Agregar ${esc(x.n)}">+</button></div></div></article>`).join('');
 const ev=(p,t)=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t||p,event:true})}catch(e){}};
 const once={};const ev1=(p,t)=>{if(!once[p]){once[p]=1;ev(p,t)}};
-if(OFERTA){$('oferta').textContent=OFERTA;$('oferta').hidden=false}
-if(OPINIONES.length){$('tst').innerHTML=OPINIONES.map(o=>`<blockquote>“${esc(o.t)}”<cite>${esc(o.n)}</cite></blockquote>`).join('');$('opiniones').hidden=false}
-const cats=[...new Set(PRODUCTOS.map(x=>x.c).filter(Boolean))];
-if(cats.length>1){$('chips').innerHTML=['Todos',...cats].map((c,i)=>`<button aria-pressed="${i==0}" data-c="${i?esc(c):''}">${esc(c)}</button>`).join('');$('chips').hidden=false;
- $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));document.querySelectorAll('.card').forEach(c=>c.hidden=!!b.dataset.c&&c.dataset.c!==b.dataset.c);ev1('toba-filtro','Usó filtro')})}
-$('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hola Tobá, tengo una pregunta sobre sus productos.');
-$('wa').addEventListener('click',()=>ev('toba-pregunta-whatsapp','Pregunta por WhatsApp'));
-let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1600)};
-// Medición de atención: una visita "atendida" es la que interactúa, baja a la mitad o se queda 30 s
 const eng=()=>ev1('toba-atendida','Visita atendida');
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1800)};
 setTimeout(()=>{if(!document.hidden){ev1('toba-30s','Se quedó 30 s');eng()}},30000);
 addEventListener('scroll',()=>{const f=(scrollY+innerHeight)/document.documentElement.scrollHeight;if(f>.5){ev1('toba-scroll-50','Bajó a la mitad');eng()}if(f>.95)ev1('toba-scroll-fin','Llegó al final')},{passive:true});
-if(WHATSAPP)$('wtxt').textContent='Pedidos por WhatsApp: +'+WHATSAPP;
-function msg(){
- const l=PRODUCTOS.map((x,i)=>q[i]?`• ${q[i]} x ${x.n} (${x.p}) = ${cop(q[i]*x.v)}`:'').filter(Boolean);
- const t=PRODUCTOS.reduce((s,x,i)=>s+q[i]*x.v,0);
- return `Hola Tobá, quiero hacer este pedido:\n${l.join('\n')}\nSubtotal: ${cop(t)} (sin envío)\n\nNombre: ${$('nom').value}\nCiudad: ${$('ciu').value}\nDirección: ${$('dir').value}\nPago: ${$('pag').value}`;
-}
-function draw(){
- const n=q.reduce((a,b)=>a+b,0),t=PRODUCTOS.reduce((s,x,i)=>s+q[i]*x.v,0);
- q.forEach((v,i)=>$('q'+i).textContent=v);
- $('items').textContent=n+(n==1?' producto':' productos');
- $('total').textContent=cop(t);
- $('bar').classList.toggle('on',n>0);
- $('go').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg());
- $('go').dataset.ok=$('acepto').checked?'1':'';
-}
-$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,q[i]+ +b.dataset.d);draw();if(+b.dataset.d>0){toast('Agregado: '+PRODUCTOS[i].n);ev1('toba-agrego','Agregó producto');eng()}});
-$('f').addEventListener('input',draw);
-$('go').addEventListener('click',e=>{if(!$('acepto').checked||!$('nom').value.trim()||!$('dir').value.trim()){e.preventDefault();$('datos').scrollIntoView({behavior:'smooth'});$('aviso').hidden=false}});
-$('f').addEventListener('change',draw);
-$('go').addEventListener('click',()=>{if($('go').dataset.ok&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'toba-pedido-whatsapp',title:'Tobá pedido WhatsApp',event:true})});
 $('f').addEventListener('submit',e=>e.preventDefault());
-draw();
+
+fetch('tienda.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>{$('grid').textContent='No pudimos cargar los productos. Recargue la página o escríbanos por WhatsApp.'});
+
+function start(C){
+ const P=C.productos||[], WA=String(C.whatsapp||''), ENV=C.envio_fijo, ONLINE=!!C.wompi_url&&typeof ENV==='number';
+ const q=P.map(()=>0);
+ $('grid').innerHTML=P.map((x,i)=>`<article class="card" data-c="${esc(x.c||'')}"><div class="ph">${x.img?`<img src="${esc(x.img)}" alt="${esc(x.n)}" loading="lazy">`:`<b>${esc(x.n[0])}</b>`}</div><div class="cb"><h3>${esc(x.n)}</h3><small>${esc(x.p)}</small>${(x.tags||[]).length?`<div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<span class="pr">${cop(x.v)}</span><button class="add" data-i="${i}" data-d="1">Agregar al pedido</button><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Quitar ${esc(x.n)}">−</button><output id="q${i}">0</output><button data-i="${i}" data-d="1" aria-label="Agregar ${esc(x.n)}">+</button></div></div></article>`).join('');
+ if(C.oferta){$('oferta').textContent=C.oferta;$('oferta').hidden=false}
+ if((C.opiniones||[]).length){$('tst').innerHTML=C.opiniones.map(o=>`<blockquote>“${esc(o.t)}”<cite>${esc(o.n)}</cite></blockquote>`).join('');$('opiniones').hidden=false}
+ const cats=[...new Set(P.map(x=>x.c).filter(Boolean))];
+ if(cats.length>1){$('chips').innerHTML=['Todos',...cats].map((c,i)=>`<button aria-pressed="${i==0}" data-c="${i?esc(c):''}">${esc(c)}</button>`).join('');$('chips').hidden=false;
+  $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));document.querySelectorAll('.card').forEach(c=>c.hidden=!!b.dataset.c&&c.dataset.c!==b.dataset.c);ev1('toba-filtro','Usó filtro')})}
+ if(ONLINE){const o=document.createElement('option');o.value='wompi';o.textContent='Pagar en línea ahora (tarjeta, PSE, Nequi, Bancolombia)';$('pag').prepend(o);$('pag').value='wompi'}
+ $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola Tobá, tengo una pregunta sobre sus productos.');
+ $('wa').addEventListener('click',()=>ev('toba-pregunta-whatsapp','Pregunta por WhatsApp'));
+ if(WA)$('wtxt').textContent='Pedidos por WhatsApp: +'+WA;
+ const sub=()=>P.reduce((s,x,i)=>s+q[i]*x.v,0);
+ const online=()=>ONLINE&&$('pag').value==='wompi';
+ function msg(){
+  const l=P.map((x,i)=>q[i]?`• ${q[i]} x ${x.n} (${x.p}) = ${cop(q[i]*x.v)}`:'').filter(Boolean);
+  return `Hola Tobá, quiero hacer este pedido:\n${l.join('\n')}\nSubtotal: ${cop(sub())} (sin envío)\n\nNombre: ${$('nom').value}\nCelular: ${$('tel').value}\nCiudad: ${$('ciu').value}\nDirección: ${$('dir').value}\nPago: ${$('pag').selectedOptions[0].textContent}`;
+ }
+ function draw(){
+  const n=q.reduce((a,b)=>a+b,0),t=sub();
+  q.forEach((v,i)=>$('q'+i).textContent=v);
+  $('items').textContent=n+(n==1?' producto':' productos');
+  $('total').textContent=online()?cop(t+ENV)+' con envío':cop(t);
+  $('bar').classList.toggle('on',n>0);
+  $('go').textContent=online()?'Pagar en línea':'Pedir por WhatsApp';
+  $('go').href=online()?'#datos':'https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
+ }
+ $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,q[i]+ +b.dataset.d);draw();if(+b.dataset.d>0){toast('Agregado: '+P[i].n);ev1('toba-agrego','Agregó producto');eng()}});
+ $('f').addEventListener('input',draw);$('f').addEventListener('change',draw);
+ let busy=false;
+ $('go').addEventListener('click',async e=>{
+  const need=['nom','tel','ciu','dir'].filter(i=>!$(i).value.trim());
+  if(!$('acepto').checked||need.length){e.preventDefault();$('aviso').hidden=false;$('datos').scrollIntoView({behavior:'smooth'});return}
+  if(!online()){ev('toba-pedido-whatsapp','Pedido por WhatsApp');return}
+  e.preventDefault();if(busy)return;busy=true;$('go').textContent='Preparando el pago…';
+  ev('toba-pago-wompi','Fue a pagar con Wompi');
+  const items=P.map((x,i)=>q[i]?x.id+':'+q[i]:'').filter(Boolean).join(',');
+  const u=new URL(C.wompi_url);
+  for(const [k,v] of Object.entries({items,nombre:$('nom').value,tel:$('tel').value,correo:$('mail').value,ciudad:$('ciu').value,dir:$('dir').value}))u.searchParams.set(k,v.trim());
+  try{const r=await (await fetch(u)).json();if(!r.url)throw new Error(r.error||'sin url');location.href=r.url}
+  catch(err){busy=false;draw();toast('No pudimos abrir el pago. Intente de nuevo o pida por WhatsApp.')}
+ });
+ draw();
+}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gracias por su compra · Tobá</title>
+<meta name="robots" content="noindex">
+<script>window.goatcounter={path:function(p){return "/toba"+p}}</script>
+<script data-goatcounter="https://celularsincuento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f4f4f4;color:#111;font:17px/1.55 Outfit,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}
+main{background:#fff;border-radius:20px;padding:32px;max-width:520px;width:100%;text-align:center}
+h1{font-weight:600;font-size:32px;line-height:1.1;margin:12px 0}
+.ok{color:#24594c}.bad{color:#b3261e}
+a.btn{display:inline-flex;min-height:46px;align-items:center;padding:0 22px;border-radius:999px;background:#4c9a3c;color:#fff;text-decoration:none;font-weight:600;margin-top:12px}
+small{color:#4b5753}
+</style></head><body><main>
+<svg viewBox="0 0 205 70" height="44" aria-label="Tobá"><circle cx="13" cy="22" r="11" fill="#4c9a3c"/><line x1="46" y1="14" x2="22" y2="56" stroke="#24594c" stroke-width="18" stroke-linecap="round"/><text x="72" y="56" font-family="Outfit,sans-serif" font-weight="600" font-size="58">Tobá</text></svg>
+<h1 id="t">Estamos revisando su pago</h1>
+<p id="d">En unos minutos le escribimos por WhatsApp para confirmar su pedido y la fecha de entrega.</p>
+<p><small id="r"></small></p>
+<a class="btn" href="./">Volver a la tienda</a>
+</main>
+<script>
+{
+const id=new URLSearchParams(location.search).get('id');
+if(id){document.getElementById('r').textContent='Número de transacción: '+id;
+ fetch('https://production.wompi.co/v1/transactions/'+encodeURIComponent(id)).then(r=>r.json()).then(j=>{
+  const s=j&&j.data&&j.data.status,t=document.getElementById('t'),d=document.getElementById('d');
+  if(s==='APPROVED'){t.textContent='¡Pago aprobado, gracias!';t.className='ok';d.textContent='Ya recibimos su pedido. Le escribimos por WhatsApp con la fecha de despacho y el número de guía.';try{goatcounter.count({path:'toba-pago-aprobado',title:'Pago aprobado',event:true})}catch(e){}}
+  else if(s==='DECLINED'||s==='ERROR'||s==='VOIDED'){t.textContent='El pago no se completó';t.className='bad';d.textContent='No se hizo ningún cobro. Puede intentar de nuevo desde la tienda o pedir por WhatsApp.'}
+ }).catch(()=>{});
+}
+}
+</script>
+</body></html>

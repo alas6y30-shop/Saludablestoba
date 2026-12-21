@@ -1,0 +1,12 @@
+{
+  "whatsapp": "",
+  "envio_fijo": null,
+  "wompi_url": "",
+  "oferta": "",
+  "opiniones": [],
+  "productos": [
+    {"id": "miel-500", "n": "Miel de abejas pura", "p": "Frasco 500 g", "v": 28000, "img": "", "c": "", "tags": []},
+    {"id": "cafe-500", "n": "Café orgánico tostado", "p": "Bolsa 500 g", "v": 32000, "img": "", "c": "", "tags": []},
+    {"id": "panela-1k", "n": "Panela orgánica", "p": "Bloque 1 kg", "v": 9000, "img": "", "c": "", "tags": []}
+  ]
+}
