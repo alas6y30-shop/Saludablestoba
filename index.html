@@ -16,8 +16,8 @@
 <script data-goatcounter="https://celularsincuento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.webp" media="(min-width:761px)">
-<link rel="preload" as="image" href="img/hero-m.webp" media="(max-width:760px)">
+<link rel="preload" as="image" href="img/hero.webp?v=4" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/hero-m.webp?v=4" media="(max-width:760px)">
 <style>
 :root{--g:#24594c;--g2:#1d4a3f;--lg:#4c9a3c;--red:#a8283c;--ink:#1a1f1c;--mut:#66756d;--paper:#f7f5f1;--line:#e6e3dc;--h:Montserrat,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -51,16 +51,14 @@ header.top .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 .ico svg{width:24px;height:24px}
 @media(max-width:900px){.nav{display:none}header.top .w{grid-template-columns:1fr auto}}
 /* hero */
-.hero{position:relative;min-height:min(78vh,46vw,720px);display:flex;align-items:center;background:#efe9df}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero{position:relative;display:flex;flex-direction:column;background:#fff}
+.hero picture,.hero picture img{display:block;width:100%;height:auto;aspect-ratio:2986/1280;object-fit:cover}
 .hero .w{position:relative;width:100%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,241,232,.82) 0%,rgba(247,241,232,.55) 30%,rgba(247,241,232,0) 46%);pointer-events:none}
-.hero .w{z-index:1}
-.hero .box{max-width:min(460px,36vw);padding:40px 0}
+.hero .box{max-width:820px;margin:0 auto;text-align:center;padding:40px 0 44px}
 .kick{font:600 12px var(--h);letter-spacing:.22em;text-transform:uppercase;color:var(--lg);margin:0 0 16px}
 .hero h1{font-weight:700;font-size:clamp(34px,4.4vw,56px);line-height:1.08;letter-spacing:-.01em}
 .hero p.l{font-size:clamp(17px,1.5vw,19px);color:#46524b;margin:18px 0 30px}
-@media(max-width:1100px){.hero{min-height:auto;flex-direction:column-reverse;align-items:stretch;background:#fff}.hero picture,.hero picture img{position:static;height:auto;aspect-ratio:2400/1100}.hero .box{padding:34px 0 38px;max-width:640px}.hero::after{display:none}}
+@media(max-width:1100px){.hero{flex-direction:column-reverse}.hero .box{padding:34px 0 38px;max-width:640px;text-align:left;margin:0}}
 @media(max-width:760px){.hero picture,.hero picture img{aspect-ratio:4/5}.hero h1{font-size:32px}.hero .box{padding-top:30px}}
 /* marquee */
 .mq{background:var(--g);color:#fff;overflow:hidden;white-space:nowrap}
@@ -171,7 +169,7 @@ footer .brand .wm{fill:#fff}
 </div></header>
 
 <header class="hero">
- <picture><source media="(max-width:760px)" srcset="img/hero-m.webp"><img src="img/hero.webp" width="2400" height="1100" alt="Caja Momentos Tobá abierta con cacao, infusiones e infusor, junto a estropajos vegetales y bolsa de tela sobre una mesa de madera"></picture>
+ <picture><source media="(max-width:760px)" srcset="img/hero-m.webp?v=4"><img src="img/hero.webp?v=4" width="2400" height="1029" alt="Caja Momentos Tobá con cacao, infusión de jamaica triturada, infusor y pocillo, junto al Kit Baño con estropajos vegetales y bolsa de tela"></picture>
  <div class="w"><div class="box">
   <p class="kick">Aumenta tu bienestar</p>
   <h1>Productos naturales y saludables, directo a su casa</h1>
