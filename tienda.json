@@ -8,12 +8,37 @@
       "precio": null,
       "wompi_link": "",
       "medidas": "Caja de madera de 15 × 15 × 8 cm",
-      "imagenes": ["img/kit-momentos.webp", "img/caja.webp", "img/chocolate.webp", "img/canela.webp", "img/rodajas.webp", "img/infusor.webp"],
+      "imagenes": [
+        "img/kit-momentos.webp",
+        "img/kit-momentos-2.webp",
+        "img/caja.webp",
+        "img/caja-2.webp",
+        "img/chocolate.webp",
+        "img/canela-2.webp",
+        "img/rodajas-2.webp",
+        "img/infusor.webp"
+      ],
       "contenido": [
-        {"img": "img/chocolate.webp", "t": "Cacao al 70% con flor de jamaica", "d": "Un chocolate amargo y dulce a la vez."},
-        {"img": "img/canela.webp", "t": "3 infusiones para distintos momentos", "d": "Jamaica con canela de Ceilán, con clavos de olor y con anís estrellado."},
-        {"img": "img/rodajas.webp", "t": "3 infusiones frutales", "d": "Rodajas de naranja deshidratada con flor de jamaica, anís y clavos."},
-        {"img": "img/infusor.webp", "t": "Infusor de acero", "d": "Para preparar las infusiones en la taza."}
+        {
+          "img": "img/chocolate.webp",
+          "t": "Cacao al 70% con flor de jamaica",
+          "d": "Un chocolate amargo y dulce a la vez."
+        },
+        {
+          "img": "img/canela.webp",
+          "t": "3 infusiones para distintos momentos",
+          "d": "Jamaica con canela de Ceilán, con clavos de olor y con anís estrellado."
+        },
+        {
+          "img": "img/rodajas.webp",
+          "t": "3 infusiones frutales",
+          "d": "Rodajas de naranja deshidratada con flor de jamaica, anís y clavos."
+        },
+        {
+          "img": "img/infusor.webp",
+          "t": "Infusor de acero",
+          "d": "Para preparar las infusiones en la taza."
+        }
       ]
     },
     {
@@ -23,12 +48,36 @@
       "precio": null,
       "wompi_link": "",
       "medidas": "Bolsa de tela de 23 × 26 cm",
-      "imagenes": ["img/kit-bano.webp", "img/guante.webp", "img/banda.webp", "img/redondo.webp", "img/toalla.webp", "img/bolsa.webp"],
+      "imagenes": [
+        "img/kit-bano.webp",
+        "img/kit-bano-2.webp",
+        "img/guante.webp",
+        "img/banda-2.webp",
+        "img/redondo.webp",
+        "img/toalla-2.webp",
+        "img/bolsa.webp"
+      ],
       "contenido": [
-        {"img": "img/guante.webp", "t": "Estropajo tipo guante", "d": "Se ajusta a la mano para exfoliar el cuerpo."},
-        {"img": "img/banda.webp", "t": "Banda para la espalda", "d": "Larga, para llegar a donde la mano no alcanza."},
-        {"img": "img/redondo.webp", "t": "Estropajo redondo", "d": "Con cordón para colgarlo y que seque rápido."},
-        {"img": "img/toalla.webp", "t": "Esponja con cara de toalla", "d": "Un lado de fibra vegetal y otro suave."}
+        {
+          "img": "img/guante.webp",
+          "t": "Estropajo tipo guante",
+          "d": "Se ajusta a la mano para exfoliar el cuerpo."
+        },
+        {
+          "img": "img/banda.webp",
+          "t": "Banda para la espalda",
+          "d": "Larga, para llegar a donde la mano no alcanza."
+        },
+        {
+          "img": "img/redondo.webp",
+          "t": "Estropajo redondo",
+          "d": "Con cordón para colgarlo y que seque rápido."
+        },
+        {
+          "img": "img/toalla.webp",
+          "t": "Esponja con cara de toalla",
+          "d": "Un lado de fibra vegetal y otro suave."
+        }
       ],
       "nota": "Se pueden personalizar. Escríbanos para pedidos especiales."
     }
