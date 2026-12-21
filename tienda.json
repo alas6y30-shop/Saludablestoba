@@ -5,7 +5,7 @@
    "id": "momentos",
    "nombre": "Caja Momentos Tobá",
    "lema": "Una caja de madera para regalar una pausa: cacao, infusiones de jamaica y todo para prepararlas.",
-   "precio": null,
+   "precio": 89900,
    "wompi_link": "",
    "medidas": "Caja de madera de 15 × 15 × 8 cm",
    "imagenes": [
@@ -44,7 +44,7 @@
    "id": "bano",
    "nombre": "Kit Baño Natural Tobá",
    "lema": "Estropajos de esponja vegetal para el cuidado del cuerpo, compostables. El kit trae 5 de estas 7 piezas.",
-   "precio": null,
+   "precio": 69900,
    "wompi_link": "",
    "medidas": "Bolsa de tela de 23 × 26 cm",
    "imagenes": [
@@ -103,5 +103,6 @@
    ],
    "nota": "Se pueden personalizar. Escríbanos para pedidos especiales."
   }
- ]
+ ],
+ "entrega": "Domicilio incluido en Bogotá. Pida hasta el martes 23 de diciembre a las 6 pm y le entregamos el 24 en la mañana."
 }
