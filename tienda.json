@@ -6,7 +6,7 @@
    "nombre": "Caja Momentos Tobá",
    "lema": "Una caja de madera para regalar una pausa: cacao, infusiones de jamaica y todo para prepararlas.",
    "precio": 89900,
-   "wompi_link": "",
+   "wompi_link": "https://checkout.wompi.co/l/6Zxohu",
    "medidas": "Caja de madera de 15 × 15 × 8 cm",
    "imagenes": [
     "img/kit-momentos.webp",
@@ -29,7 +29,7 @@
      "d": "Trae 3 de estas 4 combinaciones: canela de Ceilán, clavos de olor, anís estrellado o la mezcla completa."
     },
     {
-     "img": "img/rodajas.webp",
+     "img": "img/infusion-frutal.webp",
      "t": "3 infusiones frutales",
      "d": "Rodajas de naranja deshidratada con flor de jamaica, anís y clavos."
     },
@@ -45,7 +45,7 @@
    "nombre": "Kit Baño Natural Tobá",
    "lema": "Estropajos de esponja vegetal para el cuidado del cuerpo, compostables. El kit trae 5 de estas 7 piezas.",
    "precio": 69900,
-   "wompi_link": "",
+   "wompi_link": "https://checkout.wompi.co/l/UpctJP",
    "medidas": "Bolsa de tela de 23 × 26 cm",
    "imagenes": [
     "img/kit-bano.webp",
