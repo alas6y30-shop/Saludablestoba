@@ -10,11 +10,8 @@
    "medidas": "Caja de madera de 15 × 15 × 8 cm",
    "imagenes": [
     "img/kit-momentos.webp",
-    "img/kit-momentos-3.webp",
-    "img/kit-momentos-2.webp",
+    "img/kit-momentos-2.webp?v=3",
     "img/tile-momentos.webp",
-    "img/tile-infusiones.webp",
-    "img/macro-jamaica.webp",
     "img/infusor.webp"
    ],
    "contenido": [
@@ -24,7 +21,7 @@
      "d": "Un chocolate amargo y dulce a la vez."
     },
     {
-     "img": "img/canela.webp",
+     "img": "img/canela.webp?v=3",
      "t": "3 infusiones de jamaica con especias",
      "d": "Trae 3 de estas 4 combinaciones: canela de Ceilán, clavos de olor, anís estrellado o la mezcla completa."
     },
