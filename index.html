@@ -159,6 +159,7 @@ footer .brand .wm{fill:#fff}
 .fade{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .fade.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mq .r{animation:none}.fade{opacity:1;transform:none;transition:none}.tile img,.card .ph img{transition:none}}
+.paynote{font-size:13px;color:#5b625e;margin:10px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -311,7 +312,7 @@ function start(C){
    <p class="price${k.precio?'':' soon'}">${k.precio?cop(k.precio):'Precio disponible muy pronto'}</p>
    <p class="ok">${check}Pago seguro con tarjeta, PSE o Nequi</p>
    <p class="ok">${check}${esc(k.medidas)}</p>${C.entrega?`<p class="ok">${check}${esc(C.entrega)}</p>`:''}
-   <div class="buy">${k.wompi_link?`<a class="btn p" data-buy="${esc(k.id)}" href="${esc(k.wompi_link)}" rel="noopener">Comprar ahora</a>`:`<a class="btn p" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero comprar el '+k.nombre+'.')}" rel="noopener">Quiero este kit</a>`}<a class="btn o" href="${wa('Hola Tobá, tengo una pregunta sobre el '+k.nombre+'.')}" rel="noopener">¿Dudas sobre este kit? Escríbanos</a></div>
+   <div class="buy">${k.wompi_link?`<a class="btn p" data-buy="${esc(k.id)}" href="${esc(k.wompi_link)}" rel="noopener">Comprar ahora</a>`:`<a class="btn p" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero comprar el '+k.nombre+'.')}" rel="noopener">Quiero este kit</a>`}<a class="btn o" href="${wa('Hola Tobá, tengo una pregunta sobre el '+k.nombre+'.')}" rel="noopener">¿Dudas sobre este kit? Escríbanos</a></div>${k.wompi_link?`<p class="paynote">Pago seguro con Wompi. En su extracto y en la pantalla de pago aparece a nombre de <b>Celular Seguro</b>, nuestra plataforma de pagos.</p>`:''}
    <p class="small">Descripción</p>
    <p class="lema">${esc(k.lema)}</p>
    <p class="small">Qué trae</p>
