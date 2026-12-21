@@ -1,12 +1,36 @@
 {
   "whatsapp": "",
-  "envio_fijo": null,
-  "wompi_url": "",
-  "oferta": "",
-  "opiniones": [],
-  "productos": [
-    {"id": "miel-500", "n": "Miel de abejas pura", "p": "Frasco 500 g", "v": 28000, "img": "", "c": "", "tags": []},
-    {"id": "cafe-500", "n": "Café orgánico tostado", "p": "Bolsa 500 g", "v": 32000, "img": "", "c": "", "tags": []},
-    {"id": "panela-1k", "n": "Panela orgánica", "p": "Bloque 1 kg", "v": 9000, "img": "", "c": "", "tags": []}
+  "kits": [
+    {
+      "id": "momentos",
+      "nombre": "Caja Momentos Tobá",
+      "lema": "Una caja de madera para regalar una pausa: cacao, infusiones de jamaica y todo para prepararlas.",
+      "precio": null,
+      "wompi_link": "",
+      "medidas": "Caja de madera de 15 × 15 × 8 cm",
+      "imagenes": ["img/kit-momentos.webp", "img/caja.webp", "img/chocolate.webp", "img/canela.webp", "img/rodajas.webp", "img/infusor.webp"],
+      "contenido": [
+        {"img": "img/chocolate.webp", "t": "Cacao al 70% con flor de jamaica", "d": "Un chocolate amargo y dulce a la vez."},
+        {"img": "img/canela.webp", "t": "3 infusiones para distintos momentos", "d": "Jamaica con canela de Ceilán, con clavos de olor y con anís estrellado."},
+        {"img": "img/rodajas.webp", "t": "3 infusiones frutales", "d": "Rodajas de naranja deshidratada con flor de jamaica, anís y clavos."},
+        {"img": "img/infusor.webp", "t": "Infusor de acero", "d": "Para preparar las infusiones en la taza."}
+      ]
+    },
+    {
+      "id": "bano",
+      "nombre": "Kit Baño Natural Tobá",
+      "lema": "Estropajos de esponja vegetal para el cuidado del cuerpo, compostables y en varias presentaciones.",
+      "precio": null,
+      "wompi_link": "",
+      "medidas": "Bolsa de tela de 23 × 26 cm",
+      "imagenes": ["img/kit-bano.webp", "img/guante.webp", "img/banda.webp", "img/redondo.webp", "img/toalla.webp", "img/bolsa.webp"],
+      "contenido": [
+        {"img": "img/guante.webp", "t": "Estropajo tipo guante", "d": "Se ajusta a la mano para exfoliar el cuerpo."},
+        {"img": "img/banda.webp", "t": "Banda para la espalda", "d": "Larga, para llegar a donde la mano no alcanza."},
+        {"img": "img/redondo.webp", "t": "Estropajo redondo", "d": "Con cordón para colgarlo y que seque rápido."},
+        {"img": "img/toalla.webp", "t": "Esponja con cara de toalla", "d": "Un lado de fibra vegetal y otro suave."}
+      ],
+      "nota": "Se pueden personalizar. Escríbanos para pedidos especiales."
+    }
   ]
 }
