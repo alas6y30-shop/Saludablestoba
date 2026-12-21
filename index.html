@@ -51,14 +51,14 @@ header.top .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 .ico svg{width:24px;height:24px}
 @media(max-width:900px){.nav{display:none}header.top .w{grid-template-columns:1fr auto}}
 /* hero */
-.hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:center;background:#efe9df}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero{position:relative;min-height:min(78vh,46vw,720px);display:flex;align-items:center;background:#efe9df}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
 .hero .w{position:relative;width:100%}
-.hero .box{max-width:520px;padding:40px 0}
+.hero .box{max-width:min(480px,40vw);padding:40px 0}
 .kick{font:600 12px var(--h);letter-spacing:.22em;text-transform:uppercase;color:var(--lg);margin:0 0 16px}
 .hero h1{font-weight:700;font-size:clamp(34px,4.4vw,56px);line-height:1.08;letter-spacing:-.01em}
 .hero p.l{font-size:clamp(17px,1.5vw,19px);color:#46524b;margin:18px 0 30px}
-@media(max-width:760px){.hero picture img{object-position:center bottom}.hero{min-height:auto;align-items:flex-start}.hero .box{padding:30px 0 400px;max-width:none}.hero h1{font-size:32px}}
+@media(max-width:760px){.hero picture img{object-position:center bottom}.hero .box{max-width:none}.hero{min-height:auto;align-items:flex-start}.hero .box{padding:30px 0 400px;max-width:none}.hero h1{font-size:32px}}
 /* marquee */
 .mq{background:var(--g);color:#fff;overflow:hidden;white-space:nowrap}
 .mq .r{display:inline-flex;animation:mq 38s linear infinite}
