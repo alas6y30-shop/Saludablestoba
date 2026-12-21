@@ -1,83 +1,106 @@
 {
-  "whatsapp": "",
-  "kits": [
+ "whatsapp": "",
+ "kits": [
+  {
+   "id": "momentos",
+   "nombre": "Caja Momentos Tobá",
+   "lema": "Una caja de madera para regalar una pausa: cacao, infusiones de jamaica y todo para prepararlas.",
+   "precio": null,
+   "wompi_link": "",
+   "medidas": "Caja de madera de 15 × 15 × 8 cm",
+   "imagenes": [
+    "img/kit-momentos.webp",
+    "img/kit-momentos-2.webp",
+    "img/tile-momentos.webp",
+    "img/tile-infusiones.webp",
+    "img/macro-jamaica.webp",
+    "img/infusor.webp"
+   ],
+   "contenido": [
     {
-      "id": "momentos",
-      "nombre": "Caja Momentos Tobá",
-      "lema": "Una caja de madera para regalar una pausa: cacao, infusiones de jamaica y todo para prepararlas.",
-      "precio": null,
-      "wompi_link": "",
-      "medidas": "Caja de madera de 15 × 15 × 8 cm",
-      "imagenes": [
-        "img/kit-momentos.webp",
-        "img/kit-momentos-2.webp",
-        "img/tile-momentos.webp",
-        "img/tile-infusiones.webp",
-        "img/macro-jamaica.webp",
-        "img/infusor.webp"
-      ],
-      "contenido": [
-        {
-          "img": "img/chocolate.webp",
-          "t": "Cacao al 70% con flor de jamaica",
-          "d": "Un chocolate amargo y dulce a la vez."
-        },
-        {
-          "img": "img/canela.webp",
-          "t": "3 infusiones de jamaica con especias",
-          "d": "Trae 3 de estas 4 combinaciones: canela de Ceilán, clavos de olor, anís estrellado o la mezcla completa."
-        },
-        {
-          "img": "img/rodajas.webp",
-          "t": "3 infusiones frutales",
-          "d": "Rodajas de naranja deshidratada con flor de jamaica, anís y clavos."
-        },
-        {
-          "img": "img/infusor.webp",
-          "t": "Infusor de acero",
-          "d": "Para preparar las infusiones en la taza."
-        }
-      ]
+     "img": "img/chocolate.webp",
+     "t": "Cacao al 70% con flor de jamaica",
+     "d": "Un chocolate amargo y dulce a la vez."
     },
     {
-      "id": "bano",
-      "nombre": "Kit Baño Natural Tobá",
-      "lema": "Estropajos de esponja vegetal para el cuidado del cuerpo, compostables y en varias presentaciones.",
-      "precio": null,
-      "wompi_link": "",
-      "medidas": "Bolsa de tela de 23 × 26 cm",
-      "imagenes": [
-        "img/kit-bano.webp",
-        "img/kit-bano-2.webp",
-        "img/tile-bano.webp",
-        "img/guante.webp",
-        "img/banda-2.webp",
-        "img/redondo.webp",
-        "img/toalla-2.webp"
-      ],
-      "contenido": [
-        {
-          "img": "img/guante.webp",
-          "t": "Estropajo tipo guante",
-          "d": "Se ajusta a la mano para exfoliar el cuerpo."
-        },
-        {
-          "img": "img/banda.webp",
-          "t": "Banda para la espalda",
-          "d": "Larga, para llegar a donde la mano no alcanza."
-        },
-        {
-          "img": "img/redondo.webp",
-          "t": "Estropajo redondo",
-          "d": "Con cordón para colgarlo y que seque rápido."
-        },
-        {
-          "img": "img/toalla.webp",
-          "t": "Esponja con cara de toalla",
-          "d": "Un lado de fibra vegetal y otro suave."
-        }
-      ],
-      "nota": "Se pueden personalizar. Escríbanos para pedidos especiales."
+     "img": "img/canela.webp",
+     "t": "3 infusiones de jamaica con especias",
+     "d": "Trae 3 de estas 4 combinaciones: canela de Ceilán, clavos de olor, anís estrellado o la mezcla completa."
+    },
+    {
+     "img": "img/rodajas.webp",
+     "t": "3 infusiones frutales",
+     "d": "Rodajas de naranja deshidratada con flor de jamaica, anís y clavos."
+    },
+    {
+     "img": "img/infusor.webp",
+     "t": "Infusor de acero",
+     "d": "Para preparar las infusiones en la taza."
     }
-  ]
+   ]
+  },
+  {
+   "id": "bano",
+   "nombre": "Kit Baño Natural Tobá",
+   "lema": "Estropajos de esponja vegetal para el cuidado del cuerpo, compostables. El kit trae 5 de estas 7 piezas.",
+   "precio": null,
+   "wompi_link": "",
+   "medidas": "Bolsa de tela de 23 × 26 cm",
+   "imagenes": [
+    "img/kit-bano.webp",
+    "img/kit-bano-2.webp",
+    "img/tile-bano.webp",
+    "img/p-oso.webp",
+    "img/p-corazon.webp",
+    "img/p-fe.webp",
+    "img/p-banda-corazon.webp",
+    "img/p-pie.webp",
+    "img/p-rodaja.webp",
+    "img/p-redondo.webp"
+   ],
+   "contenido": [
+    {
+     "img": "img/kit-bano.webp",
+     "t": "5 de estas 7 piezas",
+     "d": "Oso, corazón, esponja «FÉ», banda para la espalda, pie, rodaja de lufa y redondo."
+    },
+    {
+     "img": "img/p-oso.webp",
+     "t": "Oso",
+     "d": "Esponja vegetal en forma de oso."
+    },
+    {
+     "img": "img/p-corazon.webp",
+     "t": "Corazón",
+     "d": "Estropajo en forma de corazón, con cordón para colgar."
+    },
+    {
+     "img": "img/p-fe.webp",
+     "t": "Esponja «FÉ»",
+     "d": "Esponja con cara de tela bordada."
+    },
+    {
+     "img": "img/p-banda-corazon.webp",
+     "t": "Banda para la espalda",
+     "d": "Con agarraderas, para llegar a donde la mano no alcanza."
+    },
+    {
+     "img": "img/p-pie.webp",
+     "t": "Pie",
+     "d": "Estropajo en forma de pie, para los pies."
+    },
+    {
+     "img": "img/p-rodaja.webp",
+     "t": "Rodaja de lufa",
+     "d": "Rodaja natural de lufa con cordón."
+    },
+    {
+     "img": "img/p-redondo.webp",
+     "t": "Redondo",
+     "d": "Con cordón para colgarlo y que seque rápido."
+    }
+   ],
+   "nota": "Se pueden personalizar. Escríbanos para pedidos especiales."
+  }
+ ]
 }
