@@ -4,7 +4,7 @@
   {
    "id": "momentos",
    "nombre": "Caja Momentos Tobá",
-   "lema": "Una caja de madera para regalar una pausa: cacao, infusiones de jamaica y todo para prepararlas.",
+   "lema": "Una caja de madera para regalar una pausa: cacao, infusiones de jamaica y todo para prepararlas y servirlas.",
    "precio": 89900,
    "wompi_link": "https://checkout.wompi.co/l/6Zxohu",
    "medidas": "Caja de madera de 15 × 15 × 8 cm",
@@ -35,6 +35,11 @@
      "img": "img/infusor.webp",
      "t": "Infusor de acero",
      "d": "Para preparar las infusiones en la taza."
+    },
+    {
+     "img": "img/pocillo.webp",
+     "t": "Pocillo de vidrio con su plato",
+     "d": "Para servir su infusión recién preparada."
     }
    ]
   },
