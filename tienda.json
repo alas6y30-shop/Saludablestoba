@@ -97,12 +97,44 @@
    "nota": "Foto de referencia. El kit trae las piezas de la lista. Los estropajos de este kit vienen sin bordado."
   },
   {
+   "id": "ecologicos",
+   "nombre": "Estropajos ecológicos Tobá",
+   "precio": null,
+   "precio_texto": "$15.000 c/u",
+   "wompi_link": "",
+   "medidas": "Se venden por unidad",
+   "entrega": "Domicilio en Bogotá: le confirmamos el valor y la fecha de entrega por WhatsApp.",
+   "lema": "Estropajos de fibra natural para su rutina de baño. Elija la pieza que más le guste.",
+   "imagenes": [
+    "img/pz-esponja-corazon.webp"
+   ],
+   "titulo_lista": "Elija su pieza",
+   "contenido": [
+    {
+     "img": "img/pz-esponja-corazon.webp",
+     "t": "Corazón y otras figuras",
+     "p": 15000
+    },
+    {
+     "img": "",
+     "t": "Facial",
+     "p": 15000
+    },
+    {
+     "img": "",
+     "t": "Natural",
+     "p": 15000
+    }
+   ],
+   "nota": "Escríbanos por WhatsApp para elegir sus piezas y agendar la entrega."
+  },
+  {
    "id": "bordados",
-   "nombre": "Estropajos bordados personalizados",
-   "lema": "Estropajos con bordado a pedido, para regalar algo único. Escríbanos para elegir las piezas y el bordado.",
+   "nombre": "Estropajos personalizados Tobá",
+   "lema": "Estropajos bordados con un nombre, para regalar algo único.",
    "precio": null,
    "wompi_link": "",
-   "medidas": "Hechos a pedido",
+   "medidas": "Bordados con el nombre que usted elija",
    "imagenes": [
     "img/kit-bano-2.webp",
     "img/p-fe.webp",
@@ -110,17 +142,57 @@
    ],
    "contenido": [
     {
-     "img": "img/p-fe.webp",
-     "t": "Esponja bordada",
-     "d": "Con una palabra o un nombre."
+     "img": "",
+     "t": "Óvalo bordado",
+     "p": 15000
+    },
+    {
+     "img": "",
+     "t": "Guante bordado",
+     "p": 20000
     },
     {
      "img": "img/p-banda-corazon.webp",
-     "t": "Banda para la espalda bordada",
-     "d": "Con un corazón u otro diseño."
+     "t": "Espalda bordada",
+     "p": 20000
     }
    ],
-   "nota": "Escríbanos por WhatsApp para conocer precios y tiempos de entrega."
+   "nota": "Escríbanos por WhatsApp con el nombre que quiere bordar y le confirmamos el tiempo de entrega.",
+   "precio_texto": "Desde $15.000",
+   "entrega": "Domicilio en Bogotá: le confirmamos el valor y la fecha de entrega por WhatsApp.",
+   "titulo_lista": "Elija su pieza"
+  },
+  {
+   "id": "espuma",
+   "nombre": "Estropajos de espuma Tobá",
+   "precio": null,
+   "precio_texto": "Desde $10.000",
+   "wompi_link": "",
+   "medidas": "Se venden por unidad",
+   "entrega": "Domicilio en Bogotá: le confirmamos el valor y la fecha de entrega por WhatsApp.",
+   "lema": "Estropajos de espuma, suaves y listos para usar.",
+   "imagenes": [
+    "img/espuma.webp"
+   ],
+   "titulo_lista": "Elija su pieza",
+   "contenido": [
+    {
+     "img": "",
+     "t": "Óvalo",
+     "p": 10000
+    },
+    {
+     "img": "",
+     "t": "Guante",
+     "p": 15000
+    },
+    {
+     "img": "",
+     "t": "Espalda",
+     "p": 15000
+    }
+   ],
+   "nota": "Escríbanos por WhatsApp para elegir sus piezas y agendar la entrega."
   },
   {
    "id": "jamaica",
