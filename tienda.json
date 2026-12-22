@@ -105,6 +105,31 @@
     }
    ],
    "nota": "Se pueden personalizar. Escríbanos para pedidos especiales."
+  },
+  {
+   "id": "jamaica",
+   "nombre": "Flor de Jamaica Tobá",
+   "lema": "Flor de jamaica 100 % natural, lista para preparar en infusión caliente o en bebida fría. Prepárela a su gusto: sola, con canela o con naranja.",
+   "precio": null,
+   "wompi_link": "",
+   "medidas": "Dos presentaciones: bolsa o tarro kraft",
+   "imagenes": [
+    "img/jamaica-bolsa.webp",
+    "img/jamaica-tarro.webp"
+   ],
+   "contenido": [
+    {
+     "img": "img/jamaica-bolsa-mini.webp",
+     "t": "Bolsa",
+     "d": "Flor de jamaica 100 % natural en bolsa kraft con ventana."
+    },
+    {
+     "img": "img/jamaica-tarro-mini.webp",
+     "t": "Tarro kraft",
+     "d": "Flor de jamaica 100 % natural en tarro con tapa, ideal para regalar."
+    }
+   ],
+   "nota": "Escríbanos por WhatsApp para conocer precios y pedir la suya."
   }
  ],
  "entrega": "Domicilio incluido en Bogotá. Pida hasta el miércoles 23 de diciembre a las 6 pm y le entregamos el 24 en la mañana."

@@ -172,7 +172,7 @@ footer .brand .wm{fill:#fff}
 <div class="ann"><b>Llega antes de Navidad:</b> pida hasta el miércoles 23, 6 pm, y le entregamos el 24 en la mañana · <b>Domicilio incluido en Bogotá</b></div>
 <header class="top" id="top"><div class="w">
  <a class="brand" href="#" aria-label="Tobá, inicio"><svg viewBox="0 0 205 70"><circle cx="13" cy="22" r="11" fill="#4c9a3c"/><line x1="46" y1="14" x2="22" y2="56" stroke="#24594c" stroke-width="18" stroke-linecap="round"/><text class="wm" x="72" y="56" font-family="Outfit,sans-serif" font-weight="600" font-size="58" fill="#1a1f1c">Tobá</text></svg></a>
- <nav class="nav" aria-label="Principal"><a href="#kits">Kits</a><a href="#infusiones">Infusiones</a><a href="#bano">Baño natural</a><a href="#como">Cómo comprar</a><a href="#preguntas">Preguntas</a></nav>
+ <nav class="nav" aria-label="Principal"><a href="#kits">Kits</a><a href="#infusiones">Infusiones</a><a href="#bano">Baño natural</a><a href="#kit-jamaica">Jamaica</a><a href="#como">Cómo comprar</a><a href="#preguntas">Preguntas</a></nav>
  <div class="ico"><a id="waTop" href="#" aria-label="Escríbanos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1f1c" stroke-width="1.6"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2z"/><path d="M9 8.5c0 3 2.5 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2.4-1.8-2.8-2.8l.8-1-1-2z" fill="#1a1f1c" stroke="none"/></svg></a><a href="#kits" aria-label="Ver los kits"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1f1c" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a></div>
 </div></header>
 
@@ -206,8 +206,8 @@ footer .brand .wm{fill:#fff}
 </nav>
 
 <section id="kits"><div class="w">
- <h2 class="t fade">Nuestros kits</h2>
- <p class="sub fade">Cada kit llega empacado y listo para entregar. Elija el suyo, pague en línea y agendamos la entrega con usted.</p>
+ <h2 class="t fade">Nuestros productos</h2>
+ <p class="sub fade">Todo llega empacado y listo para entregar. Elija el suyo, pague en línea y agendamos la entrega con usted.</p>
  <div id="kitlist"></div>
 </div></section>
 
@@ -318,7 +318,7 @@ function start(C){
    <p class="price${k.precio?'':' soon'}">${k.precio?cop(k.precio):'Precio disponible muy pronto'}</p>
    <p class="ok">${check}Pago seguro con tarjeta, PSE o Nequi</p>
    <p class="ok">${check}${esc(k.medidas)}</p>${C.entrega?`<p class="ok">${check}${esc(C.entrega)}</p>`:''}
-   <div class="buy">${k.wompi_link?`<a class="btn p" data-buy="${esc(k.id)}" href="${esc(k.wompi_link)}" rel="noopener">Comprar ahora</a>`:`<a class="btn p" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero comprar el '+k.nombre+'.')}" rel="noopener">Quiero este kit</a>`}<a class="btn o" href="${wa('Hola Tobá, tengo una pregunta sobre el '+k.nombre+'.')}" rel="noopener">¿Dudas sobre este kit? Escríbanos</a></div>${k.wompi_link?`<p class="paynote">Pago seguro con Wompi. En su extracto y en la pantalla de pago aparece a nombre de <b>Celular Seguro</b>, nuestra plataforma de pagos.</p>`:''}
+   <div class="buy">${k.wompi_link?`<a class="btn p" data-buy="${esc(k.id)}" href="${esc(k.wompi_link)}" rel="noopener">Comprar ahora</a>`:`<a class="btn p" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero comprar: '+k.nombre+'.')}" rel="noopener">Pedir por WhatsApp</a>`}<a class="btn o" href="${wa('Hola Tobá, tengo una pregunta sobre: '+k.nombre+'.')}" rel="noopener">¿Tiene dudas? Escríbanos</a></div>${k.wompi_link?`<p class="paynote">Pago seguro con Wompi. En su extracto y en la pantalla de pago aparece a nombre de <b>Celular Seguro</b>, nuestra plataforma de pagos.</p>`:''}
    <p class="small">Descripción</p>
    <p class="lema">${esc(k.lema)}</p>
    <p class="small">Qué trae</p>
