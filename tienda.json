@@ -54,7 +54,7 @@
     "img/organico.webp?v=9",
     "img/real-guante.webp",
     "img/pz-estropajo-espalda.webp",
-    "img/real-corazon.webp",
+    "img/pz-esponja-corazon.webp",
     "img/real-pie.webp",
     "img/pz-disco-exfoliante.webp",
     "img/pz-esponja-rectangular.webp",
@@ -102,13 +102,13 @@
    "lema": "Estropajos de fibra natural para su rutina de baño. Elija la pieza que más le guste.",
    "imagenes": [
     "img/real-pie.webp",
-    "img/real-corazon.webp",
+    "img/pz-esponja-corazon.webp",
     "img/real-rodaja.webp"
    ],
    "titulo_lista": "Elija su pieza",
    "contenido": [
     {
-     "img": "img/real-corazon.webp",
+     "img": "img/pz-esponja-corazon.webp",
      "t": "Corazón y otras figuras",
      "p": 15000
     },
