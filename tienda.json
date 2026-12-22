@@ -45,66 +45,74 @@
   },
   {
    "id": "bano",
-   "nombre": "Kit Baño Natural Tobá",
-   "lema": "Estropajos de esponja vegetal para el cuidado del cuerpo, compostables. El kit trae 5 de estas 7 piezas.",
+   "nombre": "Kit Baño Orgánico Tobá",
+   "lema": "Paquete orgánico de estropajos para el baño, en bolsa de tela Tobá. Trae 6 estropajos y una esponja para la cocina de obsequio.",
    "precio": 69900,
    "wompi_link": "https://checkout.wompi.co/l/UpctJP",
    "medidas": "Bolsa de tela de 23 × 26 cm",
    "imagenes": [
-    "img/kit-bano.webp",
-    "img/kit-bano-2.webp",
-    "img/tile-bano.webp",
-    "img/p-oso.webp",
-    "img/p-corazon.webp",
-    "img/p-fe.webp",
-    "img/p-banda-corazon.webp",
-    "img/p-pie.webp",
-    "img/p-rodaja.webp",
-    "img/p-redondo.webp"
+    "img/organico.webp",
+    "img/tile-organico.webp"
    ],
    "contenido": [
     {
-     "img": "img/kit-bano.webp",
-     "t": "5 de estas 7 piezas",
-     "d": "Oso, corazón, esponja «FÉ», banda para la espalda, pie, rodaja de lufa y redondo."
+     "img": "",
+     "t": "1 guante",
+     "d": "Se ajusta a la mano."
     },
     {
-     "img": "img/p-oso.webp",
-     "t": "Oso",
-     "d": "Esponja vegetal en forma de oso."
+     "img": "",
+     "t": "1 estropajo para la espalda",
+     "d": "Largo, con agarraderas."
     },
     {
-     "img": "img/p-corazon.webp",
-     "t": "Corazón",
-     "d": "Estropajo en forma de corazón, con cordón para colgar."
+     "img": "",
+     "t": "1 estropajo ecológico"
     },
+    {
+     "img": "",
+     "t": "1 estropajo de espuma"
+    },
+    {
+     "img": "",
+     "t": "1 estropajo natural"
+    },
+    {
+     "img": "",
+     "t": "1 estropajo facial"
+    },
+    {
+     "img": "",
+     "t": "Obsequio: 1 esponja para la cocina"
+    }
+   ],
+   "nota": "Los estropajos de este kit vienen sin bordado. Para bordados, vea los estropajos personalizados."
+  },
+  {
+   "id": "bordados",
+   "nombre": "Estropajos bordados personalizados",
+   "lema": "Estropajos con bordado a pedido, para regalar algo único. Escríbanos para elegir las piezas y el bordado.",
+   "precio": null,
+   "wompi_link": "",
+   "medidas": "Hechos a pedido",
+   "imagenes": [
+    "img/kit-bano-2.webp",
+    "img/p-fe.webp",
+    "img/p-banda-corazon.webp"
+   ],
+   "contenido": [
     {
      "img": "img/p-fe.webp",
-     "t": "Esponja «FÉ»",
-     "d": "Esponja con cara de tela bordada."
+     "t": "Esponja bordada",
+     "d": "Con una palabra o un nombre."
     },
     {
      "img": "img/p-banda-corazon.webp",
-     "t": "Banda para la espalda",
-     "d": "Con agarraderas, para llegar a donde la mano no alcanza."
-    },
-    {
-     "img": "img/p-pie.webp",
-     "t": "Pie",
-     "d": "Estropajo en forma de pie, para los pies."
-    },
-    {
-     "img": "img/p-rodaja.webp",
-     "t": "Rodaja de lufa",
-     "d": "Rodaja natural de lufa con cordón."
-    },
-    {
-     "img": "img/p-redondo.webp",
-     "t": "Redondo",
-     "d": "Con cordón para colgarlo y que seque rápido."
+     "t": "Banda para la espalda bordada",
+     "d": "Con un corazón u otro diseño."
     }
    ],
-   "nota": "Se pueden personalizar. Escríbanos para pedidos especiales."
+   "nota": "Escríbanos por WhatsApp para conocer precios y tiempos de entrega."
   },
   {
    "id": "jamaica",

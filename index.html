@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tobá · Aumenta tu bienestar</title>
-<meta name="claude:search" content="Tienda en línea de kits de bienestar con productos naturales: una caja de regalo con cacao e infusiones de jamaica y un kit de estropajos vegetales para el baño. Fotos de producto sobre fondo claro que cambian a una foto sobre madera al pasar el cursor, títulos en mayúsculas, franjas verde oscuro.">
-<meta name="description" content="Kits de bienestar con productos naturales: Caja Momentos con cacao e infusiones de jamaica, y Kit Baño Natural con estropajos vegetales. Pago seguro y entrega agendada en Colombia.">
+<meta name="claude:search" content="Tienda en línea de kits de bienestar con productos naturales: una caja de regalo con cacao e infusiones de jamaica y un kit de estropajos para el baño. Fotos de producto sobre fondo claro que cambian a una foto sobre madera al pasar el cursor, títulos en mayúsculas, franjas verde oscuro.">
+<meta name="description" content="Kits de bienestar con productos naturales: Caja Momentos con cacao e infusiones de jamaica, y Kit Baño Orgánico con estropajos. Pago seguro y entrega agendada en Colombia.">
 <meta property="og:title" content="Tobá · Aumenta tu bienestar">
 <meta property="og:description" content="Productos naturales y saludables, directo a su casa. Kits listos para regalar.">
 <meta property="og:type" content="website">
@@ -108,6 +108,8 @@ section{padding:84px 0}
 .incl img{width:58px;height:58px;border-radius:8px;background:var(--paper);object-fit:cover}
 .incl b{display:block;font-weight:600;font-size:15px;line-height:1.3}
 .incl span{color:var(--mut);font-size:14px;line-height:1.4}
+.incl li.noimg{display:flex;gap:10px;align-items:baseline}.incl li.noimg:before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--g,#24594c);transform:translateY(-2px)}
+.cards.two{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}
 .ok{display:flex;gap:8px;align-items:center;font-size:14px;color:#3d4842;margin:6px 0 0}
 .ok svg{width:16px;height:16px;flex:none}
 .note{font-size:14px;color:var(--mut);margin:14px 0 0}
@@ -191,7 +193,7 @@ footer .brand .wm{fill:#fff}
  <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 11h18"/></svg>Pago seguro con Wompi</span>
  <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Entrega agendada</span>
  <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-4 0M12 7c2-4 6-3 4 0"/></svg>Listo para regalar</span>
- <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>Estropajos compostables</span>
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>Estropajos naturales</span>
  <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg>Hecho en Colombia</span>
 </div></div>
 
@@ -201,7 +203,7 @@ footer .brand .wm{fill:#fff}
 </div>
 <nav class="tiles" aria-label="Colecciones">
  <a class="tile" href="#kit-momentos"><img src="img/tile-momentos.webp?v=3" alt="Caja Momentos Tobá con cacao, infusiones, infusor y pocillo de vidrio" width="900" height="1200" loading="lazy"><span>Caja Momentos</span></a>
- <a class="tile" href="#kit-bano"><img src="img/tile-bano.webp" alt="Bolsa de tela y estropajos vegetales" width="900" height="1200" loading="lazy"><span>Kit Baño</span></a>
+ <a class="tile" href="#kit-bano"><img src="img/tile-organico.webp" alt="Estropajos del Kit Baño Orgánico y bolsa de tela" width="900" height="1200" loading="lazy"><span>Kit Baño</span></a>
  <a class="tile" href="#infusiones"><img src="img/tile-infusiones.webp?v=3" alt="Tres bolsitas de infusión de jamaica con canela, clavos y anís" width="900" height="1200" loading="lazy"><span>Infusiones</span></a>
 </nav>
 
@@ -223,16 +225,11 @@ footer .brand .wm{fill:#fff}
 </div></section>
 
 <section id="bano"><div class="w">
- <h2 class="t fade">El Kit Baño, <em>pieza por pieza</em></h2>
- <p class="sub fade">Esponja vegetal para el cuidado del cuerpo. Compostable: cuando termina su vida útil, vuelve a la tierra. El kit trae 5 de estas 7 piezas.</p>
- <div class="cards">
-  <article class="card fade"><div class="ph"><img src="img/p-oso.webp" alt="Estropajo vegetal: oso" width="1000" height="1000" loading="lazy"></div><h4>Oso</h4><p>Esponja vegetal en forma de oso.</p></article>
-  <article class="card fade"><div class="ph"><img src="img/p-corazon.webp" alt="Estropajo vegetal: corazón" width="1000" height="1000" loading="lazy"></div><h4>Corazón</h4><p>Estropajo en forma de corazón, con cordón para colgar.</p></article>
-  <article class="card fade"><div class="ph"><img src="img/p-fe.webp" alt="Estropajo vegetal: esponja «fé»" width="1000" height="1000" loading="lazy"></div><h4>Esponja «FÉ»</h4><p>Esponja con cara de tela bordada.</p></article>
-  <article class="card fade"><div class="ph"><img src="img/p-banda-corazon.webp" alt="Estropajo vegetal: banda para la espalda" width="1000" height="1000" loading="lazy"></div><h4>Banda para la espalda</h4><p>Con agarraderas, para llegar a donde la mano no alcanza.</p></article>
-  <article class="card fade"><div class="ph"><img src="img/p-pie.webp" alt="Estropajo vegetal: pie" width="1000" height="1000" loading="lazy"></div><h4>Pie</h4><p>Estropajo en forma de pie, para los pies.</p></article>
-  <article class="card fade"><div class="ph"><img src="img/p-rodaja.webp" alt="Estropajo vegetal: rodaja de lufa" width="1000" height="1000" loading="lazy"></div><h4>Rodaja de lufa</h4><p>Rodaja natural de lufa con cordón.</p></article>
-  <article class="card fade"><div class="ph"><img src="img/p-redondo.webp" alt="Estropajo vegetal: redondo" width="1000" height="1000" loading="lazy"></div><h4>Redondo</h4><p>Con cordón para colgarlo y que seque rápido.</p></article>
+ <h2 class="t fade">Estropajos, <em>dos opciones</em></h2>
+ <p class="sub fade">El Kit Baño Orgánico trae sus piezas fijas, listo para usar. Los estropajos bordados se hacen a pedido, como un producto aparte.</p>
+ <div class="cards two">
+  <article class="card fade"><a href="#kit-bano"><div class="ph"><img src="img/organico-mini.webp" alt="Estropajos del Kit Baño Orgánico con su bolsa de tela" width="600" height="600" loading="lazy"></div><h4>Kit Baño Orgánico</h4></a><p class="when">6 estropajos + obsequio</p><p>Guante, espalda, ecológico, de espuma, natural y facial, más una esponja para la cocina.</p></article>
+  <article class="card fade"><a href="#kit-bordados"><div class="ph"><img src="img/p-fe.webp" alt="Esponja bordada con la palabra FÉ" width="1000" height="1000" loading="lazy"></div><h4>Estropajos bordados personalizados</h4></a><p class="when">Hechos a pedido</p><p>Con el bordado que usted elija. Escríbanos para armar el suyo.</p></article>
  </div>
 </div></section>
 
@@ -250,7 +247,7 @@ footer .brand .wm{fill:#fff}
 <section id="como"><div class="w">
  <h2 class="t fade">Cómo comprar</h2>
  <div class="how fade"><div class="row">
-  <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="7" y="15" width="28" height="20" rx="2"/><path d="M5 10h32v5H5zM21 10v25M21 10c-3-6-10-5-6 0M21 10c3-6 10-5 6 0"/></svg><h4>1. Elija su kit</h4><p>La Caja Momentos, el Kit Baño Natural o los dos.</p></div>
+  <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="7" y="15" width="28" height="20" rx="2"/><path d="M5 10h32v5H5zM21 10v25M21 10c-3-6-10-5-6 0M21 10c3-6 10-5 6 0"/></svg><h4>1. Elija su kit</h4><p>La Caja Momentos, el Kit Baño Orgánico, los estropajos bordados o la flor de jamaica.</p></div>
   <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="5" y="10" width="32" height="22" rx="3"/><path d="M5 17h32M11 26h8"/><path d="M27 24l3 3 5-6"/></svg><h4>2. Pague en línea</h4><p>Con tarjeta, PSE o Nequi en la plataforma segura de Wompi.</p></div>
   <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="6" y="9" width="30" height="27" rx="3"/><path d="M6 17h30M14 5v7M28 5v7M15 26l4 4 8-8"/></svg><h4>3. Agendamos la entrega</h4><p>Le escribimos por WhatsApp para acordar el día y le enviamos la guía.</p></div>
  </div></div>
@@ -273,7 +270,7 @@ footer .brand .wm{fill:#fff}
 <footer><div class="w">
  <div class="cols">
   <div><a class="brand" href="#" aria-label="Tobá"><svg viewBox="0 0 205 70" height="38"><circle cx="13" cy="22" r="11" fill="#8fd17a"/><line x1="46" y1="14" x2="22" y2="56" stroke="#fff" stroke-width="18" stroke-linecap="round"/><text class="wm" x="72" y="56" font-family="Outfit,sans-serif" font-weight="600" font-size="58">Tobá</text></svg></a><p>Aumenta tu bienestar. Kits de productos naturales para regalar y regalarse.</p></div>
-  <div><h4>Tienda</h4><a href="#kit-momentos">Caja Momentos</a><a href="#kit-bano">Kit Baño Natural</a><a href="#infusiones">Infusiones</a></div>
+  <div><h4>Tienda</h4><a href="#kit-momentos">Caja Momentos</a><a href="#kit-bano">Kit Baño Orgánico</a><a href="#kit-bordados">Estropajos bordados</a><a href="#infusiones">Infusiones</a></div>
   <div><h4>Ayuda</h4><a href="#como">Cómo comprar</a><a href="#preguntas">Preguntas frecuentes</a><a href="#preguntas">Cambios y devoluciones</a></div>
   <div><h4>Contáctenos</h4><a id="waFoot" href="#">WhatsApp <span id="waNum"></span></a><a href="https://www.facebook.com/estropajosberaka/" rel="noopener">Facebook</a></div>
  </div>
@@ -322,7 +319,7 @@ function start(C){
    <p class="small">Descripción</p>
    <p class="lema">${esc(k.lema)}</p>
    <p class="small">Qué trae</p>
-   <ul class="incl">${k.contenido.map(c=>`<li><img src="${esc(c.img)}" alt="" loading="lazy"><div><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div></li>`).join('')}</ul>
+   <ul class="incl">${k.contenido.map(c=>`<li${c.img?'':' class="noimg"'}>${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:''}<div><b>${esc(c.t)}</b>${c.d?`<span>${esc(c.d)}</span>`:""}</div></li>`).join('')}</ul>
    ${k.nota?`<p class="note">${esc(k.nota)}</p>`:''}
   </div>
  </article>`).join('');
