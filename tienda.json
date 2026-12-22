@@ -45,15 +45,14 @@
   },
   {
    "id": "bano",
-   "nombre": "Kit Baño Orgánico Tobá",
-   "lema": "Paquete orgánico de estropajos para el baño, en bolsa de tela Tobá. Trae 6 estropajos y una esponja para la cocina de obsequio.",
+   "nombre": "Kit Baño Ecológico Tobá",
+   "lema": "Paquete ecológico de estropajos para el baño, en bolsa de tela Tobá. Trae 5 estropajos y una esponja para la cocina de obsequio.",
    "precio": 69900,
    "wompi_link": "https://checkout.wompi.co/l/UpctJP",
    "medidas": "Bolsa de tela de 23 × 26 cm",
    "imagenes": [
-    "img/organico.webp?v=6",
+    "img/organico.webp?v=7",
     "img/pz-guante.webp",
-    "img/pz-esponja-oso.webp",
     "img/pz-estropajo-espalda.webp",
     "img/pz-esponja-corazon.webp",
     "img/pz-esponja-pie.webp",
@@ -79,10 +78,6 @@
     },
     {
      "img": "",
-     "t": "1 estropajo de espuma"
-    },
-    {
-     "img": "",
      "t": "1 estropajo natural"
     },
     {
@@ -94,7 +89,7 @@
      "t": "Obsequio: 1 esponja para la cocina"
     }
    ],
-   "nota": "Foto de referencia. El kit trae las piezas de la lista. Los estropajos de este kit vienen sin bordado."
+   "nota": "Los estropajos de este kit vienen sin bordado."
   },
   {
    "id": "ecologicos",
