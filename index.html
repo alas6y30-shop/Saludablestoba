@@ -169,6 +169,7 @@ footer .brand .wm{fill:#fff}
 .fade.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mq .r{animation:none}.fade{opacity:1;transform:none;transition:none}.tile img,.card .ph img{transition:none}}
 .paynote{font-size:13px;color:#5b625e;margin:10px 0 0;line-height:1.5}
+#infusiones .cards:has(.card:nth-child(5):not(.wait)){grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){#infusiones .cards:has(.card:nth-child(5):not(.wait)){grid-template-columns:repeat(2,minmax(0,1fr))}}.card .ph img.mix{inset:auto 6% 6% auto;width:40%;height:auto;aspect-ratio:1;transform:none;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18);background:#fff}.card.wait{display:none}
 </style>
 </head>
 <body>
@@ -218,10 +219,11 @@ footer .brand .wm{fill:#fff}
  <h2 class="t fade">Una infusión para <em>cada momento</em></h2>
  <p class="sub fade">Flor de jamaica con especias naturales. La Caja Momentos trae 3 de estas 4 combinaciones: canela, clavos, anís o la mezcla completa de las tres especias.</p>
  <div class="cards">
-  <article class="card fade"><div class="ph"><img src="img/canela.webp?v=3" alt="Infusión de jamaica con canela de Ceilán" width="1000" height="1000" loading="lazy"></div><h4>Jamaica + canela de Ceilán</h4><p class="when">Para empezar el día</p><p>Caliente y aromática.</p></article>
-  <article class="card fade"><div class="ph"><img src="img/clavos.webp?v=3" alt="Infusión de jamaica con clavos de olor" width="1000" height="1000" loading="lazy"></div><h4>Jamaica + clavos de olor</h4><p class="when">Después de comer</p><p>Cálida y especiada.</p></article>
-  <article class="card fade"><div class="ph"><img src="img/anis.webp?v=3" alt="Infusión de jamaica con anís estrellado" width="1000" height="1000" loading="lazy"></div><h4>Jamaica + anís estrellado</h4><p class="when">Antes de dormir</p><p>Suave y ligera.</p></article>
-  <article class="card fade"><div class="ph"><img src="img/bolsita-rodajas.webp?v=2" alt="Bolsa de infusión frutal Tobá de jamaica con naranja" width="1000" height="1000" loading="lazy"></div><h4>Infusiones frutales</h4><p class="when">A cualquier hora</p><p>Naranja, jamaica, anís y clavos.</p></article>
+  <article class="card fade"><div class="ph"><img src="img/canela.webp?v=3" alt="Infusión de jamaica con canela de Ceilán" width="1000" height="1000" loading="lazy"><img class="mix" src="img/mezcla-canela.webp" alt="Mezcla triturada de jamaica con canela, vista de cerca" width="600" height="600" loading="lazy" onerror="this.remove()"></div><h4>Jamaica + canela de Ceilán</h4><p class="when">Para empezar el día</p><p>Caliente y aromática.</p></article>
+  <article class="card fade"><div class="ph"><img src="img/clavos.webp?v=3" alt="Infusión de jamaica con clavos de olor" width="1000" height="1000" loading="lazy"><img class="mix" src="img/mezcla-clavos.webp" alt="Mezcla triturada de jamaica con clavos de olor, vista de cerca" width="600" height="600" loading="lazy" onerror="this.remove()"></div><h4>Jamaica + clavos de olor</h4><p class="when">Después de comer</p><p>Cálida y especiada.</p></article>
+  <article class="card fade"><div class="ph"><img src="img/anis.webp?v=3" alt="Infusión de jamaica con anís estrellado" width="1000" height="1000" loading="lazy"><img class="mix" src="img/mezcla-anis.webp" alt="Mezcla triturada de jamaica con anís estrellado, vista de cerca" width="600" height="600" loading="lazy" onerror="this.remove()"></div><h4>Jamaica + anís estrellado</h4><p class="when">Antes de dormir</p><p>Suave y ligera.</p></article>
+  <article class="card fade wait"><div class="ph"><img src="img/mezcla-completa.webp" alt="Mezcla triturada de jamaica con canela, clavos y anís" width="600" height="600" onload="this.closest('.card').classList.remove('wait')" onerror="this.closest('.card').remove()"></div><h4>Mezcla completa</h4><p class="when">Para compartir</p><p>Jamaica con canela, clavos y anís.</p></article>
+  <article class="card fade"><div class="ph"><img src="img/bolsita-rodajas.webp?v=2" alt="Bolsa de infusión frutal Tobá de jamaica con naranja" width="1000" height="1000" loading="lazy"><img class="mix" src="img/mezcla-naranja.webp" alt="Mezcla triturada de jamaica con naranja, vista de cerca" width="600" height="600" loading="lazy" onerror="this.remove()"></div><h4>Infusiones frutales</h4><p class="when">A cualquier hora</p><p>Naranja, jamaica, anís y clavos.</p></article>
  </div>
 </div></section>
 
