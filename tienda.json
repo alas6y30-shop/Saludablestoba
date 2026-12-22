@@ -54,7 +54,6 @@
     "img/organico.webp?v=9",
     "img/real-guante.webp",
     "img/pz-estropajo-espalda.webp",
-    "img/pz-esponja-corazon.webp",
     "img/real-pie.webp",
     "img/pz-disco-exfoliante.webp",
     "img/pz-esponja-rectangular.webp",
@@ -102,13 +101,12 @@
    "lema": "Estropajos de fibra natural para su rutina de baño. Elija la pieza que más le guste.",
    "imagenes": [
     "img/real-pie.webp",
-    "img/pz-esponja-corazon.webp",
     "img/real-rodaja.webp"
    ],
    "titulo_lista": "Elija su pieza",
    "contenido": [
     {
-     "img": "img/pz-esponja-corazon.webp",
+     "img": "img/real-pie.webp",
      "t": "Corazón y otras figuras",
      "p": 15000
     },
@@ -170,6 +168,7 @@
    "lema": "Estropajos con base de espuma, suaves y listos para usar: corazón, osito, óvalo, guante y espalda.",
    "imagenes": [
     "img/real-corazon.webp",
+    "img/real-osito.webp",
     "img/espuma.webp"
    ],
    "titulo_lista": "Elija su pieza",
@@ -180,7 +179,7 @@
      "p": 10000
     },
     {
-     "img": "",
+     "img": "img/real-osito.webp",
      "t": "Osito",
      "p": 10000
     },
