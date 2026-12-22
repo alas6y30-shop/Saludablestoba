@@ -167,12 +167,18 @@
    "wompi_link": "",
    "medidas": "Se venden por unidad",
    "entrega": "Domicilio en Bogotá por cuenta del cliente, aparte del precio. Le confirmamos el valor por WhatsApp.",
-   "lema": "Estropajos de espuma, suaves y listos para usar: el osito, el óvalo, el guante y la espalda.",
+   "lema": "Estropajos con base de espuma, suaves y listos para usar: corazón, osito, óvalo, guante y espalda.",
    "imagenes": [
+    "img/real-corazon.webp",
     "img/espuma.webp"
    ],
    "titulo_lista": "Elija su pieza",
    "contenido": [
+    {
+     "img": "img/real-corazon.webp",
+     "t": "Corazón",
+     "p": 10000
+    },
     {
      "img": "",
      "t": "Osito",
