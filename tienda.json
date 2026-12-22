@@ -52,13 +52,13 @@
    "medidas": "Bolsa de tela de 23 × 26 cm",
    "imagenes": [
     "img/organico.webp?v=9",
-    "img/pz-guante.webp",
+    "img/real-guante.webp",
     "img/pz-estropajo-espalda.webp",
-    "img/pz-esponja-corazon.webp",
-    "img/pz-esponja-pie.webp",
+    "img/real-corazon.webp",
+    "img/real-pie.webp",
     "img/pz-disco-exfoliante.webp",
     "img/pz-esponja-rectangular.webp",
-    "img/pz-rodaja-de-lufa.webp",
+    "img/real-rodaja.webp",
     "img/pz-bolsa-de-tela.webp"
    ],
    "contenido": [
@@ -101,12 +101,14 @@
    "entrega": "Domicilio en Bogotá por cuenta del cliente, aparte del precio. Le confirmamos el valor por WhatsApp.",
    "lema": "Estropajos de fibra natural para su rutina de baño. Elija la pieza que más le guste.",
    "imagenes": [
-    "img/pz-esponja-corazon.webp"
+    "img/real-pie.webp",
+    "img/real-corazon.webp",
+    "img/real-rodaja.webp"
    ],
    "titulo_lista": "Elija su pieza",
    "contenido": [
     {
-     "img": "img/pz-esponja-corazon.webp",
+     "img": "img/real-corazon.webp",
      "t": "Corazón y otras figuras",
      "p": 15000
     },
@@ -131,9 +133,9 @@
    "wompi_link": "",
    "medidas": "Bordados con el nombre que usted elija",
    "imagenes": [
-    "img/kit-bano-2.webp",
-    "img/p-fe.webp",
-    "img/p-banda-corazon.webp"
+    "img/real-bordados.webp",
+    "img/real-textura.webp",
+    "img/real-espalda.webp"
    ],
    "contenido": [
     {
@@ -147,7 +149,7 @@
      "p": 20000
     },
     {
-     "img": "img/p-banda-corazon.webp",
+     "img": "img/real-espalda.webp",
      "t": "Espalda bordada",
      "p": 20000
     }
