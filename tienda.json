@@ -17,7 +17,7 @@
    ],
    "contenido": [
     {
-     "img": "img/chocolate.webp",
+     "img": "img/chocolate.webp?v=2",
      "t": "1 bomba de cacao con jamaica",
      "d": "Cacao al 70 % con flor de jamaica, para disolver en leche caliente."
     },
@@ -27,7 +27,7 @@
      "d": "Trae 3 de estas 4 combinaciones: canela de Ceilán, clavos de olor, anís estrellado o la mezcla completa."
     },
     {
-     "img": "img/infusion-frutal.webp",
+     "img": "img/bolsita-rodajas.webp?v=2",
      "t": "3 infusiones frutales",
      "d": "Rodajas de naranja deshidratada con flor de jamaica, anís y clavos."
     },
