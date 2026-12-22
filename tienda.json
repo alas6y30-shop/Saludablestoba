@@ -4,7 +4,7 @@
   {
    "id": "momentos",
    "nombre": "Caja Momentos Tobá",
-   "lema": "Una caja de madera para regalar una pausa: cacao, infusiones de jamaica y todo para prepararlas y servirlas.",
+   "lema": "Una caja de madera para regalar una pausa: una bomba de cacao con jamaica, infusiones de jamaica y todo para prepararlas y servirlas.",
    "precio": 89900,
    "wompi_link": "https://checkout.wompi.co/l/6Zxohu",
    "medidas": "Caja de madera de 15 × 15 × 8 cm",
@@ -18,8 +18,8 @@
    "contenido": [
     {
      "img": "img/chocolate.webp",
-     "t": "Cacao al 70% con flor de jamaica",
-     "d": "Un chocolate amargo y dulce a la vez."
+     "t": "1 bomba de cacao con jamaica",
+     "d": "Cacao al 70 % con flor de jamaica, para disolver en leche caliente."
     },
     {
      "img": "img/canela.webp?v=3",
