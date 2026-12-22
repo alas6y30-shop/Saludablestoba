@@ -170,6 +170,17 @@ footer .brand .wm{fill:#fff}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mq .r{animation:none}.fade{opacity:1;transform:none;transition:none}.tile img,.card .ph img{transition:none}}
 .paynote{font-size:13px;color:#5b625e;margin:10px 0 0;line-height:1.5}
 #infusiones .cards:has(.card:nth-child(5):not(.wait)){grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:900px){#infusiones .cards:has(.card:nth-child(5):not(.wait)){grid-template-columns:repeat(2,minmax(0,1fr))}}.card .ph img.mix{inset:auto 6% 6% auto;width:40%;height:auto;aspect-ratio:1;transform:none;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18);background:#fff}.card.wait{display:none}.card.hasmix .ph{background:#fff}.card.hasmix .ph img:not(.mix){inset:auto 5% 5% auto;width:34%;height:34%;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:2;transform:none}.card.hasmix .ph img.mix{cursor:zoom-in;inset:0;width:100%;height:100%;border:0;border-radius:0;box-shadow:none;object-fit:contain}
+.hpic{position:relative}.xmas{position:absolute;left:3.2%;top:7%;width:min(330px,27%);background:rgba(250,247,240,.94);border:1px solid rgba(168,40,60,.35);border-radius:14px;padding:22px 24px 22px;box-shadow:0 10px 30px rgba(30,25,15,.18);text-align:left;z-index:2;backdrop-filter:blur(2px)}
+.xmas:before{content:"";position:absolute;inset:6px;border:1px solid rgba(36,89,76,.18);border-radius:10px;pointer-events:none}
+.xmas .xk{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700;margin:0 0 8px}
+.xmas .xt{font-size:clamp(20px,1.9vw,27px);line-height:1.12;font-weight:700;color:var(--g);margin:0 0 12px}
+.xmas .xt em{display:block;font-style:italic;font-weight:600;color:var(--red)}
+.xmas .xp{font-size:14.5px;line-height:1.45;color:var(--ink);margin:0 0 8px}
+.xmas .xd{font-size:13px;line-height:1.45;color:var(--mut);margin:0 0 14px;padding-top:8px;border-top:1px dashed rgba(36,89,76,.25)}
+.xmas .xb{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;padding:10px 16px;border-radius:999px;text-decoration:none}
+.xmas .xb:hover{background:#8f1f31}
+@media(max-width:1000px){.xmas{width:min(300px,34%);padding:16px 18px}.xmas .xp{font-size:13px}.xmas .xd{font-size:12px}}
+@media(max-width:760px){.hero{flex-direction:column}.hpic{display:contents}.hero .xmas{order:0}.hero .w{order:1}.hero picture{order:2}.xmas{position:relative;left:auto;top:auto;width:auto;margin:16px 16px 0;backdrop-filter:none;background:#faf7f0;box-shadow:none;text-align:center;padding:18px 18px 20px}.xmas .xt em{display:inline}}
 </style>
 </head>
 <body>
@@ -181,7 +192,17 @@ footer .brand .wm{fill:#fff}
 </div></header>
 
 <header class="hero">
+ <div class="hpic">
  <picture><source media="(max-width:760px)" srcset="img/hero.webp?v=4"><img src="img/hero.webp?v=4" width="2400" height="1029" alt="Caja Momentos Tobá con cacao, infusión de jamaica triturada, infusor y pocillo, junto al Kit Baño con estropajos vegetales y bolsa de tela"></picture>
+ <aside class="xmas" id="xmas" aria-label="Promoción de Navidad">
+  <p class="xk">Navidad Tobá</p>
+  <p class="xt">Regale bienestar <em>esta Navidad</em></p>
+  <p class="xp"><b>Caja Momentos · $89.900</b><br>Domicilio incluido en Bogotá</p>
+  <p class="xd">Pida hasta el miércoles 23, 6 pm<br>Reciba el 24 en la mañana</p>
+  <a class="xb" href="#kit-momentos">Ver la Caja Momentos</a>
+ </aside>
+ <script>if(Date.now()>=Date.parse('2026-12-23T18:00:00-05:00')){var x=document.getElementById('xmas');x&&x.remove()}</script>
+ </div>
  <div class="w"><div class="box">
   <p class="kick">Aumenta tu bienestar</p>
   <h1>Productos naturales y saludables, directo a su casa</h1>
