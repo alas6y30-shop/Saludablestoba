@@ -99,23 +99,23 @@
    "entrega": "Domicilio en Bogotá por cuenta del cliente, aparte del precio. Le confirmamos el valor por WhatsApp.",
    "lema": "Estropajos de fibra natural para su rutina de baño. Elija la pieza que más le guste.",
    "imagenes": [
-    "img/real-rodaja.webp",
-    "img/pz-disco-exfoliante.webp"
+    "img/eco-corazones.webp",
+    "img/eco-rodaja.webp",
+    "img/eco-cuadrado.webp",
+    "img/eco-pez.webp"
    ],
    "titulo_lista": "Elija su pieza",
    "contenido": [
     {
-     "img": "img/real-rodaja.webp",
+     "img": "img/eco-corazones.webp",
      "t": "Corazón y otras figuras",
      "p": 15000
     },
     {
-     "img": "",
      "t": "Facial",
      "p": 15000
     },
     {
-     "img": "",
      "t": "Natural",
      "p": 15000
     }
