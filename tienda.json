@@ -51,7 +51,16 @@
    "wompi_link": "https://checkout.wompi.co/l/UpctJP",
    "medidas": "Bolsa de tela de 23 × 26 cm",
    "imagenes": [
-    "img/organico.webp?v=5"
+    "img/organico.webp?v=6",
+    "img/pz-guante.webp",
+    "img/pz-esponja-oso.webp",
+    "img/pz-estropajo-espalda.webp",
+    "img/pz-esponja-corazon.webp",
+    "img/pz-esponja-pie.webp",
+    "img/pz-disco-exfoliante.webp",
+    "img/pz-esponja-rectangular.webp",
+    "img/pz-rodaja-de-lufa.webp",
+    "img/pz-bolsa-de-tela.webp"
    ],
    "contenido": [
     {
@@ -85,7 +94,7 @@
      "t": "Obsequio: 1 esponja para la cocina"
     }
    ],
-   "nota": "Los estropajos de este kit vienen sin bordado. Para bordados, vea los estropajos personalizados."
+   "nota": "Foto de referencia. El kit trae las piezas de la lista. Los estropajos de este kit vienen sin bordado."
   },
   {
    "id": "bordados",
