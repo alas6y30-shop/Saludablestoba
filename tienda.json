@@ -51,7 +51,7 @@
    "wompi_link": "https://checkout.wompi.co/l/UpctJP",
    "medidas": "Bolsa de tela de 23 × 26 cm",
    "imagenes": [
-    "img/organico.webp?v=8",
+    "img/organico.webp?v=9",
     "img/pz-guante.webp",
     "img/pz-estropajo-espalda.webp",
     "img/pz-esponja-corazon.webp",
@@ -89,7 +89,7 @@
      "t": "Obsequio: 1 esponja para la cocina"
     }
    ],
-   "nota": "Los estropajos de este kit vienen sin bordado."
+   "nota": "Foto de referencia. El kit trae las piezas de la lista. Los estropajos de este kit vienen sin bordado."
   },
   {
    "id": "ecologicos",
@@ -167,13 +167,12 @@
    "entrega": "Domicilio en Bogotá por cuenta del cliente, aparte del precio. Le confirmamos el valor por WhatsApp.",
    "lema": "Estropajos de espuma, suaves y listos para usar: el osito, el óvalo, el guante y la espalda.",
    "imagenes": [
-    "img/pz-esponja-oso.webp",
     "img/espuma.webp"
    ],
    "titulo_lista": "Elija su pieza",
    "contenido": [
     {
-     "img": "img/pz-esponja-oso.webp",
+     "img": "",
      "t": "Osito",
      "p": 10000
     },
