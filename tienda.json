@@ -103,7 +103,7 @@
    "precio_texto": "$15.000 c/u",
    "wompi_link": "",
    "medidas": "Se venden por unidad",
-   "entrega": "Domicilio en Bogotá: le confirmamos el valor y la fecha de entrega por WhatsApp.",
+   "entrega": "Domicilio en Bogotá por cuenta del cliente, aparte del precio. Le confirmamos el valor por WhatsApp.",
    "lema": "Estropajos de fibra natural para su rutina de baño. Elija la pieza que más le guste.",
    "imagenes": [
     "img/pz-esponja-corazon.webp"
@@ -159,7 +159,7 @@
    ],
    "nota": "Escríbanos por WhatsApp con el nombre que quiere bordar y le confirmamos el tiempo de entrega.",
    "precio_texto": "Desde $15.000",
-   "entrega": "Domicilio en Bogotá: le confirmamos el valor y la fecha de entrega por WhatsApp.",
+   "entrega": "Domicilio en Bogotá por cuenta del cliente, aparte del precio. Le confirmamos el valor por WhatsApp.",
    "titulo_lista": "Elija su pieza"
   },
   {
@@ -169,7 +169,7 @@
    "precio_texto": "Desde $10.000",
    "wompi_link": "",
    "medidas": "Se venden por unidad",
-   "entrega": "Domicilio en Bogotá: le confirmamos el valor y la fecha de entrega por WhatsApp.",
+   "entrega": "Domicilio en Bogotá por cuenta del cliente, aparte del precio. Le confirmamos el valor por WhatsApp.",
    "lema": "Estropajos de espuma, suaves y listos para usar.",
    "imagenes": [
     "img/espuma.webp"
@@ -217,8 +217,9 @@
      "d": "Flor de jamaica 100 % natural en tarro con tapa, ideal para regalar."
     }
    ],
-   "nota": "Escríbanos por WhatsApp para conocer precios y pedir la suya."
+   "nota": "Escríbanos por WhatsApp para conocer precios y pedir la suya.",
+   "entrega": "Domicilio en Bogotá: le confirmamos el valor y la fecha de entrega por WhatsApp."
   }
  ],
- "entrega": "Domicilio incluido en Bogotá. Pida hasta el miércoles 23 de diciembre a las 6 pm y le entregamos el 24 en la mañana."
+ "entrega": "Domicilio incluido en Bogotá en este kit. Pida hasta el miércoles 23 de diciembre a las 6 pm y le entregamos el 24 en la mañana."
 }
