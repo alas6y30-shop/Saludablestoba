@@ -101,6 +101,7 @@ section{padding:84px 0}
 .price.soon{font-size:16px;color:var(--mut);font-weight:500}
 .small{font:600 11px var(--h);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
 .buy{display:grid;gap:12px;margin-top:20px}
+.qty{display:flex;align-items:center;gap:14px;margin:18px 0 4px;flex-wrap:wrap}.qty .ql{font-size:14px;color:#555}.qty .qc{display:inline-flex;align-items:center;border:1px solid #2a2f2c;border-radius:6px;overflow:hidden}.qty .qc button{width:44px;height:44px;border:0;background:#fff;font:500 22px Outfit,sans-serif;color:var(--ink);cursor:pointer}.qty .qc button:hover{background:var(--paper)}.qty output{min-width:40px;text-align:center;font:600 17px Outfit,sans-serif}.qty .qt{font-weight:600;font-size:16px;color:var(--g)}
 .buy .btn.p{border-radius:6px;min-height:52px}
 .lema{color:#3d4842;margin:0}
 .incl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -474,7 +475,8 @@ function start(C){
    <p class="price${k.precio||k.precio_texto?'':' soon'}">${k.precio?cop(k.precio):(k.precio_texto?esc(k.precio_texto):'Precio disponible muy pronto')}</p>
    <p class="ok">${check}Pago seguro con tarjeta, PSE o Nequi</p>
    <p class="ok">${check}${esc(k.medidas)}</p>${(k.entrega||C.entrega)?`<p class="ok">${check}${esc(k.entrega||C.entrega)}</p>`:''}
-   <div class="buy">${k.wompi_link?`<a class="btn p" data-buy="${esc(k.id)}" href="${esc(k.wompi_link)}" rel="noopener">Comprar ahora</a>`:`<a class="btn p" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero comprar: '+k.nombre+'.')}" rel="noopener">Pedir por WhatsApp</a>`}<a class="btn o" href="${wa('Hola Tobá, tengo una pregunta sobre: '+k.nombre+'.')}" rel="noopener">¿Tiene dudas? Escríbanos</a></div>${k.wompi_link?`<p class="paynote">Pago seguro con Wompi. En su extracto y en la pantalla de pago aparece a nombre de <b>Celular Seguro</b>, nuestra plataforma de pagos.</p>`:''}
+   ${k.wompi_link&&k.precio&&k.unidad?`<div class="qty" data-q="${esc(k.id)}"><span class="ql">Cantidad</span><div class="qc"><button type="button" data-d="-1" aria-label="Quitar una">−</button><output id="q-${esc(k.id)}" aria-live="polite">1</output><button type="button" data-d="1" aria-label="Agregar una">+</button></div><span class="qt" id="qt-${esc(k.id)}">Total ${cop(k.precio)}</span></div>`:''}
+   <div class="buy">${k.wompi_link?`<a class="btn p" data-buy="${esc(k.id)}" href="${esc(k.wompi_link)}" rel="noopener">Comprar ahora</a>`:`<a class="btn p" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero comprar: '+k.nombre+'.')}" rel="noopener">Pedir por WhatsApp</a>`}<a class="btn o" href="${wa('Hola Tobá, tengo una pregunta sobre: '+k.nombre+'.')}" rel="noopener">¿Tiene dudas? Escríbanos</a></div>${k.wompi_link?`<p class="paynote" id="pn-${esc(k.id)}">Pago seguro con Wompi. En su extracto y en la pantalla de pago aparece a nombre de <b>Celular Seguro</b>, nuestra plataforma de pagos.</p>`:''}
    <p class="small">Descripción</p>
    <p class="lema">${esc(k.lema)}</p>
    <p class="small">${esc(k.titulo_lista||'Qué trae')}</p>
@@ -488,6 +490,13 @@ function start(C){
   if(t){const id=t.dataset.k,imgs=C.kits.find(k=>k.id==id).imagenes,j=+t.dataset.j;
    $('main-'+id).src=imgs[j];$('alt-'+id).classList.toggle('on',j==0);
    t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b==t));ev1('toba-galeria','Vio fotos');eng();return}
+  const q=e.target.closest('.qty button');
+  if(q){const id=q.closest('.qty').dataset.q,k=C.kits.find(x=>x.id==id),o=$('q-'+id);let n=Math.min(10,Math.max(1,(+o.textContent)+(+q.dataset.d)));o.textContent=n;
+   const tot=k.precio*n,link=n==1?k.wompi_link:((k.wompi_links||{})[n]||''),btn=document.querySelector('[data-buy="'+id+'"],[data-ask="'+id+'"]');
+   $('qt-'+id).textContent='Total '+cop(tot);
+   if(link){btn.href=link;btn.textContent='Comprar ahora';btn.removeAttribute('data-ask');btn.dataset.buy=id}
+   else{btn.href=wa('Hola Tobá, quiero '+n+' '+k.unidad[1]+', '+cop(tot)+'.');btn.textContent='Pedir '+n+' por WhatsApp';btn.removeAttribute('data-buy');btn.dataset.ask=id}
+   const pn=$('pn-'+id);if(pn)pn.hidden=!link;return}
   const b=e.target.closest('[data-buy],[data-ask]');
   if(b){ev('toba-comprar-'+(b.dataset.buy||b.dataset.ask),'Clic comprar');eng()}
  });

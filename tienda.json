@@ -7,6 +7,8 @@
    "lema": "Una caja de madera para regalar una pausa: una bomba de cacao con jamaica, infusiones de jamaica y todo para prepararlas y servirlas.",
    "precio": 89900,
    "wompi_link": "https://checkout.wompi.co/l/6Zxohu",
+   "wompi_links": {"2": "", "3": ""},
+   "unidad": ["Caja Momentos", "Cajas Momentos"],
    "medidas": "Caja de madera de 15 × 15 × 8 cm",
    "imagenes": [
     "img/kit-momentos.webp?v=3",
@@ -49,6 +51,8 @@
    "lema": "Paquete ecológico de estropajos para el baño, en bolsa de tela Tobá. Trae 5 estropajos y una esponja para la cocina de obsequio.",
    "precio": 69900,
    "wompi_link": "https://checkout.wompi.co/l/UpctJP",
+   "wompi_links": {"2": "", "3": ""},
+   "unidad": ["Kit Baño Ecológico", "Kits Baño Ecológico"],
    "medidas": "Bolsa de tela de 23 × 26 cm",
    "imagenes": [
     "img/organico.webp?v=9",
