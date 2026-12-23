@@ -18,7 +18,8 @@
  * NO cambie la URL de eventos en Wompi: el comercio la usa para otro negocio. Los pagos se ven en el panel de Wompi.
  *
  * Carrito: items = "momentos:2,bano:1,espuma.1:3"  (id del kit o id.posición de la pieza : cantidad)
- * Domicilio: incluido en los kits con precio. El de productos por unidad NO se suma (se confirma por WhatsApp).
+ * Entrega: entrega=domicilio|recoger. Valor y tope en tienda.json "domicilio": {"valor":12000,"gratis_desde":50000}.
+ *   Desde el tope, domicilio gratis en Bogotá; por debajo, domicilio suma el valor y recoger es $0.
  */
 
 var CONFIG = {
@@ -39,13 +40,14 @@ function doGet(e) {
     var props = PropertiesService.getScriptProperties();
     var llave = props.getProperty('WOMPI_PUBLIC_KEY'), secreto = props.getProperty('WOMPI_INTEGRITY_SECRET');
     if (!llave || !secreto) { return json_({ error: 'Wompi no está configurado' }); }
-    ['nombre', 'tel', 'dir', 'items'].forEach(function (k) {
+    var recoger = String(p.entrega || '') === 'recoger';
+    (recoger ? ['nombre', 'tel', 'items'] : ['nombre', 'tel', 'dir', 'items']).forEach(function (k) {
       if (!String(p[k] || '').trim()) { throw new Error('Falta ' + k); }
     });
     var tienda = tienda_();
     var porId = {};
     (tienda.kits || []).forEach(function (x) { porId[x.id] = x; });
-    var lineas = [], subtotal = 0, sueltos = false;
+    var lineas = [], subtotal = 0;
     String(p.items).split(',').slice(0, 40).forEach(function (par) {
       var a = par.split(':'), n = parseInt(a[1], 10), ids = String(a[0]).split('.'), k = porId[ids[0]], precio, nombre;
       if (!k || !(n >= 1 && n <= CONFIG.MAX_UNIDADES)) { throw new Error('Producto inválido: ' + par); }
@@ -55,14 +57,19 @@ function doGet(e) {
       } else {
         var c = (k.contenido || [])[parseInt(ids[1], 10)];
         if (!c || typeof c.p !== 'number') { throw new Error('Producto sin precio: ' + par); }
-        precio = c.p; nombre = k.nombre + ' · ' + c.t; sueltos = true;
+        precio = c.p; nombre = k.nombre + ' · ' + c.t;
       }
       subtotal += precio * n;
       lineas.push(n + ' x ' + nombre + ' ($' + precio + ')');
     });
     if (!lineas.length) { throw new Error('Carrito vacío'); }
-    var envio = 0;
-    if (sueltos) { lineas.push('Domicilio de productos por unidad: POR CONFIRMAR por WhatsApp'); }
+    var dom = tienda.domicilio || {}, envio = 0;
+    if (recoger) { lineas.push('Entrega: RECOGER (coordinar lugar por WhatsApp)'); }
+    else {
+      if (typeof dom.valor !== 'number' || typeof dom.gratis_desde !== 'number') { throw new Error('Falta domicilio en tienda.json'); }
+      envio = subtotal >= dom.gratis_desde ? 0 : dom.valor;
+      lineas.push('Entrega: DOMICILIO en Bogotá ' + (envio ? '($' + envio + ')' : '(gratis)'));
+    }
     var total = subtotal + envio;
     var centavos = Math.round(total * 100);
     var ref = 'TOBA-' + Utilities.formatDate(new Date(), 'America/Bogota', 'yyMMdd-HHmmss') + '-' +
@@ -70,7 +77,7 @@ function doGet(e) {
     var firma = sha256_(ref + centavos + 'COP' + secreto);
 
     hoja_().appendRow([new Date(), ref, 'PENDIENTE', limpio_(p.nombre), limpio_(p.tel), limpio_(p.correo),
-      limpio_(p.ciudad || 'Bogotá'), limpio_(p.dir), lineas.join('\n'), subtotal, envio, total, '', '', new Date()]);
+      limpio_(p.ciudad || 'Bogotá'), recoger ? 'RECOGER' : limpio_(p.dir), lineas.join('\n'), subtotal, envio, total, '', '', new Date()]);
 
     var tel = String(p.tel).replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
     var q = {
@@ -120,7 +127,7 @@ function doPost(e) {
 function avisar_(fila, estado, tx) {
   var cuerpo = 'Estado: ' + estado + '\nReferencia: ' + fila[1] + '\nCliente: ' + fila[3] + '\nCelular: ' + fila[4] +
     '\nCiudad: ' + fila[6] + '\nDirección: ' + fila[7] + '\n\nProductos:\n' + fila[8] + '\n\nTotal: $' + fila[11] +
-    ' (domicilio sumado $' + fila[10] + ')\nTransacción Wompi: ' + tx.id + ' · ' + (tx.payment_method_type || '');
+    ' (domicilio $' + fila[10] + ')\nTransacción Wompi: ' + tx.id + ' · ' + (tx.payment_method_type || '');
   var para = [Session.getEffectiveUser().getEmail()].concat(CONFIG.AVISAR_A).filter(function (x, i, a) {
     return x && a.indexOf(x) === i; }).join(',');
   MailApp.sendEmail(para, 'Tobá: nuevo pago ' + estado + ' · ' + fila[3], cuerpo);
