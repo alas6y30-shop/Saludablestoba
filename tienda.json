@@ -221,16 +221,19 @@
     {
      "img": "img/jamaica-bolsa-mini.webp",
      "t": "Bolsa",
-     "d": "Flor de jamaica 100 % natural en bolsa kraft con ventana."
+     "d": "Flor de jamaica 100 % natural en bolsa kraft con ventana.",
+     "p": 20000
     },
     {
      "img": "img/jamaica-tarro-mini.webp",
      "t": "Tarro kraft",
-     "d": "Flor de jamaica 100 % natural en tarro con tapa, ideal para regalar."
+     "d": "Flor de jamaica 100 % natural en tarro con tapa, ideal para regalar.",
+     "p": 20000
     }
    ],
-   "nota": "Escríbanos por WhatsApp para conocer precios y pedir la suya.",
-   "entrega": "Domicilio en Bogotá: le confirmamos el valor y la fecha de entrega por WhatsApp."
+   "nota": "Escríbanos por WhatsApp para elegir su presentación y agendar la entrega.",
+   "entrega": "Domicilio en Bogotá por cuenta del cliente, aparte del precio. Le confirmamos el valor por WhatsApp.",
+   "precio_texto": "$20.000 c/u"
   }
  ],
  "entrega": "Domicilio incluido en Bogotá en este kit. Pida hasta el miércoles 23 de diciembre a las 6 pm y le agendamos la entrega por WhatsApp."
