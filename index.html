@@ -101,6 +101,19 @@ section{padding:84px 0}
 .price.soon{font-size:16px;color:var(--mut);font-weight:500}
 .small{font:600 11px var(--h);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
 .buy{display:grid;gap:12px;margin-top:20px}
+.cartbtn{position:relative}.cbadge{position:absolute;top:-6px;right:-8px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#C4002F;color:#fff;font:700 11px/18px Outfit,sans-serif;text-align:center}
+.buy .addk{border-radius:6px}
+.addp{display:block;margin-top:8px;border:1px solid var(--g);background:#fff;color:var(--g);border-radius:6px;padding:8px 12px;font:600 13px Outfit,sans-serif;cursor:pointer}.addp:hover{background:#eef4f0}
+.cart{position:fixed;inset:0;z-index:60;display:none}.cart.on{display:block}.cart .sh{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.cart .pn{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.cart .ch{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #eee}.cart .ch h3{margin:0;font:600 20px Outfit,sans-serif}.cart .x{border:0;background:none;font-size:28px;cursor:pointer;line-height:1}
+.cart .its{flex:1;overflow:auto;padding:8px 20px}.cart .it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}.cart .it img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+.cart .it .n{flex:1;font-size:14px;line-height:1.3}.cart .it .n b{display:block;font-weight:600}.cart .it .n span{color:var(--g);font-weight:600}
+.cart .it .qc{display:inline-flex;align-items:center;border:1px solid #ccc;border-radius:6px}.cart .it .qc button{width:32px;height:32px;border:0;background:#fff;font-size:18px;cursor:pointer}.cart .it .qc output{min-width:24px;text-align:center;font-weight:600}
+.cart .rm{border:0;background:none;color:#999;font-size:12px;text-decoration:underline;cursor:pointer;margin-top:4px;padding:0}
+.cart .cf{padding:16px 20px 22px;border-top:1px solid #eee;background:#fff;color:var(--ink)}.cart .tot{display:flex;justify-content:space-between;font:700 20px Outfit,sans-serif;margin-bottom:6px}.cart .dn{font-size:13px;color:#555;margin:0 0 12px}
+.cart .cf .btn{width:100%;border-radius:6px;margin-top:8px}.cart .vac{background:none;border:0;color:#777;text-decoration:underline;font-size:13px;margin-top:10px;cursor:pointer}.cart .empty{padding:30px 0;color:#666;text-align:center}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#1a1f1c;color:#fff;padding:12px 16px;border-radius:8px;z-index:70;font:500 14px Outfit,sans-serif;display:none;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}.toast.on{display:flex}.toast button{background:none;border:0;color:#9fd3a8;font:700 14px Outfit,sans-serif;text-decoration:underline;cursor:pointer}
 .qty{display:flex;align-items:center;gap:14px;margin:18px 0 4px;flex-wrap:wrap}.qty .ql{font-size:14px;color:#555}.qty .qc{display:inline-flex;align-items:center;border:1px solid #2a2f2c;border-radius:6px;overflow:hidden}.qty .qc button{width:44px;height:44px;border:0;background:#fff;font:500 22px Outfit,sans-serif;color:var(--ink);cursor:pointer}.qty .qc button:hover{background:var(--paper)}.qty output{min-width:40px;text-align:center;font:600 17px Outfit,sans-serif}.qty .qt{font-weight:600;font-size:16px;color:var(--g)}
 .buy .btn.p{border-radius:6px;min-height:52px}
 .lema{color:#3d4842;margin:0}
@@ -314,7 +327,7 @@ footer .brand .wm{fill:#fff}
 <header class="top" id="top"><div class="w">
  <a class="brand" href="#" aria-label="Tobá, inicio"><svg viewBox="0 0 205 70"><circle cx="13" cy="22" r="11" fill="#4c9a3c"/><line x1="46" y1="14" x2="22" y2="56" stroke="#24594c" stroke-width="18" stroke-linecap="round"/><text class="wm" x="72" y="56" font-family="Outfit,sans-serif" font-weight="600" font-size="58" fill="#1a1f1c">Tobá</text></svg></a>
  <nav class="nav" aria-label="Principal"><a href="#kits">Kits</a><a href="#infusiones">Infusiones</a><a href="#bano">Baño natural</a><a href="#kit-jamaica">Jamaica</a><a href="#como">Cómo comprar</a><a href="#preguntas">Preguntas</a></nav>
- <div class="ico"><a id="waTop" href="#" aria-label="Escríbanos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1f1c" stroke-width="1.6"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2z"/><path d="M9 8.5c0 3 2.5 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2.4-1.8-2.8-2.8l.8-1-1-2z" fill="#1a1f1c" stroke="none"/></svg></a><a href="#kits" aria-label="Ver los kits"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1f1c" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a></div>
+ <div class="ico"><a id="waTop" href="#" aria-label="Escríbanos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1f1c" stroke-width="1.6"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2z"/><path d="M9 8.5c0 3 2.5 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2.4-1.8-2.8-2.8l.8-1-1-2z" fill="#1a1f1c" stroke="none"/></svg></a><a href="#kits" id="cartBtn" aria-label="Ver el carrito" class="cartbtn"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1f1c" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cbadge" id="cbadge" hidden>0</span></a></div>
 </div></header>
 
 <header class="hero">
@@ -476,11 +489,11 @@ function start(C){
    <p class="ok">${check}Pago seguro con tarjeta, PSE o Nequi</p>
    <p class="ok">${check}${esc(k.medidas)}</p>${(k.entrega||C.entrega)?`<p class="ok">${check}${esc(k.entrega||C.entrega)}</p>`:''}
    ${k.wompi_link&&k.precio&&k.unidad?`<div class="qty" data-q="${esc(k.id)}"><span class="ql">Cantidad</span><div class="qc"><button type="button" data-d="-1" aria-label="Quitar una">−</button><output id="q-${esc(k.id)}" aria-live="polite">1</output><button type="button" data-d="1" aria-label="Agregar una">+</button></div><span class="qt" id="qt-${esc(k.id)}">Total ${cop(k.precio)}</span></div>`:''}
-   <div class="buy">${k.wompi_link?`<a class="btn p" data-buy="${esc(k.id)}" href="${esc(k.wompi_link)}" rel="noopener">Comprar ahora</a>`:`<a class="btn p" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero comprar: '+k.nombre+'.')}" rel="noopener">Pedir por WhatsApp</a>`}<a class="btn o" href="${wa('Hola Tobá, tengo una pregunta sobre: '+k.nombre+'.')}" rel="noopener">¿Tiene dudas? Escríbanos</a></div>${k.wompi_link?`<p class="paynote" id="pn-${esc(k.id)}">Pago seguro con Wompi. En su extracto y en la pantalla de pago aparece a nombre de <b>Celular Seguro</b>, nuestra plataforma de pagos.</p>`:''}
+   <div class="buy">${k.wompi_link?`<a class="btn p" data-buy="${esc(k.id)}" href="${esc(k.wompi_link)}" rel="noopener">Comprar ahora</a>`:`<a class="btn p" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero comprar: '+k.nombre+'.')}" rel="noopener">Pedir por WhatsApp</a>`}${k.precio?`<button type="button" class="btn o addk" data-addk="${esc(k.id)}">Agregar al carrito</button>`:''}<a class="btn o" href="${wa('Hola Tobá, tengo una pregunta sobre: '+k.nombre+'.')}" rel="noopener">¿Tiene dudas? Escríbanos</a></div>${k.wompi_link?`<p class="paynote" id="pn-${esc(k.id)}">Pago seguro con Wompi. En su extracto y en la pantalla de pago aparece a nombre de <b>Celular Seguro</b>, nuestra plataforma de pagos.</p>`:''}
    <p class="small">Descripción</p>
    <p class="lema">${esc(k.lema)}</p>
    <p class="small">${esc(k.titulo_lista||'Qué trae')}</p>
-   <ul class="incl">${k.contenido.map(c=>`<li${c.img?'':' class="noimg"'}>${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:''}<div><b>${esc(c.t)}${c.p?` <em class="pp">${cop(c.p)}</em>`:''}</b>${c.d?`<span>${esc(c.d)}</span>`:""}</div></li>`).join('')}</ul>
+   <ul class="incl">${k.contenido.map((c,ci)=>`<li${c.img?'':' class="noimg"'}>${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:''}<div><b>${esc(c.t)}${c.p?` <em class="pp">${cop(c.p)}</em>`:''}</b>${c.d?`<span>${esc(c.d)}</span>`:""}${c.p?`<button type="button" class="addp" data-addp="${esc(k.id)}" data-i="${ci}" aria-label="Agregar ${esc(c.t)} al carrito">Agregar</button>`:''}</div></li>`).join('')}</ul>
    ${k.nota?`<p class="note">${esc(k.nota)}</p>`:''}
   </div>
  </article>`).join('');
@@ -500,9 +513,50 @@ function start(C){
   const b=e.target.closest('[data-buy],[data-ask]');
   if(b){ev('toba-comprar-'+(b.dataset.buy||b.dataset.ask),'Clic comprar');eng()}
  });
+ // --- Carrito ---
+ const CK='toba-carrito';let cart=[];try{cart=JSON.parse(localStorage.getItem(CK)||'[]')}catch(e){cart=[]}
+ const kitOf=id=>C.kits.find(x=>x.id==id);
+ const itemInfo=it=>{const k=kitOf(it.k);if(!k)return null;if(it.i==null)return{n:(k.unidad&&k.unidad[0])||k.nombre,img:k.imagenes[0],p:k.precio,kit:true,k};const c=k.contenido[it.i];return c&&c.p?{n:k.nombre.replace(/ Tobá$/,'')+' · '+c.t,img:c.img||k.imagenes[0],p:c.p,kit:false,k}:null};
+ cart=cart.filter(itemInfo);
+ const save=()=>{try{localStorage.setItem(CK,JSON.stringify(cart))}catch(e){}};
+ const count=()=>cart.reduce((s,x)=>s+x.q,0),total=()=>cart.reduce((s,x)=>s+itemInfo(x).p*x.q,0);
+ const badge=()=>{const n=count(),b=$('cbadge');b.textContent=n;b.hidden=!n};
+ const addItem=(k,i,q)=>{const f=cart.find(x=>x.k==k&&x.i==i);if(f)f.q=Math.min(20,f.q+q);else cart.push({k,i,q});save();badge();
+  const inf=itemInfo({k,i,q});$('toastT').textContent=q+' × '+inf.n+' agregado';const t=$('toast');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3500);ev1('toba-carrito-agregar','Agregó al carrito');eng()};
+ const delivNote=()=>{const kits=cart.some(x=>itemInfo(x).kit),suel=cart.some(x=>!itemInfo(x).kit);
+  return kits&&!suel?'Domicilio incluido en Bogotá.':(!kits?'Domicilio en Bogotá: le confirmamos el valor por WhatsApp.':'Domicilio incluido en Bogotá para los kits. El de los productos por unidad se lo confirmamos por WhatsApp.')};
+ const waMsg=()=>'Hola Tobá, quiero hacer este pedido:\n'+cart.map(x=>{const f=itemInfo(x);return '• '+x.q+' × '+f.n+' · '+cop(f.p*x.q)+(f.k.id=='bordados'?' (le escribo el nombre para bordar)':'')}).join('\n')+'\nTotal: '+cop(total())+'\n'+delivNote();
+ const render=()=>{badge();const it=$('cartItems'),ft=$('cartFoot');
+  if(!cart.length){it.innerHTML='<p class="empty">Su carrito está vacío.</p>';ft.innerHTML='<a class="btn p" href="#kits" data-close>Ver productos</a>';return}
+  it.innerHTML=cart.map((x,n)=>{const f=itemInfo(x);return `<div class="it"><img src="${esc(f.img)}" alt=""><div class="n"><b>${esc(f.n)}</b><span>${cop(f.p*x.q)}</span><br><button type="button" class="rm" data-rm="${n}">Quitar</button></div><div class="qc"><button type="button" data-cq="${n}" data-d="-1" aria-label="Quitar una">−</button><output>${x.q}</output><button type="button" data-cq="${n}" data-d="1" aria-label="Agregar una">+</button></div></div>`}).join('');
+  const one=cart.length==1&&itemInfo(cart[0]).kit?cart[0]:null,k1=one&&kitOf(one.k),direct=one?(one.q==1?k1.wompi_link:((k1.wompi_links||{})[one.q]||'')):'';
+  ft.innerHTML=`<div class="tot"><span>Total</span><span>${cop(total())}</span></div><p class="dn">${esc(delivNote())}</p>`+
+   (direct?`<a class="btn p" href="${esc(direct)}" rel="noopener" data-buy="${esc(one.k)}">Pagar ${cop(total())} con Wompi</a>`:'')+
+   `<a class="btn ${direct?'o':'p'}" href="${wa(waMsg())}" rel="noopener" data-ask="carrito">Enviar pedido por WhatsApp</a>`+
+   (!direct&&C.wompi_monto_abierto?`<a class="btn o" href="${esc(C.wompi_monto_abierto)}" rel="noopener" data-buy="carrito">Pagar en línea (escriba ${cop(total())})</a>`:'')+
+   `<button type="button" class="vac" data-vaciar>Vaciar carrito</button>`};
+ const openCart=()=>{$('toast').classList.remove('on');render();$('cart').classList.add('on');document.body.style.overflow='hidden';ev1('toba-carrito-ver','Abrió carrito')};
+ const closeCart=()=>{$('cart').classList.remove('on');document.body.style.overflow=''};
+ $('cartBtn').addEventListener('click',e=>{e.preventDefault();openCart()});
+ $('toastV').addEventListener('click',()=>{$('toast').classList.remove('on');openCart()});
+ $('cart').addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')){closeCart();return}
+  const q=e.target.closest('[data-cq]');if(q){const x=cart[+q.dataset.cq];x.q=Math.max(1,Math.min(20,x.q+(+q.dataset.d)));save();render();return}
+  const r=e.target.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);save();render();return}
+  if(e.target.closest('[data-vaciar]')){cart=[];save();render();return}
+  const b=e.target.closest('[data-buy],[data-ask]');if(b){ev('toba-comprar-'+(b.dataset.buy||b.dataset.ask),'Clic comprar');eng()}
+ });
+ document.addEventListener('keydown',e=>{if(e.key=='Escape')closeCart()});
+ $('kitlist').addEventListener('click',e=>{
+  const a=e.target.closest('[data-addk]');if(a){const id=a.dataset.addk,o=$('q-'+id);addItem(id,null,o?+o.textContent:1);return}
+  const p=e.target.closest('[data-addp]');if(p){addItem(p.dataset.addp,+p.dataset.i,1)}
+ });
+ badge();
  if(location.hash.startsWith('#kit-'))document.querySelector(location.hash)?.scrollIntoView();
 }
 }
 </script>
+<div class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Carrito"><div class="sh" data-close></div><div class="pn"><div class="ch"><h3>Su pedido</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div><div class="its" id="cartItems"></div><div class="cf" id="cartFoot"></div></div></div>
+<div class="toast" id="toast" role="status"><span id="toastT">Agregado al carrito</span><button type="button" id="toastV">Ver carrito</button></div>
 </body>
 </html>
