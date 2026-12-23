@@ -100,7 +100,7 @@
    "precio_texto": "$15.000 c/u",
    "wompi_link": "",
    "medidas": "Se venden por unidad",
-   "entrega": "Domicilio en Bogotá por cuenta del cliente, aparte del precio. Le confirmamos el valor por WhatsApp.",
+   "entrega": "Domicilio en Bogotá: $12.000 en pedidos menores de $50.000 y gratis desde $50.000. También puede recoger en Carrera 24B # 42-55 Sur, de lunes a sábado de 9 am a 6 pm.",
    "lema": "Estropajos de fibra natural para su rutina de baño. Elija la pieza que más le guste.",
    "imagenes": [
     "img/eco-corazones.webp",
@@ -157,7 +157,7 @@
    ],
    "nota": "Escríbanos por WhatsApp con el nombre que quiere bordar y le confirmamos el tiempo de entrega.",
    "precio_texto": "Desde $15.000",
-   "entrega": "Domicilio en Bogotá por cuenta del cliente, aparte del precio. Le confirmamos el valor por WhatsApp.",
+   "entrega": "Domicilio en Bogotá: $12.000 en pedidos menores de $50.000 y gratis desde $50.000. También puede recoger en Carrera 24B # 42-55 Sur, de lunes a sábado de 9 am a 6 pm.",
    "titulo_lista": "Elija su pieza"
   },
   {
@@ -167,7 +167,7 @@
    "precio_texto": "Desde $10.000",
    "wompi_link": "",
    "medidas": "Se venden por unidad",
-   "entrega": "Domicilio en Bogotá por cuenta del cliente, aparte del precio. Le confirmamos el valor por WhatsApp.",
+   "entrega": "Domicilio en Bogotá: $12.000 en pedidos menores de $50.000 y gratis desde $50.000. También puede recoger en Carrera 24B # 42-55 Sur, de lunes a sábado de 9 am a 6 pm.",
    "lema": "Estropajos con base de espuma, suaves y listos para usar: corazón, osito, pie, óvalo, guante y espalda.",
    "imagenes": [
     "img/esp-corazones.webp",
@@ -236,10 +236,10 @@
     }
    ],
    "nota": "Escríbanos por WhatsApp para elegir su presentación y agendar la entrega.",
-   "entrega": "Domicilio en Bogotá: le confirmamos el valor por WhatsApp.",
+   "entrega": "Domicilio en Bogotá: $12.000 en pedidos menores de $50.000 y gratis desde $50.000. También puede recoger en Carrera 24B # 42-55 Sur, de lunes a sábado de 9 am a 6 pm.",
    "precio_texto": "$20.000 c/u"
   }
  ],
  "entrega": "Domicilio incluido en Bogotá en este kit. Pida hasta el miércoles 23 de diciembre a las 6 pm y le agendamos la entrega por WhatsApp.",
- "domicilio": {"valor": 12000, "gratis_desde": 50000, "recoger": true}
+ "domicilio": {"valor": 12000, "gratis_desde": 50000, "recoger": true, "direccion_recoger": "Carrera 24B # 42-55 Sur, Bogotá", "horario_recoger": "lunes a sábado, de 9 am a 6 pm"}
 }
