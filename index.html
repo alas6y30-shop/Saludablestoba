@@ -301,6 +301,9 @@ footer .brand .wm{fill:#fff}
 @media(min-width:761px) and (max-width:1100px){.xmas .xt{font-size:42px}.xmas .xv{font-size:38px}.xmas .xin{padding:20px 22px}.xmas .xd{font-size:12.5px}.xmas .xd b{font-size:14px}.xmas .xprice{margin-top:12px}.xmas .xb{margin-top:12px;padding:11px 18px;font-size:14px}.xa .o1{width:64px;height:64px}.xa .o2{display:none}}
 @media(max-width:760px){.hero{flex-direction:column}.hpic{display:contents}.hero .xmas{order:0}.hero .w{order:1}.hero picture{order:2}
  .xmas .xin{padding:24px 20px 26px}.xmas .xt{font-size:46px}.xmas .xprice{margin-top:14px}.xa .o1{width:72px;height:72px;top:6px;right:10px}.xa .o2{right:92px;width:44px;height:44px}.xb2 .xin{padding-bottom:70px}}
+/* celular: la Caja se ve junto al precio */
+.xfoto{display:none}
+@media(max-width:760px){.hero .xf .xfoto{display:block;margin:10px 0 0}.hero .xf .xfoto img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.hero .xf .xin{padding-top:16px;padding-bottom:16px}.hero .xf .xt br{display:none}.hero .xf .xt,.hero .xf .xs{font-size:34px;line-height:1.05}.hero .xf .lz,.hero .xf .xprice:before{display:none}.hero .xf .xrow{margin-top:0}.hero .xf .xprice{padding-top:10px}.hero .xf .xv{font-size:40px}.hero .xf .xcol{margin-top:10px}.hero .xf .xd span{display:none}}
 </style>
 <script>window.TOBA_CERRADO=Date.now()>=Date.parse('2026-12-23T18:00:00-05:00')</script>
 </head>
@@ -319,8 +322,9 @@ footer .brand .wm{fill:#fff}
  <aside class="xmas xf" id="xmas" aria-label="Promoción de Navidad"><div class="xin">
   <div class="orn" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div><div class="lz" aria-hidden="true"></div>
   <p class="xk">Navidad Tobá</p>
-  <p class="xt">Regale<br>una pausa</p>
+  <p class="xt">Regale <br>una pausa</p>
   <p class="xs">que se antoja</p>
+  <a class="xfoto" href="#kit-momentos"><img src="img/kit-momentos.webp?v=3" alt="Caja Momentos Tobá abierta, con infusiones de jamaica, bomba de cacao, infusor y pocillo de vidrio"></a>
   <div class="xrow">  <div class="xprice"><span class="xn">Caja Momentos</span><span class="xv">$89.900</span><span class="xi">Domicilio incluido · Bogotá</span></div>
   <div class="xcol"><p class="xd"><b id="xdl">Pida hasta el<br>miércoles 23, 6 p. m.</b><span>Agendamos la entrega por WhatsApp</span></p>
   <a class="xb" href="#kit-momentos">Comprar la Caja →</a></div></div>
@@ -363,7 +367,7 @@ var d=new Date(Date.now()-5*3600e3),n=d.getUTCFullYear()*10000+(d.getUTCMonth()+
 
 <section class="alt" id="infusiones"><div class="w">
  <h2 class="t fade">Una infusión para <em>cada momento</em></h2>
- <p class="sub fade">Flor de jamaica con especias naturales. La Caja Momentos trae 3 de estas 4 combinaciones: canela, clavos, anís o la mezcla completa de las tres especias.</p>
+ <p class="sub fade">La Caja Momentos trae 3 bolsas de infusión, a elegir entre estas 4 combinaciones: jamaica con canela, con clavos, con anís o la mezcla completa.</p>
  <div class="cards">
   <article class="card fade"><div class="ph"><img src="img/canela.webp?v=4" alt="Infusión de jamaica con canela de Ceilán" width="1000" height="1000" loading="lazy"><img class="mix" onclick="window.open(this.src,'_blank')" src="img/mezcla-canela.webp" alt="Mezcla triturada de jamaica con canela, vista de cerca" width="600" height="600" onload="this.closest('.card').classList.add('hasmix')" onerror="this.remove()"></div><h4>Jamaica + canela de Ceilán</h4><p class="when">Para empezar el día</p><p>Caliente y aromática.</p></article>
   <article class="card fade"><div class="ph"><img src="img/clavos.webp?v=4" alt="Infusión de jamaica con clavos de olor" width="1000" height="1000" loading="lazy"><img class="mix" onclick="window.open(this.src,'_blank')" src="img/mezcla-clavos.webp" alt="Mezcla triturada de jamaica con clavos de olor, vista de cerca" width="600" height="600" onload="this.closest('.card').classList.add('hasmix')" onerror="this.remove()"></div><h4>Jamaica + clavos de olor</h4><p class="when">Después de comer</p><p>Cálida y especiada.</p></article>
