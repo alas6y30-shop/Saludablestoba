@@ -1,22 +1,24 @@
 /**
- * TOBÁ · COBRO EN LÍNEA CON WOMPI (Apps Script)
- * La tienda (saludablestoba.shop) pide aquí el enlace de pago. Este script:
- *  1. Lee precios reales de tienda.json (el cliente no puede cambiar el precio).
- *  2. Calcula el total con envío, crea una referencia y la firma de integridad.
+ * TOBÁ · PAGO DEL CARRITO CON WOMPI (Apps Script)
+ * La tienda (saludablestoba.shop) envía aquí el carrito. Este script:
+ *  1. Lee los precios reales de tienda.json y calcula el total (el navegador no decide el precio).
+ *  2. Crea una referencia y la firma de integridad, y devuelve el enlace de Wompi con el total ya puesto.
  *  3. Guarda el pedido en la hoja "TOBÁ - Registro de pedidos", pestaña "Pagos Wompi", como PENDIENTE.
  *  4. Recibe los eventos de Wompi, marca el pedido APPROVED/DECLINED y le avisa por correo.
  *
  * PASOS (una sola vez)
- * 1. Abra la hoja "TOBÁ - Registro de pedidos" > Extensiones > Apps Script. Pegue este archivo.
- * 2. Configuración del proyecto > Propiedades del script. Agregue (de Wompi > Desarrolladores, PRODUCCIÓN):
- *      WOMPI_PUBLIC_KEY        = pub_prod_...
- *      WOMPI_INTEGRITY_SECRET  = prod_integrity_...
- *      WOMPI_EVENTS_SECRET     = prod_events_...
- * 3. Ejecute una vez la función probar() y acepte los permisos. En el registro debe salir un enlace de checkout.
- * 4. Implementar > Nueva implementación > Aplicación web. Ejecutar como: Yo. Acceso: Cualquier persona.
- *    Copie la URL (termina en /exec).
- * 5. En Wompi > Desarrolladores > URL de eventos (producción): pegue esa misma URL.
- * 6. Pásele la URL a Claude para ponerla en tienda.json ("wompi_url"). Debe haber también "envio_fijo".
+ * 1. Abra la hoja "TOBÁ - Registro de pedidos" > Extensiones > Apps Script. Borre lo que haya y pegue este archivo. Guarde.
+ * 2. Configuración del proyecto (engranaje) > Propiedades del script > Agregar propiedad del script:
+ *      WOMPI_PUBLIC_KEY        = llave pública de PRODUCCIÓN (pub_prod_...)
+ *      WOMPI_INTEGRITY_SECRET  = secreto de integridad de PRODUCCIÓN (prod_integrity_...)
+ *    Se copian en comercios.wompi.co > Desarrolladores. Estas llaves solo van aquí: nunca en la página ni en un chat.
+ * 3. Implementar > Nueva implementación > Aplicación web. Ejecutar como: Yo. Quién tiene acceso: Cualquier usuario.
+ *    Autorice los permisos y copie la URL de la aplicación web (termina en /exec). Esa URL no es secreta.
+ * 4. Pásele la URL a Claude, que la pone en tienda.json ("wompi_url").
+ * NO cambie la URL de eventos en Wompi: el comercio la usa para otro negocio. Los pagos se ven en el panel de Wompi.
+ *
+ * Carrito: items = "momentos:2,bano:1,espuma.1:3"  (id del kit o id.posición de la pieza : cantidad)
+ * Domicilio: incluido en los kits con precio. El de productos por unidad NO se suma (se confirma por WhatsApp).
  */
 
 var CONFIG = {
@@ -24,7 +26,7 @@ var CONFIG = {
   REDIRECT: 'https://saludablestoba.shop/gracias.html',
   CHECKOUT: 'https://checkout.wompi.co/p/',
   HOJA: 'Pagos Wompi',
-  AVISAR_A: ['alas6y30@gmail.com'],
+  AVISAR_A: [],
   MAX_UNIDADES: 50
 };
 var ENCABEZADOS = ['Fecha', 'Referencia', 'Estado', 'Cliente', 'Celular', 'Correo', 'Ciudad', 'Dirección',
@@ -37,28 +39,38 @@ function doGet(e) {
     var props = PropertiesService.getScriptProperties();
     var llave = props.getProperty('WOMPI_PUBLIC_KEY'), secreto = props.getProperty('WOMPI_INTEGRITY_SECRET');
     if (!llave || !secreto) { return json_({ error: 'Wompi no está configurado' }); }
-    ['nombre', 'tel', 'ciudad', 'dir', 'items'].forEach(function (k) {
+    ['nombre', 'tel', 'dir', 'items'].forEach(function (k) {
       if (!String(p[k] || '').trim()) { throw new Error('Falta ' + k); }
     });
     var tienda = tienda_();
-    if (typeof tienda.envio_fijo !== 'number') { throw new Error('Falta envio_fijo en tienda.json'); }
     var porId = {};
-    tienda.productos.forEach(function (x) { porId[x.id] = x; });
-    var lineas = [], subtotal = 0;
-    String(p.items).split(',').forEach(function (par) {
-      var a = par.split(':'), x = porId[a[0]], n = parseInt(a[1], 10);
-      if (!x || !(n >= 1 && n <= CONFIG.MAX_UNIDADES)) { throw new Error('Producto inválido: ' + par); }
-      subtotal += x.v * n;
-      lineas.push(n + ' x ' + x.n + ' (' + x.p + ')');
+    (tienda.kits || []).forEach(function (x) { porId[x.id] = x; });
+    var lineas = [], subtotal = 0, sueltos = false;
+    String(p.items).split(',').slice(0, 40).forEach(function (par) {
+      var a = par.split(':'), n = parseInt(a[1], 10), ids = String(a[0]).split('.'), k = porId[ids[0]], precio, nombre;
+      if (!k || !(n >= 1 && n <= CONFIG.MAX_UNIDADES)) { throw new Error('Producto inválido: ' + par); }
+      if (ids.length === 1) {
+        if (typeof k.precio !== 'number' || !k.wompi_link) { throw new Error('Producto sin precio: ' + par); }
+        precio = k.precio; nombre = (k.unidad && k.unidad[0]) || k.nombre;
+      } else {
+        var c = (k.contenido || [])[parseInt(ids[1], 10)];
+        if (!c || typeof c.p !== 'number') { throw new Error('Producto sin precio: ' + par); }
+        precio = c.p; nombre = k.nombre + ' · ' + c.t; sueltos = true;
+      }
+      subtotal += precio * n;
+      lineas.push(n + ' x ' + nombre + ' ($' + precio + ')');
     });
-    var total = subtotal + tienda.envio_fijo;
+    if (!lineas.length) { throw new Error('Carrito vacío'); }
+    var envio = 0;
+    if (sueltos) { lineas.push('Domicilio de productos por unidad: POR CONFIRMAR por WhatsApp'); }
+    var total = subtotal + envio;
     var centavos = Math.round(total * 100);
     var ref = 'TOBA-' + Utilities.formatDate(new Date(), 'America/Bogota', 'yyMMdd-HHmmss') + '-' +
       Math.random().toString(36).slice(2, 6).toUpperCase();
     var firma = sha256_(ref + centavos + 'COP' + secreto);
 
     hoja_().appendRow([new Date(), ref, 'PENDIENTE', limpio_(p.nombre), limpio_(p.tel), limpio_(p.correo),
-      limpio_(p.ciudad), limpio_(p.dir), lineas.join('\n'), subtotal, tienda.envio_fijo, total, '', '', new Date()]);
+      limpio_(p.ciudad || 'Bogotá'), limpio_(p.dir), lineas.join('\n'), subtotal, envio, total, '', '', new Date()]);
 
     var tel = String(p.tel).replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
     var q = {
@@ -108,7 +120,7 @@ function doPost(e) {
 function avisar_(fila, estado, tx) {
   var cuerpo = 'Estado: ' + estado + '\nReferencia: ' + fila[1] + '\nCliente: ' + fila[3] + '\nCelular: ' + fila[4] +
     '\nCiudad: ' + fila[6] + '\nDirección: ' + fila[7] + '\n\nProductos:\n' + fila[8] + '\n\nTotal: $' + fila[11] +
-    ' (envío $' + fila[10] + ')\nTransacción Wompi: ' + tx.id + ' · ' + (tx.payment_method_type || '');
+    ' (domicilio sumado $' + fila[10] + ')\nTransacción Wompi: ' + tx.id + ' · ' + (tx.payment_method_type || '');
   var para = [Session.getEffectiveUser().getEmail()].concat(CONFIG.AVISAR_A).filter(function (x, i, a) {
     return x && a.indexOf(x) === i; }).join(',');
   MailApp.sendEmail(para, 'Tobá: nuevo pago ' + estado + ' · ' + fila[3], cuerpo);
@@ -117,7 +129,7 @@ function avisar_(fila, estado, tx) {
 /** Prueba: crea un enlace de checkout con el primer producto (deja una fila PENDIENTE de prueba). */
 function probar() {
   var t = tienda_();
-  var r = doGet({ parameter: { items: t.productos[0].id + ':1', nombre: 'Prueba Tobá', tel: '3000000000',
+  var r = doGet({ parameter: { items: t.kits[0].id + ':1', nombre: 'Prueba Tobá', tel: '3000000000',
     ciudad: 'Bogotá', dir: 'Prueba' } });
   Logger.log(r.getContent());
 }

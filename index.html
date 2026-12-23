@@ -113,6 +113,7 @@ section{padding:84px 0}
 .cart .rm{border:0;background:none;color:#999;font-size:12px;text-decoration:underline;cursor:pointer;margin-top:4px;padding:0}
 .cart .cf{padding:16px 20px 22px;border-top:1px solid #eee;background:#fff;color:var(--ink)}.cart .tot{display:flex;justify-content:space-between;font:700 20px Outfit,sans-serif;margin-bottom:6px}.cart .dn{font-size:13px;color:#555;margin:0 0 12px}
 .cart .cf .btn{width:100%;border-radius:6px;margin-top:8px}.cart .vac{background:none;border:0;color:#777;text-decoration:underline;font-size:13px;margin-top:10px;cursor:pointer}.cart .empty{padding:30px 0;color:#666;text-align:center}
+.payf{display:flex;flex-direction:column;gap:8px;margin:4px 0 0}.payf input{height:46px;border:1px solid #ccc;border-radius:6px;padding:0 12px;font:16px Outfit,sans-serif}.payf .btn{margin-top:4px}.perr{color:#b3261e;font-size:13px;margin:0}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#1a1f1c;color:#fff;padding:12px 16px;border-radius:8px;z-index:70;font:500 14px Outfit,sans-serif;display:none;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}.toast.on{display:flex}.toast button{background:none;border:0;color:#9fd3a8;font:700 14px Outfit,sans-serif;text-decoration:underline;cursor:pointer}
 .qty{display:flex;align-items:center;gap:14px;margin:18px 0 4px;flex-wrap:wrap}.qty .ql{font-size:14px;color:#555}.qty .qc{display:inline-flex;align-items:center;border:1px solid #2a2f2c;border-radius:6px;overflow:hidden}.qty .qc button{width:44px;height:44px;border:0;background:#fff;font:500 22px Outfit,sans-serif;color:var(--ink);cursor:pointer}.qty .qc button:hover{background:var(--paper)}.qty output{min-width:40px;text-align:center;font:600 17px Outfit,sans-serif}.qty .qt{font-weight:600;font-size:16px;color:var(--g)}
 .buy .btn.p{border-radius:6px;min-height:52px}
@@ -530,6 +531,10 @@ function start(C){
   if(!cart.length){it.innerHTML='<p class="empty">Su carrito está vacío.</p>';ft.innerHTML='<a class="btn p" href="#kits" data-close>Ver productos</a>';return}
   it.innerHTML=cart.map((x,n)=>{const f=itemInfo(x);return `<div class="it"><img src="${esc(f.img)}" alt=""><div class="n"><b>${esc(f.n)}</b><span>${cop(f.p*x.q)}</span><br><button type="button" class="rm" data-rm="${n}">Quitar</button></div><div class="qc"><button type="button" data-cq="${n}" data-d="-1" aria-label="Quitar una">−</button><output>${x.q}</output><button type="button" data-cq="${n}" data-d="1" aria-label="Agregar una">+</button></div></div>`}).join('');
   const one=cart.length==1&&itemInfo(cart[0]).kit?cart[0]:null,k1=one&&kitOf(one.k),direct=one?(one.q==1?k1.wompi_link:((k1.wompi_links||{})[one.q]||'')):'';
+  if(C.wompi_url){ft.innerHTML=`<div class="tot"><span>Total</span><span>${cop(total())}</span></div><p class="dn">${esc(delivNote())}</p>
+   <form id="payf" class="payf" novalidate><input name="nombre" autocomplete="name" placeholder="Nombre de quien recibe" required><input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Celular" required><input name="dir" autocomplete="street-address" placeholder="Dirección en Bogotá (barrio, apto)" required><p class="perr" id="perr" hidden></p>
+   <button class="btn p" type="submit" id="payb">Pagar ${cop(total())} en línea</button></form>
+   <a class="btn o" href="${wa(waMsg())}" rel="noopener" data-ask="carrito">Prefiero pedir por WhatsApp</a><button type="button" class="vac" data-vaciar>Vaciar carrito</button>`;return}
   ft.innerHTML=`<div class="tot"><span>Total</span><span>${cop(total())}</span></div><p class="dn">${esc(delivNote())}</p>`+
    (direct?`<a class="btn p" href="${esc(direct)}" rel="noopener" data-buy="${esc(one.k)}">Pagar ${cop(total())} con Wompi</a>`:'')+
    `<a class="btn ${direct?'o':'p'}" href="${wa(waMsg())}" rel="noopener" data-ask="carrito">Enviar pedido por WhatsApp</a>`+
@@ -545,6 +550,16 @@ function start(C){
   const r=e.target.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);save();render();return}
   if(e.target.closest('[data-vaciar]')){cart=[];save();render();return}
   const b=e.target.closest('[data-buy],[data-ask]');if(b){ev('toba-comprar-'+(b.dataset.buy||b.dataset.ask),'Clic comprar');eng()}
+ });
+ $('cart').addEventListener('submit',async e=>{const f=e.target.closest('#payf');if(!f)return;e.preventDefault();
+  const d=Object.fromEntries(new FormData(f)),er=$('perr'),b=$('payb');
+  const tel=String(d.tel||'').replace(/\D/g,'');
+  if(!String(d.nombre||'').trim()||tel.length<10||!String(d.dir||'').trim()){er.textContent='Escriba su nombre, su celular y la dirección de entrega.';er.hidden=false;return}
+  er.hidden=true;b.disabled=true;b.textContent='Abriendo el pago…';ev('toba-pagar-carrito','Pagar carrito');eng();
+  const items=cart.map(x=>(x.i==null?x.k:x.k+'.'+x.i)+':'+x.q).join(',');
+  try{const r=await fetch(C.wompi_url+'?'+new URLSearchParams({items,nombre:d.nombre,tel,dir:d.dir,ciudad:'Bogotá'})).then(r=>r.json());
+   if(!r.url)throw new Error(r.error||'sin enlace');location.href=r.url}
+  catch(x){er.textContent='No pudimos abrir el pago en este momento. Envíenos el pedido por WhatsApp y se lo cobramos.';er.hidden=false;b.disabled=false;b.textContent='Pagar '+cop(total())+' en línea'}
  });
  document.addEventListener('keydown',e=>{if(e.key=='Escape')closeCart()});
  $('kitlist').addEventListener('click',e=>{
