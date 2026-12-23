@@ -107,7 +107,7 @@ section{padding:84px 0}
 .cart{position:fixed;inset:0;z-index:60;display:none}.cart.on{display:block}.cart .sh{position:absolute;inset:0;background:rgba(0,0,0,.4)}
 .cart .pn{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
 .cart .ch{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #eee}.cart .ch h3{margin:0;font:600 20px Outfit,sans-serif}.cart .x{border:0;background:none;font-size:28px;cursor:pointer;line-height:1}
-.cart .its{flex:1;overflow:auto;padding:8px 20px}.cart .it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}.cart .it img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+.cart .its{flex:1 0 auto;padding:8px 20px}.cart .pn{overflow-y:auto;-webkit-overflow-scrolling:touch}.cart .ch{position:sticky;top:0;background:#fff;z-index:1}.cart .it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}.cart .it img{width:56px;height:56px;object-fit:cover;border-radius:6px}
 .cart .it .n{flex:1;font-size:14px;line-height:1.3}.cart .it .n b{display:block;font-weight:600}.cart .it .n span{color:var(--g);font-weight:600}
 .cart .it .qc{display:inline-flex;align-items:center;border:1px solid #ccc;border-radius:6px}.cart .it .qc button{width:32px;height:32px;border:0;background:#fff;font-size:18px;cursor:pointer}.cart .it .qc output{min-width:24px;text-align:center;font-weight:600}
 .cart .rm{border:0;background:none;color:#999;font-size:12px;text-decoration:underline;cursor:pointer;margin-top:4px;padding:0}
@@ -321,11 +321,11 @@ footer .brand .wm{fill:#fff}
 .xfoto{display:none}
 @media(max-width:760px){.hero .xf .xfoto{display:block;margin:10px 0 0}.hero .xf .xfoto img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.hero .xf .xin{padding-top:16px;padding-bottom:16px}.hero .xf .xt br{display:none}.hero .xf .xt,.hero .xf .xs{font-size:34px;line-height:1.05}.hero .xf .lz,.hero .xf .xprice:before{display:none}.hero .xf .xrow{margin-top:0}.hero .xf .xprice{padding-top:10px}.hero .xf .xv{font-size:40px}.hero .xf .xcol{margin-top:10px}.hero .xf .xd span{display:none}}
 </style>
-<script>window.TOBA_CERRADO=false</script>
+<script>window.TOBA_CERRADO=false;window.TOBA_24=Date.now()<Date.parse('2026-12-24T15:00:00-05:00');window.TOBA_HOY=(function(){var d=new Date(Date.now()-5*3600e3);return d.getUTCMonth()==11&&d.getUTCDate()==24})()</script>
 </head>
 <body>
 <div class="ann" id="ann"><b>Pedidos de Navidad:</b> seguimos recibiendo pedidos · <b>Kits con domicilio incluido en Bogotá</b></div>
-<script>if(window.TOBA_CERRADO)document.getElementById('ann').innerHTML='<b>Kits con domicilio incluido en Bogotá</b> · Escríbanos y le confirmamos la fecha de entrega'</script>
+<script>if(window.TOBA_24)document.getElementById('ann').innerHTML=window.TOBA_HOY?'<b>Pedidos de Navidad:</b> pida HOY hasta las 3 pm y se lo entregamos hoy mismo en Bogotá':'<b>Pedidos de Navidad:</b> pida hasta mañana jueves 24, 3 pm, y se lo entregamos ese mismo día en Bogotá';if(window.TOBA_CERRADO)document.getElementById('ann').innerHTML='<b>Kits con domicilio incluido en Bogotá</b> · Escríbanos y le confirmamos la fecha de entrega'</script>
 <header class="top" id="top"><div class="w">
  <a class="brand" href="#" aria-label="Tobá, inicio"><svg viewBox="0 0 205 70"><circle cx="13" cy="22" r="11" fill="#4c9a3c"/><line x1="46" y1="14" x2="22" y2="56" stroke="#24594c" stroke-width="18" stroke-linecap="round"/><text class="wm" x="72" y="56" font-family="Outfit,sans-serif" font-weight="600" font-size="58" fill="#1a1f1c">Tobá</text></svg></a>
  <nav class="nav" aria-label="Principal"><a href="#kits">Kits</a><a href="#infusiones">Infusiones</a><a href="#bano">Baño natural</a><a href="#kit-jamaica">Jamaica</a><a href="#como">Cómo comprar</a><a href="#preguntas">Preguntas</a></nav>
@@ -346,7 +346,7 @@ footer .brand .wm{fill:#fff}
   <a class="xb" href="#kit-momentos">Comprar la Caja →</a></div></div>
  </div></aside>
  <script>(function(){var x=document.getElementById('xmas');if(!x)return;if(window.TOBA_CERRADO){x.parentNode.classList.remove('on');x.remove();return}
-var d=new Date(Date.now()-5*3600e3),n=d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate(),e=document.getElementById('xdl');})()</script>
+var d=new Date(Date.now()-5*3600e3),n=d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate(),e=document.getElementById('xdl');if(window.TOBA_24){e.innerHTML=window.TOBA_HOY?'Pida HOY<br>hasta las 3 p. m.':'Pida hasta el<br>jueves 24, 3 p. m.';e.nextElementSibling.textContent='Entrega el mismo día en Bogotá'}})()</script>
  </div>
  <div class="w"><div class="box">
   <p class="kick">Aumenta tu bienestar</p>
@@ -433,7 +433,7 @@ var d=new Date(Date.now()-5*3600e3),n=d.getUTCFullYear()*10000+(d.getUTCMonth()+
  <div class="list">
   <details><summary>¿Cómo pago?</summary><p>En línea, con tarjeta débito o crédito, PSE o Nequi, a través de Wompi, una plataforma de pagos de Bancolombia. No manejamos pago contra entrega.</p></details>
   <details><summary>¿Cuándo me llega?</summary><p>Cuando su pago se confirma, le escribimos por WhatsApp para agendar el día de entrega. Le enviamos el número de guía para que siga su pedido.</p></details>
-  <details><summary>¿A dónde entregan y cuándo llega?</summary><p>Por ahora entregamos solo en Bogotá. En los kits (Caja Momentos y Kit Baño Ecológico) el domicilio va incluido en el precio. En los demás productos, el domicilio en Bogotá vale $12.000 en pedidos menores de $50.000 y es gratis desde $50.000. También puede recoger su pedido en la Carrera 24B # 42-55 Sur, Bogotá, de lunes a sábado de 9 am a 6 pm. <span id="faq24">Seguimos recibiendo pedidos de Navidad. Después del pago le escribimos por WhatsApp para agendar la entrega.</span> Si está en otra ciudad, escríbanos y le contamos cuándo podemos enviarle.</p></details><script>if(window.TOBA_CERRADO)document.getElementById('faq24').textContent='Escríbanos y le confirmamos la fecha de entrega.'</script>
+  <details><summary>¿A dónde entregan y cuándo llega?</summary><p>Por ahora entregamos solo en Bogotá. En los kits (Caja Momentos y Kit Baño Ecológico) el domicilio va incluido en el precio. En los demás productos, el domicilio en Bogotá vale $12.000 en pedidos menores de $50.000 y es gratis desde $50.000. También puede recoger su pedido en la Carrera 24B # 42-55 Sur, Bogotá, de lunes a sábado de 9 am a 6 pm. <span id="faq24">Seguimos recibiendo pedidos de Navidad. Después del pago le escribimos por WhatsApp para agendar la entrega.</span> Si está en otra ciudad, escríbanos y le contamos cuándo podemos enviarle.</p></details><script>if(window.TOBA_24)document.getElementById('faq24').textContent='Los pedidos de Navidad que recibamos hasta el jueves 24 de diciembre a las 3 pm se entregan ese mismo día en Bogotá. Después del pago le escribimos por WhatsApp para coordinar la entrega.';if(window.TOBA_CERRADO)document.getElementById('faq24').textContent='Escríbanos y le confirmamos la fecha de entrega.'</script>
   <details><summary>¿Puedo personalizar los estropajos?</summary><p>Sí. Bordamos el nombre que usted elija: el óvalo cuesta $15.000 y el guante o la espalda, $20.000. Escríbanos por WhatsApp y le confirmamos el tiempo de entrega.</p></details>
   <details><summary>¿Qué pasa si mi pedido llega dañado?</summary><p>Escríbanos dentro de las 48 horas siguientes a la entrega, con una foto del producto y del empaque. Le reponemos el producto o le devolvemos su dinero.</p></details>
   <details><summary>Cambios, devoluciones y derecho de retracto</summary><p>Si un producto llega dañado, vencido o diferente al que pidió, lo reponemos o le devolvemos el dinero. Por tratarse de alimentos y productos de uso personal, no aplica el derecho de retracto (Ley 1480 de 2011, artículo 47). Si pagó por un medio electrónico, puede solicitar la reversión del pago en los casos del artículo 51 de la misma ley.</p></details>
@@ -472,6 +472,7 @@ const mq=document.querySelector('.mq .r');mq.innerHTML+=mq.innerHTML;mq.lastElem
 const check='<svg viewBox="0 0 16 16" fill="none" stroke="#24594c" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>';
 fetch('tienda.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>{$('kitlist').textContent='No pudimos cargar los kits. Recargue la página o escríbanos por WhatsApp.'});
 function start(C){
+ if(window.TOBA_24)C.entrega='Domicilio incluido en Bogotá en este kit. Pida hasta el jueves 24 de diciembre a las 3 pm y se lo entregamos ese mismo día.';
  if(window.TOBA_CERRADO)C.entrega='Domicilio incluido en Bogotá en este kit. Escríbanos y le confirmamos la fecha de entrega.';
  const WA=String(C.whatsapp||'').replace(/\D/g,'');
  const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
@@ -528,7 +529,7 @@ function start(C){
  const DOM=C.domicilio||{};let entrega='domicilio';
  const sub=()=>cart.reduce((s,x)=>s+itemInfo(x).p*x.q,0);
  const envio=()=>entrega=='recoger'||typeof DOM.valor!='number'?0:(sub()>=DOM.gratis_desde?0:DOM.valor);
- const delivNote=()=>entrega=='recoger'?'Recoger en '+(DOM.direccion_recoger||'nuestro punto')+(DOM.horario_recoger?', '+DOM.horario_recoger:'')+'. Le avisamos por WhatsApp cuando esté listo.':(envio()?'Domicilio en Bogotá: '+cop(envio())+'. Gratis en pedidos desde '+cop(DOM.gratis_desde)+'.':'Domicilio gratis en Bogotá.');
+ const delivNote=()=>entrega=='recoger'?'Recoger en '+(DOM.direccion_recoger||'nuestro punto')+(DOM.horario_recoger?', '+DOM.horario_recoger:'')+'. Le avisamos por WhatsApp cuando esté listo.':(envio()?'Domicilio en Bogotá: '+cop(envio())+'. Gratis en pedidos desde '+cop(DOM.gratis_desde)+'.':'Domicilio gratis en Bogotá.')+(window.TOBA_24?' Pedidos hasta el jueves 24, 3 pm: se entregan ese mismo día.':'');
  const waMsg=()=>'Hola Tobá, quiero hacer este pedido:\n'+cart.map(x=>{const f=itemInfo(x);return '• '+x.q+' × '+f.n+' · '+cop(f.p*x.q)+(f.k.id=='bordados'?' (le escribo el nombre para bordar)':'')}).join('\n')+(envio()?'\n• Domicilio · '+cop(envio()):'')+'\nTotal: '+cop(total())+'\n'+delivNote();
 const entSel=()=>typeof DOM.valor=='number'?`<div class="ent" role="radiogroup" aria-label="Entrega"><label><input type="radio" name="ent" value="domicilio"${entrega=='domicilio'?' checked':''}><span>Domicilio en Bogotá</span><b>${sub()>=DOM.gratis_desde?'Gratis':cop(DOM.valor)}</b></label>${DOM.recoger?`<label><input type="radio" name="ent" value="recoger"${entrega=='recoger'?' checked':''}><span>Recoger en ${esc(DOM.direccion_recoger||'nuestro punto')}</span><b>$0</b></label>`:''}</div>`:'';
  const sumBox=()=>`${entSel()}<div class="sub"><span>Productos</span><span>${cop(sub())}</span></div><div class="sub"><span>${entrega=='recoger'?'Recoger':'Domicilio'}</span><span>${envio()?cop(envio()):'$0'}</span></div><div class="tot"><span>Total</span><span>${cop(total())}</span></div><p class="dn">${esc(delivNote())}</p>`;
