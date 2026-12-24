@@ -56,13 +56,13 @@
    "unidad": ["Kit Baño Ecológico", "Kits Baño Ecológico"],
    "medidas": "Bolsa de tela de 23 × 26 cm",
    "imagenes": [
-    "img/organico.webp?v=9",
+    "img/kit-real.webp",
     "img/real-guante.webp",
-    "img/pz-estropajo-espalda.webp",
-    "img/pz-disco-exfoliante.webp",
-    "img/pz-esponja-rectangular.webp",
+    "img/eco-corazon-piedras.webp",
     "img/real-rodaja.webp",
-    "img/pz-bolsa-de-tela.webp"
+    "img/real-disco.webp",
+    "img/real-banda.webp",
+    "img/real-bolsa.webp"
    ],
    "contenido": [
     {
@@ -92,7 +92,7 @@
      "t": "Obsequio: 1 esponja para la cocina"
     }
    ],
-   "nota": "Foto de referencia. El kit trae las piezas de la lista. Los estropajos de este kit vienen sin bordado."
+   "nota": "Fotos de referencia. El kit trae las piezas de la lista. Los estropajos de este kit vienen sin bordado."
   },
   {
    "id": "ecologicos",
@@ -105,6 +105,7 @@
    "lema": "Estropajos de fibra natural para su rutina de baño. Elija la pieza que más le guste.",
    "imagenes": [
     "img/eco-corazones.webp",
+    "img/eco-corazon-piedras.webp",
     "img/eco-rodaja.webp",
     "img/eco-cuadrado.webp",
     "img/eco-pez.webp"
@@ -172,8 +173,11 @@
    "lema": "Estropajos con base de espuma, suaves y listos para usar: corazón, osito, pie, óvalo, guante y espalda.",
    "imagenes": [
     "img/esp-corazones.webp",
+    "img/esp-corazones-matera.webp",
+    "img/esp-osito-canasta.webp",
     "img/esp-pie-corazon.webp",
-    "img/esp-osito.webp",
+    "img/esp-corazon-cerca.webp",
+    "img/esp-corazones-sol.webp",
     "img/esp-pie-piedras.webp"
    ],
    "titulo_lista": "Elija su pieza",
@@ -184,12 +188,12 @@
      "p": 10000
     },
     {
-     "img": "img/esp-osito-sq.webp",
+     "img": "img/esp-osito-canasta.webp",
      "t": "Osito",
      "p": 10000
     },
     {
-     "img": "img/esp-pie-sq.webp",
+     "img": "img/esp-pie-arbol-sq.webp",
      "t": "Pie",
      "p": 10000
     },
