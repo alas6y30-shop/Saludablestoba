@@ -105,14 +105,14 @@ function doGet(e) {
 /** Descuento de un kit que arma el cliente. q = {posición: cantidad}. Mantener igual que descuentoKit en index.html. */
 function descuentoKit_(k, q) {
   if (!k.descuento) { return 0; }
-  var suma = 0, bruto = 0, distintos = 0, juegos = Infinity, pct = 0;
+  var suma = 0, bruto = 0, unidades = 0, juegos = Infinity, pct = 0;
   k.contenido.forEach(function (c, i) {
     var n = q[i] || 0;
     suma += c.p; bruto += c.p * n;
-    if (n) { distintos++; }
+    unidades += n;
     juegos = Math.min(juegos, n);
   });
-  k.descuento.tramos.forEach(function (t) { if (distintos >= t[0]) { pct = t[1]; } });
+  k.descuento.tramos.forEach(function (t) { if (unidades >= t[0]) { pct = t[1]; } });
   return juegos * (suma - k.descuento.completo) + Math.round((bruto - juegos * suma) * pct / 10000) * 100;
 }
 
