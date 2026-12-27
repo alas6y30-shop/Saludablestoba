@@ -68,8 +68,11 @@ header.top .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 .ag{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin-top:24px;align-items:start}
 .ob small{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--mut)}
 .al label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.al input{flex:none;width:22px;height:22px;accent-color:var(--g)}.al span{flex:1}.al b{font-weight:600}.al small{display:block;margin-top:2px;color:var(--mut);font-size:14px;line-height:1.45}.al em{font-style:normal;font-weight:600;white-space:nowrap}
-.ar{position:sticky;top:100px;background:var(--paper);border-radius:10px;padding:22px}.at{list-style:none;margin:0;padding:0}.at li{display:flex;justify-content:space-between;padding:7px 0;color:var(--mut);font-size:14px}.at li.on{color:var(--g)}.at li.on b::after{content:" ✓"}
-.as{border-top:1px solid var(--line);margin:12px 0 16px;padding-top:14px}.as p{margin:0 0 4px;font-size:14px}.as .av{font-size:16px}.as .av b{font:700 28px var(--h);color:var(--ink)}.as .ah{color:var(--lg);font-weight:600}.ar .btn{width:100%;border-radius:6px;margin-top:10px}.cart .ds{color:var(--g);font-weight:600}
+.ar{position:sticky;top:100px;background:var(--paper);border-radius:10px;padding:22px}.inv{margin:0;font-size:15px;line-height:1.45}.inv b{display:block;font:700 20px/1.25 var(--h);color:var(--g);margin-bottom:4px}
+.bar{position:relative;height:10px;border-radius:5px;background:#dfe5e0;margin:36px 34px 66px 0}.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:5px;background:var(--lg);transition:width .45s}.bar span{position:absolute;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;border:2px solid #cfd8d1;color:var(--mut);display:grid;place-items:center;transition:background .3s,transform .3s}.bar span b{font:700 12px var(--h);white-space:nowrap}.bar span small{position:absolute;top:48px;left:50%;transform:translateX(-50%);font-size:11px;line-height:1.25;text-align:center;color:var(--mut)}.bar span.on{background:var(--g);border-color:var(--g);color:#fff;transform:scale(1.12)}
+.kc{margin:0;font-size:14px}.kc b{color:var(--g)}
+.gan{scroll-margin:130px 0 120px;margin:0;padding:14px 16px;background:var(--g);color:#fff;border-radius:0 0 10px 10px;font-size:14px;line-height:1.45;animation:gan .4s}.gan b{display:block;font:700 16px/1.3 var(--h)}@keyframes gan{from{opacity:0;transform:translateY(-10px)}}@media(prefers-reduced-motion:reduce){.gan{animation:none}.bar i,.bar span{transition:none}}
+.as:empty{display:none}.as{border-top:1px solid var(--line);margin:12px 0 16px;padding-top:14px}.as p{margin:0 0 4px;font-size:14px}.as .av{font-size:16px}.as .av b{font:700 28px var(--h);color:var(--ink)}.as .ah{color:var(--lg);font-weight:600}.ar .btn{width:100%;border-radius:6px;margin-top:10px}.cart .ds{color:var(--g);font-weight:600}
 @media(max-width:900px){.arma{padding:22px 18px}.ag{grid-template-columns:1fr;gap:20px}.ar{position:static}}
 .pends{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}
 .pend{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:22px;background:#fff}.pend h3{font-size:17px;line-height:1.3;color:var(--ink)}.pend .pr{margin:0 0 6px;font:600 11px var(--h);letter-spacing:.14em;text-transform:uppercase;color:var(--lg)}.pend ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}.pend .fal{margin:10px 0 0;font-size:14px;color:var(--red);font-weight:600}.pend .btn{margin-top:auto;min-height:44px;padding:0 16px}.pend>:nth-last-child(2){margin-bottom:18px}
@@ -549,7 +552,7 @@ function start(C){
  const armaHTML=k=>`<article class="arma" id="kit-${esc(k.id)}" data-arma="${esc(k.id)}">
   <h3>${esc(k.nombre)}</h3><p class="lema">${esc(k.lema)}</p>${k.entrega?`<p class="ok">${check}${esc(k.entrega)}</p>`:''}${k.falta?`<p class="fal">Borrador, sin publicar. Falta: ${esc(k.falta.join(', '))}</p>`:''}
   <div class="ag"><div class="al">${[0,1].map(x=>(x&&k.contenido.some(c=>c.extra)?'<p class="small">Para sumarle a su kit</p>':'')+k.contenido.map((c,i)=>!!c.extra==!!x?`<label><input type="checkbox" data-pz="${i}"><span><b>${esc(c.t)}</b>${c.d?`<small>${esc(c.d)}</small>`:''}</span><em>${cop(c.p)}</em></label>`:'').join('')).join('')}</div>
-  <div class="ar"><ol class="at">${k.descuento.tramos.map(([n,p])=>`<li data-n="${n}"><b>${p} %</b><span>${n} productos</span></li>`).join('')}<li><b>Kit completo</b><span>${k.contenido.filter(c=>!c.extra).length} productos por ${cop(k.descuento.completo)}</span></li></ol>${k.obsequio?`<p class="ob"><b>De obsequio con el kit completo:</b> ${esc(k.obsequio)}.${k.obsequio_d?`<small>${esc(k.obsequio_d)}</small>`:''}</p>`:''}
+  <div class="ar"><p class="inv"></p><div class="bar" aria-hidden="true"><i></i>${k.descuento.tramos.map(([n,p])=>`<span data-n="${n}" style="left:${n/k.descuento.tramos.at(-1)[0]*100}%"><b>${p} %</b><small>${n}<br>productos</small></span>`).join('')}</div><p class="kc"><b>Kit completo:</b> ${k.contenido.filter(c=>!c.extra).length} productos por <b>${cop(k.descuento.completo)}</b></p>${k.obsequio?`<p class="ob"><b>De obsequio con el kit completo:</b> ${esc(k.obsequio)}.${k.obsequio_d?`<small>${esc(k.obsequio_d)}</small>`:''}</p>`:''}
   <div class="as" aria-live="polite"></div>
   <button type="button" class="btn p" data-todo>Quiero el kit completo</button><button type="button" class="btn o" data-verc>Ver mi pedido</button></div></div><p class="ap" aria-hidden="true"></p></article>`;
  document.querySelectorAll('.lista').forEach(L=>{
@@ -589,12 +592,22 @@ function start(C){
  const desc=()=>C.kits.reduce((s,k)=>s+kitDesc(k).valor,0),sub=()=>bruto()-desc();
  const pintaArma=()=>document.querySelectorAll('[data-arma]').forEach(A=>{const k=kitOf(A.dataset.arma),d=kitDesc(k),base=k.contenido.filter(c=>!c.extra),tot=base.length;
   A.querySelectorAll('[data-pz]').forEach(c=>{c.checked=cart.some(x=>x.k==k.id&&x.i==c.dataset.pz)});
-  A.querySelectorAll('.at li').forEach(l=>l.classList.toggle('on',l.dataset.n?d.n>=+l.dataset.n:d.dist>=tot));
   const lleno=d.dist>=tot,pc=Math.round((1-k.descuento.completo/base.reduce((s,c)=>s+c.p,0))*100),sig=k.descuento.tramos.find(x=>x[0]>d.n&&x[0]-d.n<tot-d.dist),nivel=lleno?99:k.descuento.tramos.filter(x=>x[0]<=d.n).length;
-  const falta=lleno?`Lleva el kit completo con ${pc} % de descuento.`:sig?`Agregue ${sig[0]-d.n} más y gana ${sig[1]} % de descuento.`:`Agregue ${tot-d.dist==1?'el producto que falta':`los ${tot-d.dist} que faltan`} y lleva el kit completo por ${cop(k.descuento.completo)}.`;
-  A.querySelector('.as').innerHTML=(d.n?`<p>${d.n==1?'1 producto':d.n+' productos'}</p><p class="av">${d.valor?`<s>${cop(d.bruto)}</s> `:''}<b>${cop(d.bruto-d.valor)}</b></p>${d.valor?`<p class="ah">Ahorra ${cop(d.valor)}</p>`:''}`:'')+`<p>${falta}</p>`;
-  A.querySelector('.ap').innerHTML=(d.n?`<b>${cop(d.bruto-d.valor)}</b> `:'')+`<span>${falta}</span>`;
-  if(A._niv!=null&&nivel>A._niv){const F=$('felic');F.innerHTML=`<b>¡Felicitaciones!</b> ${lleno?`Lleva el kit completo y gana ${pc} % de descuento.`:`Por llevar ${d.n} productos, gana ${k.descuento.tramos[nivel-1][1]} % de descuento.`}`;F.classList.add('on');clearTimeout(F._h);F._h=setTimeout(()=>F.classList.remove('on'),6000)}
+  const falta=lleno?(k.obsequio?'Lleva de obsequio las dos hojas para escribir.':'Lleva todos los productos del kit.'):sig?`Agregue ${sig[0]-d.n} más y gana ${sig[1]} % de descuento.`:`Agregue ${tot-d.dist==1?'el producto que falta':`los ${tot-d.dist} que faltan`} y lleva el kit completo por ${cop(k.descuento.completo)}.`;
+  const T=k.descuento.tramos,gano=lleno?pc:nivel?T[nivel-1][1]:0;
+  A.querySelector('.bar i').style.width=Math.min(100,d.n/T.at(-1)[0]*100)+'%';
+  A.querySelectorAll('.bar span').forEach(e=>e.classList.toggle('on',d.n>=+e.dataset.n));
+  A.querySelector('.inv').innerHTML=gano?`<b>¡Ya ganó ${gano} % de descuento${lleno?' en el kit completo':''}!</b>${falta}`:d.n?`<b>¡Va muy bien!</b>${falta}`:`<b>¡Empiece el 2027 ganando!</b>Elija ${T[0][0]} productos y gane ${T[0][1]} %. Su descuento crece con cada ${T[0][0]} que sume.`;
+  A.querySelector('.as').innerHTML=d.n?`<p>Lleva ${d.n==1?'1 producto':d.n+' productos'}</p><p class="av">${d.valor?`<s>${cop(d.bruto)}</s> `:''}<b>${cop(d.bruto-d.valor)}</b></p>${d.valor?`<p class="ah">Ahorra ${cop(d.valor)}</p>`:''}`:'';
+  A.querySelector('.ap').innerHTML=(d.n?`<b>${cop(d.bruto-d.valor)}${gano?` · ya ganó ${gano} %`:''}</b> `:'')+`<span>${falta}</span>`;
+  // Al subir de nivel, la frase sale debajo del producto que se acaba de elegir; si subió desde el carrito, sale arriba.
+  let G=A.querySelector('.gan');if(G&&nivel!=A._niv){G.remove();G=null}
+  if(A._niv!=null&&nivel>A._niv){const c=A._ult!=null&&A.querySelector('[data-pz="'+A._ult+'"]');
+   if(c){G=document.createElement('p');G.className='gan';G.setAttribute('role','status');c.closest('label').after(G)}
+   else{const F=$('felic');F.innerHTML=`<b>¡Felicitaciones!</b> Ya ganó ${gano} % de descuento${lleno?' en el kit completo':''}.`;F.classList.add('on');clearTimeout(F._h);F._h=setTimeout(()=>F.classList.remove('on'),6000)}}
+  if(G)G.innerHTML=`<b>¡Felicitaciones! Ya ganó ${gano} % de descuento${lleno?' en el kit completo':''}.</b>${falta}`;
+  if(G&&nivel!=A._niv)G.scrollIntoView({block:'nearest'});
+  A._ult=null;
   A._niv=nivel;
   A.querySelector('[data-todo]').hidden=lleno});
  const envio=()=>entrega=='recoger'||typeof DOM.valor!='number'?0:(sub()>=DOM.gratis_desde?0:DOM.valor);
@@ -643,7 +656,7 @@ const entSel=()=>typeof DOM.valor=='number'?`<div class="ent" role="radiogroup" 
   const p=e.target.closest('[data-addp]');if(p){addItem(p.dataset.addp,+p.dataset.i,1)}
  });
  $('catalogo').addEventListener('change',e=>{const c=e.target.closest('[data-pz]');if(!c)return;const id=c.closest('[data-arma]').dataset.arma,i=+c.dataset.pz;
-  if(c.checked)cart.push({k:id,i,q:1});else cart=cart.filter(x=>!(x.k==id&&x.i==i));save();badge();ev1('toba-arma-kit','Armó su kit');eng()});
+  c.closest('[data-arma]')._ult=c.checked?i:null;if(c.checked)cart.push({k:id,i,q:1});else cart=cart.filter(x=>!(x.k==id&&x.i==i));save();badge();ev1('toba-arma-kit','Armó su kit');eng()});
  $('catalogo').addEventListener('click',e=>{const A=e.target.closest('[data-arma]');if(!A)return;
   if(e.target.closest('[data-todo]')){const k=kitOf(A.dataset.arma);k.contenido.forEach((c,i)=>{if(!c.extra&&!cart.some(x=>x.k==k.id&&x.i==i))cart.push({k:k.id,i,q:1})});save();badge();openCart()}
   if(e.target.closest('[data-verc]'))openCart()});
