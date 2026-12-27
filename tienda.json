@@ -3,6 +3,7 @@
  "kits": [
   {
    "id": "momentos",
+   "seccion": "kits",
    "nombre": "Caja Momentos Tobá",
    "lema": "Una caja de madera para regalar una pausa: una bomba de cacao con jamaica, infusiones de jamaica y todo para prepararlas y servirlas.",
    "precio": 89900,
@@ -48,6 +49,7 @@
   },
   {
    "id": "bano",
+   "seccion": "bano",
    "nombre": "Kit Baño Ecológico Tobá",
    "lema": "Paquete ecológico de estropajos para el baño, en bolsa de tela Tobá. Trae 5 estropajos y una esponja para la cocina de obsequio.",
    "precio": 69900,
@@ -96,6 +98,7 @@
   },
   {
    "id": "ecologicos",
+   "seccion": "bano",
    "nombre": "Estropajos ecológicos Tobá",
    "precio": null,
    "precio_texto": "$15.000 c/u",
@@ -130,6 +133,7 @@
   },
   {
    "id": "bordados",
+   "seccion": "bano",
    "nombre": "Estropajos personalizados Tobá",
    "lema": "Estropajos bordados con un nombre, para regalar algo único.",
    "precio": null,
@@ -164,6 +168,7 @@
   },
   {
    "id": "espuma",
+   "seccion": "bano",
    "nombre": "Estropajos de espuma Tobá",
    "precio": null,
    "precio_texto": "Desde $10.000",
@@ -217,6 +222,7 @@
   },
   {
    "id": "jamaica",
+   "seccion": "infusiones",
    "nombre": "Flor de Jamaica Tobá",
    "lema": "Flor de jamaica 100 % natural, lista para preparar en infusión caliente o en bebida fría. Prepárela a su gusto: sola, con canela o con naranja.",
    "precio": null,
@@ -243,7 +249,23 @@
    "nota": "Escríbanos por WhatsApp para elegir su presentación y agendar la entrega.",
    "entrega": "Domicilio en Bogotá: $12.000 en pedidos menores de $50.000 y gratis desde $50.000. También puede recoger en Carrera 24B # 42-55 Sur, de lunes a sábado de 9 am a 6 pm.",
    "precio_texto": "$20.000 c/u"
-  }
+  },
+  {"id": "inicio-ano", "seccion": "kits", "nombre": "Kit de iniciación del año", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": [{"t": "Sales marinas"}, {"t": "Bomba de baño"}, {"t": "Estropajo"}, {"t": "Toallita desmaquillante de algodón"}, {"t": "3 o 5 aceites: almendra, coco, ricino, lavanda y aguacate"}, {"t": "Solo con 5 aceites: shampoo, exfoliante, compresa de semillas y hierbas para vaporizaciones"}]},
+  {"id": "frutales", "seccion": "infusiones", "nombre": "Infusiones frutales", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": [{"t": "Naranja, caja x 10"}, {"t": "Naranja, caja x 20"}, {"t": "Piña, caja x 10"}, {"t": "Piña, caja x 20"}, {"t": "Limón, caja x 10"}, {"t": "Limón, caja x 20"}]},
+  {"id": "mezclas", "seccion": "infusiones", "nombre": "Mezclas listas con jamaica", "falta": ["precio"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": [{"t": "Con canela de Ceilán"}, {"t": "Con clavos de olor"}, {"t": "Con anís estrellado"}, {"t": "Mezcla completa"}]},
+  {"id": "tes", "seccion": "infusiones", "nombre": "Tés colombianos", "falta": ["cuáles son", "precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "infusor", "seccion": "infusores", "nombre": "Infusores", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "teteras", "seccion": "infusores", "nombre": "Teteras", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "pocillos", "seccion": "infusores", "nombre": "Pocillos", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "bombas", "seccion": "bano", "nombre": "Bombas de baño", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "exfoliantes", "seccion": "bano", "nombre": "Exfoliantes", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "jabones", "seccion": "bano", "nombre": "Jabones", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "shampoo", "seccion": "bano", "nombre": "Shampoo", "falta": ["precio", "foto", "tamaño"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "limpiadores", "seccion": "bano", "nombre": "Limpiadores de cara", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "toallitas", "seccion": "bano", "nombre": "Toallitas desmaquillantes de tela (algodón)", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "compresa-agua", "seccion": "compresas", "nombre": "Compresa de agua", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "compresa-semillas", "seccion": "compresas", "nombre": "Compresa de semillas", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
+  {"id": "compresa-peluche", "seccion": "compresas", "nombre": "Compresa de peluche", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []}
  ],
  "entrega": "Domicilio incluido en Bogotá en este kit. Seguimos recibiendo pedidos de Navidad: después del pago le agendamos la entrega por WhatsApp.",
  "wompi_url": "https://script.google.com/macros/s/AKfycbwurNlM3E8NKi3g1Qb-Kjwe0mBwWBBE09Fr9z5C83aYg6pekzerw6_LN-VN7KsM3rP2Cw/exec",
