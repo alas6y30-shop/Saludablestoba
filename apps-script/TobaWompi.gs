@@ -67,6 +67,8 @@ function doGet(e) {
     if (!lineas.length) { throw new Error('Carrito vacío'); }
     Object.keys(piezas).forEach(function (id) {
       var d = descuentoKit_(porId[id], piezas[id]);
+      var k = porId[id], completo = k.contenido.every(function (c, i) { return c.extra || piezas[id][i]; });
+      if (k.obsequio && completo) { lineas.push('Obsequio: ' + k.obsequio); }
       if (d) { subtotal -= d; lineas.push('Descuento ' + porId[id].nombre + ' (-$' + d + ')'); }
     });
     var dom = tienda.domicilio || {}, envio = 0;
@@ -108,9 +110,9 @@ function descuentoKit_(k, q) {
   var suma = 0, bruto = 0, unidades = 0, juegos = Infinity, pct = 0;
   k.contenido.forEach(function (c, i) {
     var n = q[i] || 0;
-    suma += c.p; bruto += c.p * n;
-    unidades += n;
-    juegos = Math.min(juegos, n);
+    bruto += c.p * n; unidades += n;
+    if (c.extra) { return; }
+    suma += c.p; juegos = Math.min(juegos, n);
   });
   k.descuento.tramos.forEach(function (t) { if (unidades >= t[0]) { pct = t[1]; } });
   return juegos * (suma - k.descuento.completo) + Math.round((bruto - juegos * suma) * pct / 10000) * 100;
