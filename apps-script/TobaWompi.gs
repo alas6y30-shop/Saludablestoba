@@ -28,7 +28,8 @@ var CONFIG = {
   CHECKOUT: 'https://checkout.wompi.co/p/',
   HOJA: 'Pagos Wompi',
   AVISAR_A: [],
-  MAX_UNIDADES: 50
+  MAX_UNIDADES: 50,
+  VERSION: '2026-12-27'
 };
 var ENCABEZADOS = ['Fecha', 'Referencia', 'Estado', 'Cliente', 'Celular', 'Correo', 'Ciudad', 'Dirección',
   'Productos', 'Subtotal', 'Envío', 'Total', 'ID transacción Wompi', 'Medio de pago', 'Actualizado'];
@@ -37,6 +38,7 @@ var ENCABEZADOS = ['Fecha', 'Referencia', 'Estado', 'Cliente', 'Celular', 'Corre
 function doGet(e) {
   try {
     var p = (e && e.parameter) || {};
+    if (p.version) { return json_({ version: CONFIG.VERSION }); }
     var props = PropertiesService.getScriptProperties();
     var llave = props.getProperty('WOMPI_PUBLIC_KEY'), secreto = props.getProperty('WOMPI_INTEGRITY_SECRET');
     if (!llave || !secreto) { return json_({ error: 'Wompi no está configurado' }); }
@@ -78,6 +80,7 @@ function doGet(e) {
       lineas.push('Entrega: DOMICILIO en Bogotá ' + (envio ? '($' + envio + ')' : '(gratis)'));
     }
     var total = subtotal + envio;
+    if (p.total && Number(p.total) !== total) { throw new Error('El total cambió: $' + total); }
     var centavos = Math.round(total * 100);
     var ref = 'TOBA-' + Utilities.formatDate(new Date(), 'America/Bogota', 'yyMMdd-HHmmss') + '-' +
       Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -97,7 +100,7 @@ function doGet(e) {
     var url = CONFIG.CHECKOUT + '?' + Object.keys(q).map(function (k) {
       return encodeURIComponent(k) + '=' + encodeURIComponent(q[k]);
     }).join('&');
-    return json_({ url: url, referencia: ref });
+    return json_({ url: url, referencia: ref, total: total });
   } catch (err) {
     return json_({ error: String(err.message || err) });
   }
