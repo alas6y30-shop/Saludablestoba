@@ -47,10 +47,10 @@ function doGet(e) {
     var tienda = tienda_();
     var porId = {};
     (tienda.kits || []).forEach(function (x) { porId[x.id] = x; });
-    var lineas = [], subtotal = 0;
+    var lineas = [], subtotal = 0, piezas = {};
     String(p.items).split(',').slice(0, 40).forEach(function (par) {
       var a = par.split(':'), n = parseInt(a[1], 10), ids = String(a[0]).split('.'), k = porId[ids[0]], precio, nombre;
-      if (!k || !(n >= 1 && n <= CONFIG.MAX_UNIDADES)) { throw new Error('Producto inválido: ' + par); }
+      if (!k || k.falta || !(n >= 1 && n <= CONFIG.MAX_UNIDADES)) { throw new Error('Producto inválido: ' + par); }
       if (ids.length === 1) {
         if (typeof k.precio !== 'number' || !k.wompi_link) { throw new Error('Producto sin precio: ' + par); }
         precio = k.precio; nombre = (k.unidad && k.unidad[0]) || k.nombre;
@@ -58,11 +58,17 @@ function doGet(e) {
         var c = (k.contenido || [])[parseInt(ids[1], 10)];
         if (!c || typeof c.p !== 'number') { throw new Error('Producto sin precio: ' + par); }
         precio = c.p; nombre = k.nombre + ' · ' + c.t;
+        var q = piezas[k.id] = piezas[k.id] || {}, pos = parseInt(ids[1], 10);
+        q[pos] = (q[pos] || 0) + n;
       }
       subtotal += precio * n;
       lineas.push(n + ' x ' + nombre + ' ($' + precio + ')');
     });
     if (!lineas.length) { throw new Error('Carrito vacío'); }
+    Object.keys(piezas).forEach(function (id) {
+      var d = descuentoKit_(porId[id], piezas[id]);
+      if (d) { subtotal -= d; lineas.push('Descuento ' + porId[id].nombre + ' (-$' + d + ')'); }
+    });
     var dom = tienda.domicilio || {}, envio = 0;
     if (recoger) { lineas.push('Entrega: RECOGER (coordinar lugar por WhatsApp)'); }
     else {
@@ -94,6 +100,20 @@ function doGet(e) {
   } catch (err) {
     return json_({ error: String(err.message || err) });
   }
+}
+
+/** Descuento de un kit que arma el cliente. q = {posición: cantidad}. Mantener igual que descuentoKit en index.html. */
+function descuentoKit_(k, q) {
+  if (!k.descuento) { return 0; }
+  var suma = 0, bruto = 0, distintos = 0, juegos = Infinity, pct = 0;
+  k.contenido.forEach(function (c, i) {
+    var n = q[i] || 0;
+    suma += c.p; bruto += c.p * n;
+    if (n) { distintos++; }
+    juegos = Math.min(juegos, n);
+  });
+  k.descuento.tramos.forEach(function (t) { if (distintos >= t[0]) { pct = t[1]; } });
+  return juegos * (suma - k.descuento.completo) + Math.round((bruto - juegos * suma) * pct / 10000) * 100;
 }
 
 /** Wompi llama aquí cada vez que cambia el estado de un pago. */
