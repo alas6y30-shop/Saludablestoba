@@ -130,7 +130,7 @@ section{padding:84px 0}
 .cart .it .n{flex:1;font-size:14px;line-height:1.3}.cart .it .n b{display:block;font-weight:600}.cart .it .n span{color:var(--g);font-weight:600}
 .cart .it .qc{display:inline-flex;align-items:center;border:1px solid #ccc;border-radius:6px}.cart .it .qc button{width:32px;height:32px;border:0;background:#fff;font-size:18px;cursor:pointer}.cart .it .qc output{min-width:24px;text-align:center;font-weight:600}
 .cart .rm{border:0;background:none;color:#999;font-size:12px;text-decoration:underline;cursor:pointer;margin-top:4px;padding:0}
-.cart .cf{padding:16px 20px 22px;border-top:1px solid #eee;background:#fff;color:var(--ink)}.cart .tot{display:flex;justify-content:space-between;font:700 20px Outfit,sans-serif;margin-bottom:6px}.cart .dn{font-size:13px;color:#555;margin:0 0 12px}
+.cart .cf{scroll-margin-top:62px;padding:16px 20px 22px;border-top:1px solid #eee;background:#fff;color:var(--ink)}.cart .tot{display:flex;justify-content:space-between;font:700 20px Outfit,sans-serif;margin-bottom:6px}.cart .dn{font-size:13px;color:#555;margin:0 0 12px}
 .cart .cf .btn{width:100%;border-radius:6px;margin-top:8px}.cart .vac{background:none;border:0;color:#777;text-decoration:underline;font-size:13px;margin-top:10px;cursor:pointer}.cart .empty{padding:30px 0;color:#666;text-align:center}
 .ent{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.ent label{display:flex;align-items:center;gap:10px;border:1px solid #ddd;border-radius:8px;padding:10px 12px;font-size:14px;cursor:pointer}.ent label:has(input:checked){border-color:var(--g);background:#f3f8f5}.ent span{flex:1}.ent input{accent-color:var(--g);width:18px;height:18px}.cart .sub{display:flex;justify-content:space-between;font-size:14px;color:#555;margin-bottom:4px}
 .payf{display:flex;flex-direction:column;gap:8px;margin:4px 0 0}.payf input{height:46px;border:1px solid #ccc;border-radius:6px;padding:0 12px;font:16px Outfit,sans-serif}.payf .btn{margin-top:4px}.perr{color:#b3261e;font-size:13px;margin:0}
@@ -622,6 +622,7 @@ function start(C){
    else{const F=$('felic');F.innerHTML=`<b>¡Felicitaciones!</b> Ya ganó ${gano} % de descuento${lleno?' en el kit completo':''}.`;F.classList.add('on');clearTimeout(F._h);F._h=setTimeout(()=>F.classList.remove('on'),6000)}}
   if(G)G.innerHTML=`<b>¡Felicitaciones! Ya ganó ${gano} % de descuento${lleno?' en el kit completo':''}.</b>${falta}`;
   if(G&&nivel!=A._niv)G.scrollIntoView({block:'nearest'});
+  const V=A.querySelector('[data-verc]');V.textContent=d.n?`Pagar mi kit · ${cop(d.bruto-d.valor)}`:'Ver mi pedido';V.classList.toggle('p',lleno);V.classList.toggle('o',!lleno);
   A._ult=null;
   A._niv=nivel;
   A.querySelector('[data-todo]').hidden=lleno});
@@ -679,8 +680,8 @@ const entSel=()=>typeof DOM.valor=='number'?`<div class="ent" role="radiogroup" 
  $('catalogo').addEventListener('click',e=>{const A=e.target.closest('[data-arma]');if(!A)return;
   const z=e.target.closest('[data-tz]');if(z){const id=A.dataset.arma,l=z.closest('label'),i=+l.querySelector('[data-pz]').dataset.pz,v=tamano(kitOf(id),i),j=+z.dataset.tz,q=cart.filter(x=>x.k==id&&(x.i==i||x.i==v)).reduce((s,x)=>s+x.q,0);
    l._tz=j;if(!q)A._ult=i;cart=cart.filter(x=>!(x.k==id&&(x.i==i||x.i==v)));cart.push({k:id,i:j,q:q||1});save();badge();return}
-  if(e.target.closest('[data-todo]')){const k=kitOf(A.dataset.arma);k.contenido.forEach((c,i)=>{const v=tamano(k,i),cubre=v>=0&&k.contenido[v].cubre;if(!c.extra&&v>=0&&!cubre)cart=cart.filter(x=>!(x.k==k.id&&x.i==v));if(!c.extra&&!cart.some(x=>x.k==k.id&&(x.i==i||(cubre&&x.i==v))))cart.push({k:k.id,i,q:1})});save();badge();openCart()}
-  if(e.target.closest('[data-verc]'))openCart()});
+  if(e.target.closest('[data-todo]')){const k=kitOf(A.dataset.arma);k.contenido.forEach((c,i)=>{const v=tamano(k,i),cubre=v>=0&&k.contenido[v].cubre;if(!c.extra&&v>=0&&!cubre)cart=cart.filter(x=>!(x.k==k.id&&x.i==v));if(!c.extra&&!cart.some(x=>x.k==k.id&&(x.i==i||(cubre&&x.i==v))))cart.push({k:k.id,i,q:1})});save();badge();openCart();$('cartFoot').scrollIntoView({block:'start'})}
+  if(e.target.closest('[data-verc]')){openCart();$('cartFoot').scrollIntoView({block:'start'})}});
  badge();pintaArma();
  if(/^#[\w-]+$/.test(location.hash))document.querySelector(location.hash)?.scrollIntoView();
 }
