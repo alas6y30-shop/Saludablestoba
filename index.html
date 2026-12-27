@@ -662,8 +662,10 @@ const entSel=()=>typeof DOM.valor=='number'?`<div class="ent" role="radiogroup" 
   if(!String(d.nombre||'').trim()||tel.length<10||(entrega!='recoger'&&!String(d.dir||'').trim())){er.textContent=entrega=='recoger'?'Escriba su nombre y su celular.':'Escriba su nombre, su celular y la dirección de entrega.';er.hidden=false;return}
   er.hidden=true;b.disabled=true;b.textContent='Abriendo el pago…';ev('toba-pagar-carrito','Pagar carrito');eng();
   const items=cart.map(x=>(x.i==null?x.k:x.k+'.'+x.i)+':'+x.q).join(',');
-  try{const r=await fetch(C.wompi_url+'?'+new URLSearchParams({items,entrega,nombre:d.nombre,tel,dir:d.dir||'',ciudad:'Bogotá'})).then(r=>r.json());
-   if(!r.url)throw new Error(r.error||'sin enlace');location.href=r.url}
+  try{const r=await fetch(C.wompi_url+'?'+new URLSearchParams({items,entrega,nombre:d.nombre,tel,dir:d.dir||'',ciudad:'Bogotá',total:total()})).then(r=>r.json());
+   if(!r.url)throw new Error(r.error||'sin enlace');
+   // Con descuento, solo se paga si el script confirma el mismo total que ve el cliente.
+   if(desc()&&r.total!==total())throw new Error('total distinto');location.href=r.url}
   catch(x){er.textContent='No pudimos abrir el pago en este momento. Envíenos el pedido por WhatsApp y se lo cobramos.';er.hidden=false;b.disabled=false;b.textContent='Pagar '+cop(total())+' en línea'}
  });
  document.addEventListener('keydown',e=>{if(e.key=='Escape')closeCart()});
