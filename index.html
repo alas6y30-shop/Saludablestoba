@@ -61,6 +61,8 @@ header.top .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 .secs{display:none}
 @media(max-width:900px){html{scroll-padding-top:128px}.secs{display:flex;gap:8px;overflow-x:auto;padding:0 24px 12px;scrollbar-width:none}.secs::-webkit-scrollbar{display:none}.secs a{flex:none;display:flex;align-items:center;min-height:36px;padding:0 16px;border:1px solid var(--g);border-radius:999px;color:var(--g);text-decoration:none;font:600 13px var(--h)}}
 .lista:not(:empty){margin-top:48px}
+.felic{position:fixed;left:50%;top:18px;transform:translate(-50%,-160%);width:min(440px,calc(100% - 32px));background:var(--g);color:#fff;border-radius:12px;padding:18px 22px;z-index:80;text-align:center;font-size:16px;line-height:1.4;box-shadow:0 12px 34px rgba(0,0,0,.3);visibility:hidden;transition:transform .35s,visibility .35s}.felic.on{transform:translate(-50%,0);visibility:visible}.felic b{display:block;font:700 21px var(--h)}
+.ap{display:none}@media(max-width:900px){.ap{display:block;position:sticky;bottom:0;margin:18px -18px -22px;padding:14px 92px 14px 18px;background:var(--g);color:#fff;font-size:14px;line-height:1.35;border-radius:0 0 11px 11px;z-index:5}.ap b{display:block;font:700 18px var(--h)}}@media(prefers-reduced-motion:reduce){.felic{transition:none}}
 .arma{border:1px solid var(--line);border-radius:12px;padding:32px;margin-top:40px;background:#fff}.arma h3{font-size:clamp(24px,2.6vw,32px);text-transform:uppercase;line-height:1.15;color:var(--ink)}.arma .lema{margin:10px 0 0}.arma .fal{color:var(--red);font-weight:600;font-size:14px}
 .ag{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin-top:24px;align-items:start}
 .al label{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.al input{flex:none;width:22px;height:22px;accent-color:var(--g)}.al span{flex:1}.al b{font-weight:600}.al small{display:block;color:var(--mut);font-size:13px}.al em{font-style:normal;font-weight:600;white-space:nowrap}
@@ -502,9 +504,9 @@ const check='<svg viewBox="0 0 16 16" fill="none" stroke="#24594c" stroke-width=
 fetch('tienda.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>{document.querySelector('.lista').textContent='No pudimos cargar los productos. Recargue la página o escríbanos por WhatsApp.'});
 // q = {posición: cantidad}. Mantener igual que descuentoKit_ en apps-script/TobaWompi.gs
 function descuentoKit(k,q){
- const r={n:0,bruto:0,valor:0};if(!k.descuento)return r;
+ const r={n:0,dist:0,bruto:0,valor:0};if(!k.descuento)return r;
  let suma=0,juegos=Infinity,pct=0;
- k.contenido.forEach((c,i)=>{const n=q[i]||0;suma+=c.p;r.bruto+=c.p*n;if(n)r.n++;juegos=Math.min(juegos,n)});
+ k.contenido.forEach((c,i)=>{const n=q[i]||0;suma+=c.p;r.bruto+=c.p*n;r.n+=n;if(n)r.dist++;juegos=Math.min(juegos,n)});
  k.descuento.tramos.forEach(t=>{if(r.n>=t[0])pct=t[1]});
  r.valor=juegos*(suma-k.descuento.completo)+Math.round((r.bruto-juegos*suma)*pct/10000)*100;
  return r;
@@ -541,13 +543,13 @@ function start(C){
  // Un producto con "falta" en tienda.json sale como «Muy pronto», sin precio; con ?borrador en la dirección se ve qué le falta.
  const borrador=new URLSearchParams(location.search).has('borrador');
  const pendHTML=k=>`<article class="pend" id="kit-${esc(k.id)}"><p class="pr">Muy pronto</p><h3>${esc(k.nombre)}</h3>${k.contenido.length?`<ul>${k.contenido.map(c=>`<li>${esc(c.t)}</li>`).join('')}</ul>`:''}${borrador?`<p class="fal">Falta: ${esc(k.falta.join(', '))}</p>`:''}<a class="btn o" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero saber cuándo está disponible: '+k.nombre+'.')}" rel="noopener">Pregunte por WhatsApp</a></article>`;
- // Kit que arma el cliente: descuento por cantidad de productos distintos y precio fijo del kit completo. Misma cuenta en apps-script/TobaWompi.gs.
+ // Kit que arma el cliente: descuento por cantidad de productos y precio fijo del kit completo. Misma cuenta en apps-script/TobaWompi.gs.
  const armaHTML=k=>`<article class="arma" id="kit-${esc(k.id)}" data-arma="${esc(k.id)}">
   <h3>${esc(k.nombre)}</h3><p class="lema">${esc(k.lema)}</p>${k.falta?`<p class="fal">Borrador, sin publicar. Falta: ${esc(k.falta.join(', '))}</p>`:''}
   <div class="ag"><div class="al">${k.contenido.map((c,i)=>`<label><input type="checkbox" data-pz="${i}"><span><b>${esc(c.t)}</b>${c.d?`<small>${esc(c.d)}</small>`:''}</span><em>${cop(c.p)}</em></label>`).join('')}</div>
-  <div class="ar"><ol class="at">${k.descuento.tramos.map(([n,p])=>`<li data-n="${n}"><b>${p} %</b><span>${n} productos</span></li>`).join('')}<li data-n="${k.contenido.length}"><b>Kit completo</b><span>${cop(k.descuento.completo)}</span></li></ol>
+  <div class="ar"><ol class="at">${k.descuento.tramos.map(([n,p])=>`<li data-n="${n}"><b>${p} %</b><span>${n} productos</span></li>`).join('')}<li><b>Kit completo</b><span>${cop(k.descuento.completo)}</span></li></ol>
   <div class="as" aria-live="polite"></div>
-  <button type="button" class="btn p" data-todo>Quiero el kit completo</button><button type="button" class="btn o" data-verc>Ver mi pedido</button></div></div></article>`;
+  <button type="button" class="btn p" data-todo>Quiero el kit completo</button><button type="button" class="btn o" data-verc>Ver mi pedido</button></div></div><p class="ap" aria-hidden="true"></p></article>`;
  document.querySelectorAll('.lista').forEach(L=>{
   const ks=C.kits.filter(k=>k.seccion==L.dataset.lista),ver=k=>!k.falta||(borrador&&k.descuento),ok=ks.filter(ver),pe=ks.filter(k=>!ver(k));
   L.innerHTML=ok.map(k=>k.descuento?armaHTML(k):kitHTML(k)).join('')+(pe.length?`<div class="pends">${pe.map(pendHTML).join('')}</div>`:'');
@@ -585,10 +587,14 @@ function start(C){
  const desc=()=>C.kits.reduce((s,k)=>s+kitDesc(k).valor,0),sub=()=>bruto()-desc();
  const pintaArma=()=>document.querySelectorAll('[data-arma]').forEach(A=>{const k=kitOf(A.dataset.arma),d=kitDesc(k),tot=k.contenido.length;
   A.querySelectorAll('[data-pz]').forEach(c=>{c.checked=cart.some(x=>x.k==k.id&&x.i==c.dataset.pz)});
-  A.querySelectorAll('.at li').forEach(l=>l.classList.toggle('on',d.n>=+l.dataset.n));
-  const sig=k.descuento.tramos.find(x=>x[0]>d.n),f=sig?sig[0]-d.n:tot-d.n;
-  A.querySelector('.as').innerHTML=(d.n?`<p>${d.n} de ${tot} productos</p><p class="av">${d.valor?`<s>${cop(d.bruto)}</s> `:''}<b>${cop(d.bruto-d.valor)}</b></p>${d.valor?`<p class="ah">Ahorra ${cop(d.valor)}</p>`:''}`:'<p>Elija sus productos.</p>')+(f>0?`<p>${sig?`Agregue ${f} más y tiene ${sig[1]} % de descuento.`:`Con ${f} más completa el kit por ${cop(k.descuento.completo)}.`}</p>`:'');
-  A.querySelector('[data-todo]').hidden=d.n>=tot});
+  A.querySelectorAll('.at li').forEach(l=>l.classList.toggle('on',l.dataset.n?d.n>=+l.dataset.n:d.dist>=tot));
+  const lleno=d.dist>=tot,pc=Math.round((1-k.descuento.completo/k.contenido.reduce((s,c)=>s+c.p,0))*100),sig=k.descuento.tramos.find(x=>x[0]>d.n),nivel=lleno?99:k.descuento.tramos.filter(x=>x[0]<=d.n).length;
+  const falta=lleno?`Lleva el kit completo con ${pc} % de descuento.`:sig?`Agregue ${sig[0]-d.n} más y gana ${sig[1]} % de descuento.`:`Agregue ${tot-d.dist==1?'el producto que falta':`los ${tot-d.dist} que faltan`} y lleva el kit completo por ${cop(k.descuento.completo)}.`;
+  A.querySelector('.as').innerHTML=(d.n?`<p>${d.n==1?'1 producto':d.n+' productos'}</p><p class="av">${d.valor?`<s>${cop(d.bruto)}</s> `:''}<b>${cop(d.bruto-d.valor)}</b></p>${d.valor?`<p class="ah">Ahorra ${cop(d.valor)}</p>`:''}`:'')+`<p>${falta}</p>`;
+  A.querySelector('.ap').innerHTML=(d.n?`<b>${cop(d.bruto-d.valor)}</b> `:'')+`<span>${falta}</span>`;
+  if(A._niv!=null&&nivel>A._niv){const F=$('felic');F.innerHTML=`<b>¡Felicitaciones!</b> ${lleno?`Lleva el kit completo y gana ${pc} % de descuento.`:`Por llevar ${d.n} productos, gana ${k.descuento.tramos[nivel-1][1]} % de descuento.`}`;F.classList.add('on');clearTimeout(F._h);F._h=setTimeout(()=>F.classList.remove('on'),6000)}
+  A._niv=nivel;
+  A.querySelector('[data-todo]').hidden=lleno});
  const envio=()=>entrega=='recoger'||typeof DOM.valor!='number'?0:(sub()>=DOM.gratis_desde?0:DOM.valor);
  const delivNote=()=>entrega=='recoger'?'Recoger en '+(DOM.direccion_recoger||'nuestro punto')+(DOM.horario_recoger?', '+DOM.horario_recoger:'')+'. Le avisamos por WhatsApp cuando esté listo.':(envio()?'Domicilio en Bogotá: '+cop(envio())+'. Gratis en pedidos desde '+cop(DOM.gratis_desde)+'.':'Domicilio gratis en Bogotá.')+(window.TOBA_24?' Pedidos hasta el jueves 24, 3 pm: se entregan ese mismo día.':'');
  const waMsg=()=>'Hola Tobá, quiero hacer este pedido:\n'+cart.map(x=>{const f=itemInfo(x);return '• '+x.q+' × '+f.n+' · '+cop(f.p*x.q)+(f.k.id=='bordados'?' (le escribo el nombre para bordar)':'')}).join('\n')+(desc()?'\n• Descuento del kit · −'+cop(desc()):'')+(envio()?'\n• Domicilio · '+cop(envio()):'')+'\nTotal: '+cop(total())+'\n'+delivNote();
@@ -645,6 +651,7 @@ const entSel=()=>typeof DOM.valor=='number'?`<div class="ent" role="radiogroup" 
 }
 </script>
 <div class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Carrito"><div class="sh" data-close></div><div class="pn"><div class="ch"><h3>Su pedido</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div><div class="its" id="cartItems"></div><div class="cf" id="cartFoot"></div></div></div>
+<div class="felic" id="felic" role="status"></div>
 <div class="toast" id="toast" role="status"><span id="toastT">Agregado al carrito</span><button type="button" id="toastV">Ver carrito</button></div>
 </body>
 </html>
