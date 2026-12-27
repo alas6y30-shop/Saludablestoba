@@ -63,7 +63,7 @@ header.top .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 .lista:not(:empty){margin-top:48px}
 .felic{position:fixed;left:50%;top:18px;transform:translate(-50%,-160%);width:min(440px,calc(100% - 32px));background:var(--g);color:#fff;border-radius:12px;padding:18px 22px;z-index:80;text-align:center;font-size:16px;line-height:1.4;box-shadow:0 12px 34px rgba(0,0,0,.3);visibility:hidden;transition:transform .35s,visibility .35s}.felic.on{transform:translate(-50%,0);visibility:visible}.felic b{display:block;font:700 21px var(--h)}
 .ap{display:none}@media(max-width:900px){.ap{display:block;position:sticky;bottom:0;margin:18px -18px -22px;padding:14px 92px 14px 18px;background:var(--g);color:#fff;font-size:14px;line-height:1.35;border-radius:0 0 11px 11px;z-index:5}.ap b{display:block;font:700 18px var(--h)}}@media(prefers-reduced-motion:reduce){.felic{transition:none}}
-.ob{margin:10px 0 0;font-size:14px;color:var(--g)}
+.obs{margin:24px 0 0;padding:16px 20px;border-radius:10px;background:#eaf2ee;color:var(--g);font-size:16px;line-height:1.5;text-align:center}.ob{margin:10px 0 0;font-size:14px;color:var(--g)}
 .arma{border:1px solid var(--line);border-radius:12px;padding:32px;margin-top:40px;background:#fff}.arma h3{font-size:clamp(24px,2.6vw,32px);text-transform:uppercase;line-height:1.15;color:var(--ink)}.arma .lema{margin:10px 0 0}.arma .fal{color:var(--red);font-weight:600;font-size:14px}
 .ag{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin-top:24px;align-items:start}
 .ob small{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--mut)}
@@ -396,6 +396,7 @@ var d=new Date(Date.now()-5*3600e3),n=d.getUTCFullYear()*10000+(d.getUTCMonth()+
 </nav>
 
 <main id="catalogo">
+<div class="w"><p class="obs" id="obs" hidden></p></div>
 <section id="kits"><div class="w">
  <h2 class="t fade">Kits <em>para regalar</em></h2>
  <p class="sub fade">Todo llega empacado y listo para entregar. Elija el suyo, pague en línea y agendamos la entrega con usted.</p>
@@ -517,6 +518,9 @@ function descuentoKit(k,q){
  return r;
 }
 function start(C){
+ // Obsequio que va con cualquier compra de la tienda.
+ const OBS=C.obsequio,obsMin=OBS?esc(OBS.t.charAt(0).toLowerCase()+OBS.t.slice(1)):'';
+ if(OBS){$('obs').innerHTML=`<b>Con cualquier compra, de obsequio:</b> ${obsMin}.`;$('obs').hidden=false}
  if(window.TOBA_24)C.entrega='Domicilio incluido en Bogotá en este kit. Pida hasta el jueves 24 de diciembre a las 3 pm y se lo entregamos ese mismo día.';
  if(window.TOBA_CERRADO)C.entrega='Domicilio incluido en Bogotá en este kit. Escríbanos y le confirmamos la fecha de entrega.';
  const WA=String(C.whatsapp||'').replace(/\D/g,'');
@@ -535,7 +539,7 @@ function start(C){
    <h3>${esc(k.nombre)}</h3>
    <p class="price${k.precio||k.precio_texto?'':' soon'}">${k.precio?cop(k.precio):(k.precio_texto?esc(k.precio_texto):'Precio disponible muy pronto')}</p>
    <p class="ok">${check}Pago seguro con tarjeta, PSE o Nequi</p>
-   <p class="ok">${check}${esc(k.medidas)}</p>${(k.entrega||C.entrega)?`<p class="ok">${check}${esc(k.entrega||C.entrega)}</p>`:''}
+   <p class="ok">${check}${esc(k.medidas)}</p>${(k.entrega||C.entrega)?`<p class="ok">${check}${esc(k.entrega||C.entrega)}</p>`:''}${OBS?`<p class="ok">${check}De obsequio con su compra: ${obsMin}.</p>`:''}
    ${k.wompi_link&&k.precio&&k.unidad?`<div class="qty" data-q="${esc(k.id)}"><span class="ql">Cantidad</span><div class="qc"><button type="button" data-d="-1" aria-label="Quitar una">−</button><output id="q-${esc(k.id)}" aria-live="polite">1</output><button type="button" data-d="1" aria-label="Agregar una">+</button></div><span class="qt" id="qt-${esc(k.id)}">Total ${cop(k.precio)}</span></div>`:''}
    <div class="buy">${k.wompi_link?`<a class="btn p" data-buy="${esc(k.id)}" href="${esc(k.wompi_link)}" rel="noopener">Comprar ahora</a>`:`<a class="btn p" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero comprar: '+k.nombre+'.')}" rel="noopener">Pedir por WhatsApp</a>`}${k.precio?`<button type="button" class="btn o addk" data-addk="${esc(k.id)}">Agregar al carrito</button>`:''}<a class="btn o" href="${wa('Hola Tobá, tengo una pregunta sobre: '+k.nombre+'.')}" rel="noopener">¿Tiene dudas? Escríbanos</a></div>${k.wompi_link?`<p class="paynote" id="pn-${esc(k.id)}">Pago seguro con Wompi. En su extracto y en la pantalla de pago aparece a nombre de <b>Celular Seguro</b>, nuestra plataforma de pagos.</p>`:''}
    <p class="small">Descripción</p>
@@ -551,7 +555,7 @@ function start(C){
  const orden=k=>k.contenido.map((c,i)=>[c,i]).filter(([c])=>c.de==null).sort((a,b)=>(a[0].junto!=null?a[0].junto+.5:a[1])-(b[0].junto!=null?b[0].junto+.5:b[1])),aparte=c=>!!c.extra&&c.junto==null;
  // d: qué es y cómo se usa. e: el efecto que deja.
  const efecto=e=>e?`<small class="ef"><b>Su efecto:</b> ${esc(e)}</small>`:'';
- const pendHTML=k=>`<article class="pend${k.contenido.some(c=>c.d)?' det':''}" id="kit-${esc(k.id)}"><p class="pr">Muy pronto</p><h3>${esc(k.nombre)}</h3>${k.lema&&!k.descuento?`<p class="pl">${esc(k.lema)}</p>`:''}${k.contenido.length?`<ul>${orden(k).map(([c])=>`<li>${c.d?`<b>${esc(c.n||c.t)}</b><small>${esc(c.d)}</small>${efecto(c.e)}`:esc(c.t)+(c.p&&!k.descuento?' · '+cop(c.p):'')}</li>`).join('')}${k.obsequio_d?`<li><b>De obsequio con el kit completo: ${esc(k.obsequio.charAt(0).toLowerCase()+k.obsequio.slice(1))}</b><small>${esc(k.obsequio_d)}</small>${efecto(k.obsequio_e)}</li>`:''}</ul>`:''}${borrador?`<p class="fal">Falta: ${esc(k.falta.join(', '))}</p>`:''}<a class="btn o" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero saber cuándo está disponible: '+k.nombre+'.')}" rel="noopener">Pregunte por WhatsApp</a></article>`;
+ const pendHTML=k=>`<article class="pend${k.contenido.some(c=>c.d)?' det':''}" id="kit-${esc(k.id)}"><p class="pr">Muy pronto</p><h3>${esc(k.nombre)}</h3>${k.lema&&!k.descuento?`<p class="pl">${esc(k.lema)}</p>`:''}${k.contenido.length?`<ul>${orden(k).map(([c])=>`<li>${c.d?`<b>${esc(c.n||c.t)}</b><small>${esc(c.d)}</small>${efecto(c.e)}`:esc(c.t)+(c.p&&!k.descuento?' · '+cop(c.p):'')}</li>`).join('')}${OBS&&k.descuento?`<li><b>De obsequio con su compra: ${obsMin}</b><small>${esc(OBS.d)}</small>${efecto(OBS.e)}</li>`:''}</ul>`:''}${borrador?`<p class="fal">Falta: ${esc(k.falta.join(', '))}</p>`:''}<a class="btn o" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero saber cuándo está disponible: '+k.nombre+'.')}" rel="noopener">Pregunte por WhatsApp</a></article>`;
  // Kit que arma el cliente: descuento por cantidad de productos y precio fijo del kit completo. Misma cuenta en apps-script/TobaWompi.gs.
  // Una pieza con "de" es otro tamaño de la pieza en esa posición: se elige en la misma fila.
  const tamano=(k,i)=>k.contenido.findIndex(c=>c.de===i);
@@ -561,7 +565,7 @@ function start(C){
  const armaHTML=k=>`<article class="arma" id="kit-${esc(k.id)}" data-arma="${esc(k.id)}">
   <h3>${esc(k.nombre)}</h3><p class="lema">${esc(k.lema)}</p>${k.entrega?`<p class="ok">${check}${esc(k.entrega)}</p>`:''}${k.falta?`<p class="fal">Borrador, sin publicar. Falta: ${esc(k.falta.join(', '))}</p>`:''}
   <div class="ag"><div class="al">${[0,1].map(x=>(x&&k.contenido.some(c=>aparte(c)&&c.de==null)?'<p class="small">Para sumarle a su kit</p>':'')+orden(k).map(([c,i])=>aparte(c)==!!x?`<label><input type="checkbox" data-pz="${i}"><span><b>${esc(c.n||c.t)}</b>${c.d?`<small>${esc(c.d)}</small>`:''}${efecto(c.e)}${c.junto!=null?'<small class="su">Se suma aparte del kit completo</small>':''}${tamano(k,i)>=0?`<span class="tz" role="group" aria-label="Tamaño de ${esc(c.n||c.t)}">${[[i,'Grande'],[tamano(k,i),'Pequeño']].map(([j,t],n)=>`<button type="button" data-tz="${j}" aria-pressed="${n==0}">${esc(k.contenido[j].tam||t)} ${cop(k.contenido[j].p)}</button>`).join('')}</span>`:''}</span><em>${cop(c.p)}</em></label>`:'').join('')).join('')}</div>
-  <div class="ar"><p class="inv"></p><div class="bar" aria-hidden="true"><i></i>${k.descuento.tramos.map(([n,p])=>`<span data-n="${n}" style="left:${n/k.descuento.tramos.at(-1)[0]*100}%"><b>${p} %</b><small>${n}<br>productos</small></span>`).join('')}</div><p class="kc"><b>Kit completo: ${k.contenido.filter(c=>!c.extra).length} productos</b>${cuenta(sumaKit(k),pctKit(k),sumaKit(k)-k.descuento.completo)}</p>${k.obsequio?`<p class="ob"><b>De obsequio con el kit completo:</b> ${esc(k.obsequio)}.${k.obsequio_d?`<small>${esc(k.obsequio_d)}</small>`:''}</p>`:''}
+  <div class="ar"><p class="inv"></p><div class="bar" aria-hidden="true"><i></i>${k.descuento.tramos.map(([n,p])=>`<span data-n="${n}" style="left:${n/k.descuento.tramos.at(-1)[0]*100}%"><b>${p} %</b><small>${n}<br>productos</small></span>`).join('')}</div><p class="kc"><b>Kit completo: ${k.contenido.filter(c=>!c.extra).length} productos</b>${cuenta(sumaKit(k),pctKit(k),sumaKit(k)-k.descuento.completo)}</p>${OBS?`<p class="ob"><b>De obsequio con su compra:</b> ${obsMin}.<small>${esc(OBS.d)}</small></p>`:''}
   <div class="as" aria-live="polite"></div>
   <button type="button" class="btn p" data-todo>Quiero el kit completo</button><button type="button" class="btn o" data-verc>Ver mi pedido</button></div></div><p class="ap" aria-hidden="true"></p></article>`;
  document.querySelectorAll('.lista').forEach(L=>{
@@ -603,7 +607,7 @@ function start(C){
   A.querySelectorAll('[data-pz]').forEach(c=>{const i=+c.dataset.pz,v=tamano(k,i),en=j=>cart.some(x=>x.k==k.id&&x.i==j);c.checked=en(i)||(v>=0&&en(v));
    if(v>=0){const l=c.closest('label');if(c.checked)l._tz=en(i)?i:v;const z=l._tz??i;l.querySelectorAll('[data-tz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tz==z));l.querySelector('em').textContent=cop(k.contenido[z].p)}});
   const lleno=d.dist>=tot,pc=pctKit(k),sig=k.descuento.tramos.find(x=>x[0]>d.n&&x[0]-d.n<tot-d.dist),nivel=lleno?99:k.descuento.tramos.filter(x=>x[0]<=d.n).length;
-  const falta=lleno?(k.obsequio?'Lleva de obsequio las dos hojas para escribir.':'Lleva todos los productos del kit.'):sig?`Agregue ${sig[0]-d.n} más y gana ${sig[1]} % de descuento.`:cart.some(x=>x.k==k.id&&k.contenido[x.i].de!=null&&!k.contenido[x.i].cubre)?`Con los aceites grandes, lleva el kit completo por ${cop(k.descuento.completo)}.`:`Agregue ${tot-d.dist==1?'el producto que falta':`los ${tot-d.dist} que faltan`} y lleva el kit completo por ${cop(k.descuento.completo)}.`;
+  const falta=lleno?'Lleva todos los productos del kit.':sig?`Agregue ${sig[0]-d.n} más y gana ${sig[1]} % de descuento.`:cart.some(x=>x.k==k.id&&k.contenido[x.i].de!=null&&!k.contenido[x.i].cubre)?`Con los aceites grandes, lleva el kit completo por ${cop(k.descuento.completo)}.`:`Agregue ${tot-d.dist==1?'el producto que falta':`los ${tot-d.dist} que faltan`} y lleva el kit completo por ${cop(k.descuento.completo)}.`;
   const T=k.descuento.tramos,gano=lleno?pc:nivel?T[nivel-1][1]:0;
   A.querySelector('.bar i').style.width=Math.min(100,d.n/T.at(-1)[0]*100)+'%';
   A.querySelectorAll('.bar span').forEach(e=>e.classList.toggle('on',d.n>=+e.dataset.n));
@@ -623,10 +627,10 @@ function start(C){
   A.querySelector('[data-todo]').hidden=lleno});
  const envio=()=>entrega=='recoger'||typeof DOM.valor!='number'?0:(sub()>=DOM.gratis_desde?0:DOM.valor);
  const delivNote=()=>entrega=='recoger'?'Recoger en '+(DOM.direccion_recoger||'nuestro punto')+(DOM.horario_recoger?', '+DOM.horario_recoger:'')+'. Le avisamos por WhatsApp cuando esté listo.':(envio()?'Domicilio en Bogotá: '+cop(envio())+'. Gratis en pedidos desde '+cop(DOM.gratis_desde)+'.':'Domicilio gratis en Bogotá.')+(window.TOBA_24?' Pedidos hasta el jueves 24, 3 pm: se entregan ese mismo día.':'');
- const waMsg=()=>'Hola Tobá, quiero hacer este pedido:\n'+cart.map(x=>{const f=itemInfo(x);return '• '+x.q+' × '+f.n+' · '+cop(f.p*x.q)+(f.k.id=='bordados'?' (le escribo el nombre para bordar)':'')}).join('\n')+C.kits.filter(k=>k.obsequio&&kitDesc(k).dist==k.contenido.filter(c=>!c.extra).length).map(k=>'\n• Obsequio: '+k.obsequio).join('')+(desc()?'\n• Descuento del kit'+pctDesc()+' · −'+cop(desc()):'')+(envio()?'\n• Domicilio · '+cop(envio()):'')+'\nTotal: '+cop(total())+'\n'+delivNote();
+ const waMsg=()=>'Hola Tobá, quiero hacer este pedido:\n'+cart.map(x=>{const f=itemInfo(x);return '• '+x.q+' × '+f.n+' · '+cop(f.p*x.q)+(f.k.id=='bordados'?' (le escribo el nombre para bordar)':'')}).join('\n')+(OBS?'\n• Obsequio: '+OBS.t:'')+(desc()?'\n• Descuento del kit'+pctDesc()+' · −'+cop(desc()):'')+(envio()?'\n• Domicilio · '+cop(envio()):'')+'\nTotal: '+cop(total())+'\n'+delivNote();
 const entSel=()=>typeof DOM.valor=='number'?`<div class="ent" role="radiogroup" aria-label="Entrega"><label><input type="radio" name="ent" value="domicilio"${entrega=='domicilio'?' checked':''}><span>Domicilio en Bogotá</span><b>${sub()>=DOM.gratis_desde?'Gratis':cop(DOM.valor)}</b></label>${DOM.recoger?`<label><input type="radio" name="ent" value="recoger"${entrega=='recoger'?' checked':''}><span>Recoger en ${esc(DOM.direccion_recoger||'nuestro punto')}</span><b>$0</b></label>`:''}</div>`:'';
  const pctDesc=()=>{const k=C.kits.find(k=>k.descuento&&kitDesc(k).valor);if(!k)return '';const n=kitDesc(k).n;return ` (${k.descuento.tramos.filter(t=>t[0]<=n).at(-1)[1]} %)`};
- const sumBox=()=>`${entSel()}<div class="sub"><span>Productos</span><span>${cop(bruto())}</span></div>${desc()?`<div class="sub ds"><span>Descuento del kit${pctDesc()}</span><span>−${cop(desc())}</span></div>`:''}<div class="sub"><span>${entrega=='recoger'?'Recoger':'Domicilio'}</span><span>${envio()?cop(envio()):'$0'}</span></div><div class="tot"><span>Total</span><span>${cop(total())}</span></div><p class="dn">${esc(delivNote())}</p>`;
+ const sumBox=()=>`${entSel()}<div class="sub"><span>Productos</span><span>${cop(bruto())}</span></div>${desc()?`<div class="sub ds"><span>Descuento del kit${pctDesc()}</span><span>−${cop(desc())}</span></div>`:''}<div class="sub"><span>${entrega=='recoger'?'Recoger':'Domicilio'}</span><span>${envio()?cop(envio()):'$0'}</span></div><div class="tot"><span>Total</span><span>${cop(total())}</span></div>${OBS?`<p class="ob"><b>De obsequio:</b> ${obsMin}.</p>`:''}<p class="dn">${esc(delivNote())}</p>`;
   const render=()=>{badge();const it=$('cartItems'),ft=$('cartFoot');
   if(!cart.length){it.innerHTML='<p class="empty">Su carrito está vacío.</p>';ft.innerHTML='<a class="btn p" href="#kits" data-close>Ver productos</a>';return}
   it.innerHTML=cart.map((x,n)=>{const f=itemInfo(x);return `<div class="it">${f.img?`<img src="${esc(f.img)}" alt="">`:''}<div class="n"><b>${esc(f.n)}</b><span>${cop(f.p*x.q)}</span><br><button type="button" class="rm" data-rm="${n}">Quitar</button></div><div class="qc"><button type="button" data-cq="${n}" data-d="-1" aria-label="Quitar una">−</button><output>${x.q}</output><button type="button" data-cq="${n}" data-d="1" aria-label="Agregar una">+</button></div></div>`}).join('');

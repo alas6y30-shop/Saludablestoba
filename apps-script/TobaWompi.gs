@@ -67,10 +67,9 @@ function doGet(e) {
     if (!lineas.length) { throw new Error('Carrito vacío'); }
     Object.keys(piezas).forEach(function (id) {
       var d = descuentoKit_(porId[id], piezas[id]);
-      var k = porId[id], completo = k.contenido.every(function (c, i) { return c.extra || piezas[id][i] || cubiertas_(k, piezas[id], i); });
-      if (k.obsequio && completo) { lineas.push('Obsequio: ' + k.obsequio); }
       if (d) { subtotal -= d; lineas.push('Descuento ' + porId[id].nombre + ' (-$' + d + ')'); }
     });
+    if (tienda.obsequio) { lineas.push('Obsequio: ' + tienda.obsequio.t); }
     var dom = tienda.domicilio || {}, envio = 0;
     if (recoger) { lineas.push('Entrega: RECOGER (coordinar lugar por WhatsApp)'); }
     else {
