@@ -57,6 +57,12 @@ header.top .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 .ico{justify-self:end;display:flex;gap:18px;align-items:center}
 .ico a{display:grid;place-items:center;width:40px;height:40px}
 .ico svg{width:24px;height:24px}
+[hidden]{display:none!important}
+.secs{display:none}
+@media(max-width:900px){html{scroll-padding-top:128px}.secs{display:flex;gap:8px;overflow-x:auto;padding:0 24px 12px;scrollbar-width:none}.secs::-webkit-scrollbar{display:none}.secs a{flex:none;display:flex;align-items:center;min-height:36px;padding:0 16px;border:1px solid var(--g);border-radius:999px;color:var(--g);text-decoration:none;font:600 13px var(--h)}}
+.lista:not(:empty){margin-top:48px}
+.pends{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}
+.pend{border:1px dashed #9aa8a0;border-radius:10px;padding:18px 20px;background:#fff}.pend h3{font-size:16px;color:var(--ink)}.pend p{margin:6px 0 0;font-size:14px;color:var(--mut)}.pend .fal{color:var(--red);font-weight:600}
 @media(max-width:900px){.nav{display:none}header.top .w{grid-template-columns:1fr auto}}
 /* hero */
 .hero{position:relative;display:flex;flex-direction:column;background:#fff}
@@ -328,9 +334,10 @@ footer .brand .wm{fill:#fff}
 <script>if(window.TOBA_24)document.getElementById('ann').innerHTML=window.TOBA_HOY?'<b>Pedidos de Navidad:</b> pida HOY hasta las 3 pm y se lo entregamos hoy mismo en Bogotá':'<b>Pedidos de Navidad:</b> pida hasta mañana jueves 24, 3 pm, y se lo entregamos ese mismo día en Bogotá';if(window.TOBA_CERRADO)document.getElementById('ann').innerHTML='<b>Kits con domicilio incluido en Bogotá</b> · Escríbanos y le confirmamos la fecha de entrega'</script>
 <header class="top" id="top"><div class="w">
  <a class="brand" href="#" aria-label="Tobá, inicio"><svg viewBox="0 0 205 70"><circle cx="13" cy="22" r="11" fill="#4c9a3c"/><line x1="46" y1="14" x2="22" y2="56" stroke="#24594c" stroke-width="18" stroke-linecap="round"/><text class="wm" x="72" y="56" font-family="Outfit,sans-serif" font-weight="600" font-size="58" fill="#1a1f1c">Tobá</text></svg></a>
- <nav class="nav" aria-label="Principal"><a href="#kits">Kits</a><a href="#infusiones">Infusiones</a><a href="#bano">Baño natural</a><a href="#kit-jamaica">Jamaica</a><a href="#como">Cómo comprar</a><a href="#preguntas">Preguntas</a></nav>
+ <nav class="nav" aria-label="Principal"><a href="#kits">Kits</a><a href="#infusiones">Infusiones</a><a href="#infusores" data-sec="infusores" hidden>Infusores</a><a href="#bano">Baño</a><a href="#compresas" data-sec="compresas" hidden>Compresas</a><a href="#como">Cómo comprar</a><a href="#preguntas">Preguntas</a></nav>
  <div class="ico"><a id="waTop" href="#" aria-label="Escríbanos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1f1c" stroke-width="1.6"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19.2z"/><path d="M9 8.5c0 3 2.5 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2.4-1.8-2.8-2.8l.8-1-1-2z" fill="#1a1f1c" stroke="none"/></svg></a><a href="#kits" id="cartBtn" aria-label="Ver el carrito" class="cartbtn"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1f1c" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cbadge" id="cbadge" hidden>0</span></a></div>
-</div></header>
+</div>
+<nav class="secs" aria-label="Secciones"><a href="#kits">Kits</a><a href="#infusiones">Infusiones</a><a href="#infusores" data-sec="infusores" hidden>Infusores</a><a href="#bano">Baño</a><a href="#compresas" data-sec="compresas" hidden>Compresas</a></nav></header>
 
 <header class="hero">
  <div class="hpic on">
@@ -370,15 +377,16 @@ var d=new Date(Date.now()-5*3600e3),n=d.getUTCFullYear()*10000+(d.getUTCMonth()+
  <p class="sub">Elegimos ingredientes y materiales naturales para crear kits que se abren, se huelen, se preparan y se disfrutan. Dos experiencias pensadas para usted o para alguien especial.</p>
 </div>
 <nav class="tiles" aria-label="Colecciones">
- <a class="tile" href="#kit-momentos"><img src="img/tile-momentos.webp?v=3" alt="Caja Momentos Tobá con bomba de cacao, infusiones, infusor y pocillo de vidrio" width="900" height="1200" loading="lazy"><span>Caja Momentos</span></a>
- <a class="tile" href="#kit-bano"><img src="img/tile-kit-real.webp" alt="Guante de estropajo Tobá en el jardín" width="900" height="1200" loading="lazy"><span>Kit Baño</span></a>
+ <a class="tile" href="#kits"><img src="img/tile-momentos.webp?v=3" alt="Caja Momentos Tobá con bomba de cacao, infusiones, infusor y pocillo de vidrio" width="900" height="1200" loading="lazy"><span>Kits</span></a>
  <a class="tile" href="#infusiones"><img src="img/tile-infusiones.webp?v=5" alt="Tres bolsitas de infusión de jamaica con canela, clavos y anís" width="900" height="1200" loading="lazy"><span>Infusiones</span></a>
+ <a class="tile" href="#bano"><img src="img/tile-kit-real.webp" alt="Guante de estropajo Tobá en el jardín" width="900" height="1200" loading="lazy"><span>Baño</span></a>
 </nav>
 
+<main id="catalogo">
 <section id="kits"><div class="w">
- <h2 class="t fade">Nuestros productos</h2>
+ <h2 class="t fade">Kits <em>para regalar</em></h2>
  <p class="sub fade">Todo llega empacado y listo para entregar. Elija el suyo, pague en línea y agendamos la entrega con usted.</p>
- <div id="kitlist"></div>
+ <div class="lista" data-lista="kits"></div>
 </div></section>
 
 <section class="alt" id="infusiones"><div class="w">
@@ -391,10 +399,17 @@ var d=new Date(Date.now()-5*3600e3),n=d.getUTCFullYear()*10000+(d.getUTCMonth()+
   <article class="card fade wait"><div class="ph"><img src="img/mezcla-completa.webp" alt="Mezcla triturada de jamaica con canela, clavos y anís" width="600" height="600" onload="this.closest('.card').classList.remove('wait')" onerror="this.closest('.card').remove()"></div><h4>Mezcla completa</h4><p class="when">Para compartir</p><p>Jamaica con canela, clavos y anís.</p></article>
   <article class="card fade"><div class="ph"><img src="img/bolsita-rodajas.webp?v=3" alt="Bolsa de infusión frutal Tobá de jamaica con naranja" width="1000" height="1000" loading="lazy"><img class="mix" onclick="window.open(this.src,'_blank')" src="img/mezcla-naranja.webp" alt="Mezcla triturada de jamaica con naranja, vista de cerca" width="600" height="600" onload="this.closest('.card').classList.add('hasmix')" onerror="this.remove()"></div><h4>Infusiones frutales</h4><p class="when">A cualquier hora</p><p>Naranja, jamaica, anís y clavos.</p></article>
  </div>
+ <div class="lista" data-lista="infusiones"></div>
+</div></section>
+
+<section id="infusores" data-sec="infusores" hidden><div class="w">
+ <h2 class="t fade">Infusores, teteras <em>y pocillos</em></h2>
+ <p class="sub fade">Todo para preparar y servir su infusión.</p>
+ <div class="lista" data-lista="infusores"></div>
 </div></section>
 
 <section id="bano"><div class="w">
- <h2 class="t fade">Estropajos <em>para el baño</em></h2>
+ <h2 class="t fade">Todo <em>para el baño</em></h2>
  <p class="sub fade">Elija el Kit Baño Ecológico completo o sus estropajos por unidad: ecológicos, personalizados con su nombre o de espuma.</p>
  <div class="cards">
   <article class="card fade"><a href="#kit-bano"><div class="ph"><img src="img/kit-real-sq.webp" alt="Guante, corazón y rodaja de estropajo Tobá" width="1200" height="1200" loading="lazy"></div><h4>Kit Baño Ecológico</h4></a><p class="when">$69.900</p><p>5 estropajos y una esponja para la cocina de obsequio.</p></article>
@@ -405,7 +420,15 @@ var d=new Date(Date.now()-5*3600e3),n=d.getUTCFullYear()*10000+(d.getUTCMonth()+
 
  <h3 class="t fade" style="margin-top:64px;font-size:22px">Estropajos <em>Tobá</em></h3>
  <div class="cards"><article class="card fade"><div class="ph"><img src="img/real-guante.webp" alt="Guante Tobá" width="1100" height="1100" loading="lazy"></div><h4>Guante</h4></article><article class="card fade"><div class="ph"><img src="img/real-rodaja.webp" alt="Rodaja de lufa Tobá" width="1100" height="1100" loading="lazy"></div><h4>Rodaja de lufa</h4></article><article class="card fade"><div class="ph"><img src="img/real-espalda.webp" alt="Estropajo de espalda Tobá" width="1100" height="1100" loading="lazy"></div><h4>Estropajo de espalda</h4></article><article class="card fade"><div class="ph"><img src="img/real-disco.webp" alt="Disco exfoliante Tobá" width="1000" height="1000" loading="lazy"></div><h4>Disco exfoliante</h4></article></div>
+ <div class="lista" data-lista="bano"></div>
 </div></section>
+
+<section class="alt" id="compresas" data-sec="compresas" hidden><div class="w">
+ <h2 class="t fade">Compresas</h2>
+ <p class="sub fade">De agua, de semillas y en peluche.</p>
+ <div class="lista" data-lista="compresas"></div>
+</div></section>
+</main>
 
 <section class="gift"><div class="in">
  <div class="pic"><img src="img/tile-momentos.webp?v=3" alt="Caja Momentos Tobá con bomba de cacao, infusiones, infusor y pocillo" width="900" height="1200" loading="lazy"></div>
@@ -421,7 +444,7 @@ var d=new Date(Date.now()-5*3600e3),n=d.getUTCFullYear()*10000+(d.getUTCMonth()+
 <section id="como"><div class="w">
  <h2 class="t fade">Cómo comprar</h2>
  <div class="how fade"><div class="row">
-  <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="7" y="15" width="28" height="20" rx="2"/><path d="M5 10h32v5H5zM21 10v25M21 10c-3-6-10-5-6 0M21 10c3-6 10-5 6 0"/></svg><h4>1. Elija su kit</h4><p>La Caja Momentos, el Kit Baño Ecológico, los estropajos bordados o la flor de jamaica.</p></div>
+  <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="7" y="15" width="28" height="20" rx="2"/><path d="M5 10h32v5H5zM21 10v25M21 10c-3-6-10-5-6 0M21 10c3-6 10-5 6 0"/></svg><h4>1. Elija su producto</h4><p>Búsquelo por sección: kits, infusiones o baño.</p></div>
   <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="5" y="10" width="32" height="22" rx="3"/><path d="M5 17h32M11 26h8"/><path d="M27 24l3 3 5-6"/></svg><h4>2. Pague en línea</h4><p>Con tarjeta, PSE o Nequi en la plataforma segura de Wompi.</p></div>
   <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="6" y="9" width="30" height="27" rx="3"/><path d="M6 17h30M14 5v7M28 5v7M15 26l4 4 8-8"/></svg><h4>3. Agendamos la entrega</h4><p>Le escribimos por WhatsApp para acordar el día y le enviamos la guía.</p></div>
  </div></div>
@@ -444,7 +467,7 @@ var d=new Date(Date.now()-5*3600e3),n=d.getUTCFullYear()*10000+(d.getUTCMonth()+
 <footer><div class="w">
  <div class="cols">
   <div><a class="brand" href="#" aria-label="Tobá"><svg viewBox="0 0 205 70" height="38"><circle cx="13" cy="22" r="11" fill="#8fd17a"/><line x1="46" y1="14" x2="22" y2="56" stroke="#fff" stroke-width="18" stroke-linecap="round"/><text class="wm" x="72" y="56" font-family="Outfit,sans-serif" font-weight="600" font-size="58">Tobá</text></svg></a><p>Aumenta tu bienestar. Kits de productos naturales para regalar y regalarse.</p></div>
-  <div><h4>Tienda</h4><a href="#kit-momentos">Caja Momentos</a><a href="#kit-bano">Kit Baño Ecológico</a><a href="#kit-ecologicos">Estropajos ecológicos</a><a href="#kit-bordados">Estropajos personalizados</a><a href="#kit-espuma">Estropajos de espuma</a><a href="#infusiones">Infusiones</a></div>
+  <div><h4>Tienda</h4><a href="#kits">Kits</a><a href="#infusiones">Infusiones</a><a href="#infusores" data-sec="infusores" hidden>Infusores</a><a href="#bano">Baño</a><a href="#compresas" data-sec="compresas" hidden>Compresas</a></div>
   <div><h4>Ayuda</h4><a href="#como">Cómo comprar</a><a href="#preguntas">Preguntas frecuentes</a><a href="#preguntas">Cambios y devoluciones</a></div>
   <div><h4>Contáctenos</h4><a id="waFoot" href="#">WhatsApp <span id="waNum"></span></a><a href="https://www.facebook.com/estropajosberaka/" rel="noopener">Facebook</a></div>
  </div>
@@ -470,7 +493,7 @@ const watch=root=>root.querySelectorAll('.fade:not(.in)').forEach(el=>io?io.obse
 watch(document);
 const mq=document.querySelector('.mq .r');mq.innerHTML+=mq.innerHTML;mq.lastElementChild&&[...mq.children].slice(6).forEach(s=>s.setAttribute('aria-hidden','true'));
 const check='<svg viewBox="0 0 16 16" fill="none" stroke="#24594c" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>';
-fetch('tienda.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>{$('kitlist').textContent='No pudimos cargar los kits. Recargue la página o escríbanos por WhatsApp.'});
+fetch('tienda.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>{document.querySelector('.lista').textContent='No pudimos cargar los productos. Recargue la página o escríbanos por WhatsApp.'});
 function start(C){
  if(window.TOBA_24)C.entrega='Domicilio incluido en Bogotá en este kit. Pida hasta el jueves 24 de diciembre a las 3 pm y se lo entregamos ese mismo día.';
  if(window.TOBA_CERRADO)C.entrega='Domicilio incluido en Bogotá en este kit. Escríbanos y le confirmamos la fecha de entrega.';
@@ -480,7 +503,7 @@ function start(C){
  $('waGift').href=wa('Hola Tobá, quiero hacer un pedido especial.');
  $('waFoot').href=$('wa').href;$('waTop').href=$('wa').href; if(WA)$('waNum').textContent='+'+WA;
  for(const a of [$('wa'),$('waGift'),$('waFoot'),$('waTop')])a.addEventListener('click',()=>{ev('toba-whatsapp','WhatsApp');eng()});
- $('kitlist').innerHTML=C.kits.map((k,i)=>`
+ const kitHTML=k=>`
  <article class="kit fade" id="kit-${esc(k.id)}">
   <div class="gal">
    <div class="main"><img id="main-${esc(k.id)}" src="${esc(k.imagenes[0])}" alt="${esc(k.nombre)}" width="1600" height="1200" loading="lazy"><img class="b on" id="alt-${esc(k.id)}" src="${esc(k.imagenes[1]||k.imagenes[0])}" alt="" width="1600" height="1200" loading="lazy"></div>
@@ -499,9 +522,17 @@ function start(C){
    <ul class="incl">${k.contenido.map((c,ci)=>`<li${c.img?'':' class="noimg"'}>${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:''}<div><b>${esc(c.t)}${c.p?` <em class="pp">${cop(c.p)}</em>`:''}</b>${c.d?`<span>${esc(c.d)}</span>`:""}${c.p?`<button type="button" class="addp" data-addp="${esc(k.id)}" data-i="${ci}" aria-label="Agregar ${esc(c.t)} al carrito">Agregar</button>`:''}</div></li>`).join('')}</ul>
    ${k.nota?`<p class="note">${esc(k.nota)}</p>`:''}
   </div>
- </article>`).join('');
- watch($('kitlist'));
- $('kitlist').addEventListener('click',e=>{
+ </article>`;
+ // Un producto con "falta" en tienda.json queda oculto; con ?borrador en la dirección se ve qué le falta.
+ const borrador=new URLSearchParams(location.search).has('borrador');
+ const pendHTML=k=>`<article class="pend"><h3>${esc(k.nombre)}</h3>${k.contenido.length?`<p>${k.contenido.map(c=>esc(c.t)).join(' · ')}</p>`:''}<p class="fal">Falta: ${esc(k.falta.join(', '))}</p></article>`;
+ document.querySelectorAll('.lista').forEach(L=>{
+  const ks=C.kits.filter(k=>k.seccion==L.dataset.lista),ok=ks.filter(k=>!k.falta),pe=borrador?ks.filter(k=>k.falta):[];
+  L.innerHTML=ok.map(kitHTML).join('')+(pe.length?`<div class="pends">${pe.map(pendHTML).join('')}</div>`:'');
+  if(ok.length||pe.length)document.querySelectorAll('[data-sec="'+L.dataset.lista+'"]').forEach(e=>{e.hidden=false});
+ });
+ watch($('catalogo'));
+ $('catalogo').addEventListener('click',e=>{
   const t=e.target.closest('.thumbs button');
   if(t){const id=t.dataset.k,imgs=C.kits.find(k=>k.id==id).imagenes,j=+t.dataset.j;
    $('main-'+id).src=imgs[j];$('alt-'+id).classList.toggle('on',j==0);
@@ -569,12 +600,12 @@ const entSel=()=>typeof DOM.valor=='number'?`<div class="ent" role="radiogroup" 
   catch(x){er.textContent='No pudimos abrir el pago en este momento. Envíenos el pedido por WhatsApp y se lo cobramos.';er.hidden=false;b.disabled=false;b.textContent='Pagar '+cop(total())+' en línea'}
  });
  document.addEventListener('keydown',e=>{if(e.key=='Escape')closeCart()});
- $('kitlist').addEventListener('click',e=>{
+ $('catalogo').addEventListener('click',e=>{
   const a=e.target.closest('[data-addk]');if(a){const id=a.dataset.addk,o=$('q-'+id);addItem(id,null,o?+o.textContent:1);return}
   const p=e.target.closest('[data-addp]');if(p){addItem(p.dataset.addp,+p.dataset.i,1)}
  });
  badge();
- if(location.hash.startsWith('#kit-'))document.querySelector(location.hash)?.scrollIntoView();
+ if(/^#[\w-]+$/.test(location.hash))document.querySelector(location.hash)?.scrollIntoView();
 }
 }
 </script>
