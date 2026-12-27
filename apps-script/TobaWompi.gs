@@ -67,7 +67,7 @@ function doGet(e) {
     if (!lineas.length) { throw new Error('Carrito vacío'); }
     Object.keys(piezas).forEach(function (id) {
       var d = descuentoKit_(porId[id], piezas[id]);
-      var k = porId[id], completo = k.contenido.every(function (c, i) { return c.extra || piezas[id][i]; });
+      var k = porId[id], completo = k.contenido.every(function (c, i) { return c.extra || piezas[id][i] || cubiertas_(k, piezas[id], i); });
       if (k.obsequio && completo) { lineas.push('Obsequio: ' + k.obsequio); }
       if (d) { subtotal -= d; lineas.push('Descuento ' + porId[id].nombre + ' (-$' + d + ')'); }
     });
@@ -104,6 +104,11 @@ function doGet(e) {
   }
 }
 
+// Unidades de un tamaño mayor ("cubre") que valen como la pieza de la posición i del kit completo.
+function cubiertas_(k, q, i) {
+  return k.contenido.reduce(function (s, c, j) { return s + (c.cubre && c.de === i ? q[j] || 0 : 0); }, 0);
+}
+
 /** Descuento de un kit que arma el cliente. q = {posición: cantidad}. Mantener igual que descuentoKit en index.html. */
 function descuentoKit_(k, q) {
   if (!k.descuento) { return 0; }
@@ -112,7 +117,8 @@ function descuentoKit_(k, q) {
     var n = q[i] || 0;
     bruto += c.p * n; unidades += n;
     if (c.extra) { return; }
-    suma += c.p; juegos = Math.min(juegos, n);
+    suma += c.p;
+    juegos = Math.min(juegos, n + cubiertas_(k, q, i));
   });
   k.descuento.tramos.forEach(function (t) { if (unidades >= t[0]) { pct = t[1]; } });
   return juegos * (suma - k.descuento.completo) + Math.round((bruto - juegos * suma) * pct / 10000) * 100;
