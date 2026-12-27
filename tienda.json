@@ -268,6 +268,7 @@
  ],
  "entrega": "Domicilio incluido en Bogotá en este kit. Seguimos recibiendo pedidos de Navidad: después del pago le agendamos la entrega por WhatsApp.",
  "obsequio": {"t": "Dos hojas para escribir lo que ya se fue y lo que vendrá", "d": "En «Lo que ya se fue», escriba lo que agradece y despide del 2026. En «Lo que vendrá», lo que quiere recibir en el 2027. Guarde esta última en un lugar especial y léala el próximo diciembre.", "e": "El 2026 cerrado con gratitud y el 2027 con un deseo escrito."},
+ "wompi_descuento": true,
  "wompi_url": "https://script.google.com/macros/s/AKfycbwurNlM3E8NKi3g1Qb-Kjwe0mBwWBBE09Fr9z5C83aYg6pekzerw6_LN-VN7KsM3rP2Cw/exec",
  "domicilio": {"valor": 12000, "gratis_desde": 50000, "recoger": true, "direccion_recoger": "Carrera 24B # 42-55 Sur, Bogotá", "horario_recoger": "lunes a sábado, de 9 am a 6 pm"}
 }
