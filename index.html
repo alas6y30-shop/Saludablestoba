@@ -62,7 +62,7 @@ header.top .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 @media(max-width:900px){html{scroll-padding-top:128px}.secs{display:flex;gap:8px;overflow-x:auto;padding:0 24px 12px;scrollbar-width:none}.secs::-webkit-scrollbar{display:none}.secs a{flex:none;display:flex;align-items:center;min-height:36px;padding:0 16px;border:1px solid var(--g);border-radius:999px;color:var(--g);text-decoration:none;font:600 13px var(--h)}}
 .lista:not(:empty){margin-top:48px}
 .pends{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}
-.pend{border:1px dashed #9aa8a0;border-radius:10px;padding:18px 20px;background:#fff}.pend h3{font-size:16px;color:var(--ink)}.pend p{margin:6px 0 0;font-size:14px;color:var(--mut)}.pend .fal{color:var(--red);font-weight:600}
+.pend{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:22px;background:#fff}.pend h3{font-size:17px;line-height:1.3;color:var(--ink)}.pend .pr{margin:0 0 6px;font:600 11px var(--h);letter-spacing:.14em;text-transform:uppercase;color:var(--lg)}.pend ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}.pend .fal{margin:10px 0 0;font-size:14px;color:var(--red);font-weight:600}.pend .btn{margin-top:auto;min-height:44px;padding:0 16px}.pend>:nth-last-child(2){margin-bottom:18px}
 @media(max-width:900px){.nav{display:none}header.top .w{grid-template-columns:1fr auto}}
 /* hero */
 .hero{position:relative;display:flex;flex-direction:column;background:#fff}
@@ -444,7 +444,7 @@ var d=new Date(Date.now()-5*3600e3),n=d.getUTCFullYear()*10000+(d.getUTCMonth()+
 <section id="como"><div class="w">
  <h2 class="t fade">Cómo comprar</h2>
  <div class="how fade"><div class="row">
-  <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="7" y="15" width="28" height="20" rx="2"/><path d="M5 10h32v5H5zM21 10v25M21 10c-3-6-10-5-6 0M21 10c3-6 10-5 6 0"/></svg><h4>1. Elija su producto</h4><p>Búsquelo por sección: kits, infusiones o baño.</p></div>
+  <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="7" y="15" width="28" height="20" rx="2"/><path d="M5 10h32v5H5zM21 10v25M21 10c-3-6-10-5-6 0M21 10c3-6 10-5 6 0"/></svg><h4>1. Elija su producto</h4><p>Búsquelo por sección: kits, infusiones, infusores, baño o compresas.</p></div>
   <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="5" y="10" width="32" height="22" rx="3"/><path d="M5 17h32M11 26h8"/><path d="M27 24l3 3 5-6"/></svg><h4>2. Pague en línea</h4><p>Con tarjeta, PSE o Nequi en la plataforma segura de Wompi.</p></div>
   <div><svg viewBox="0 0 42 42" fill="none" stroke="#24594c" stroke-width="1.6"><rect x="6" y="9" width="30" height="27" rx="3"/><path d="M6 17h30M14 5v7M28 5v7M15 26l4 4 8-8"/></svg><h4>3. Agendamos la entrega</h4><p>Le escribimos por WhatsApp para acordar el día y le enviamos la guía.</p></div>
  </div></div>
@@ -523,11 +523,11 @@ function start(C){
    ${k.nota?`<p class="note">${esc(k.nota)}</p>`:''}
   </div>
  </article>`;
- // Un producto con "falta" en tienda.json queda oculto; con ?borrador en la dirección se ve qué le falta.
+ // Un producto con "falta" en tienda.json sale como «Muy pronto», sin precio; con ?borrador en la dirección se ve qué le falta.
  const borrador=new URLSearchParams(location.search).has('borrador');
- const pendHTML=k=>`<article class="pend"><h3>${esc(k.nombre)}</h3>${k.contenido.length?`<p>${k.contenido.map(c=>esc(c.t)).join(' · ')}</p>`:''}<p class="fal">Falta: ${esc(k.falta.join(', '))}</p></article>`;
+ const pendHTML=k=>`<article class="pend" id="kit-${esc(k.id)}"><p class="pr">Muy pronto</p><h3>${esc(k.nombre)}</h3>${k.contenido.length?`<ul>${k.contenido.map(c=>`<li>${esc(c.t)}</li>`).join('')}</ul>`:''}${borrador?`<p class="fal">Falta: ${esc(k.falta.join(', '))}</p>`:''}<a class="btn o" data-ask="${esc(k.id)}" href="${wa('Hola Tobá, quiero saber cuándo está disponible: '+k.nombre+'.')}" rel="noopener">Pregunte por WhatsApp</a></article>`;
  document.querySelectorAll('.lista').forEach(L=>{
-  const ks=C.kits.filter(k=>k.seccion==L.dataset.lista),ok=ks.filter(k=>!k.falta),pe=borrador?ks.filter(k=>k.falta):[];
+  const ks=C.kits.filter(k=>k.seccion==L.dataset.lista),ok=ks.filter(k=>!k.falta),pe=ks.filter(k=>k.falta);
   L.innerHTML=ok.map(kitHTML).join('')+(pe.length?`<div class="pends">${pe.map(pendHTML).join('')}</div>`:'');
   if(ok.length||pe.length)document.querySelectorAll('[data-sec="'+L.dataset.lista+'"]').forEach(e=>{e.hidden=false});
  });
