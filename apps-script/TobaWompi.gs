@@ -17,7 +17,7 @@
  * 4. Pásele la URL a Claude, que la pone en tienda.json ("wompi_url").
  * NO cambie la URL de eventos en Wompi: el comercio la usa para otro negocio. Los pagos se ven en el panel de Wompi.
  *
- * Carrito: items = "momentos:2,bano:1,espuma.1:3"  (id del kit o id.posición de la pieza : cantidad)
+ * Carrito: items = "momentos:2,bano:1,espuma.1:3"  (id del kit o id.posición de la pieza : cantidad; con piezas a elección, id!opción!opción)
  * Entrega: entrega=domicilio|recoger. Valor y tope en tienda.json "domicilio": {"valor":12000,"gratis_desde":50000}.
  *   Desde el tope, domicilio gratis en Bogotá; por debajo, domicilio suma el valor y recoger es $0.
  */
@@ -29,7 +29,7 @@ var CONFIG = {
   HOJA: 'Pagos Wompi',
   AVISAR_A: [],
   MAX_UNIDADES: 50,
-  VERSION: '2026-12-27'
+  VERSION: '2026-12-27-2'
 };
 var ENCABEZADOS = ['Fecha', 'Referencia', 'Estado', 'Cliente', 'Celular', 'Correo', 'Ciudad', 'Dirección',
   'Productos', 'Subtotal', 'Envío', 'Total', 'ID transacción Wompi', 'Medio de pago', 'Actualizado'];
@@ -51,11 +51,16 @@ function doGet(e) {
     (tienda.kits || []).forEach(function (x) { porId[x.id] = x; });
     var lineas = [], subtotal = 0, piezas = {};
     String(p.items).split(',').slice(0, 40).forEach(function (par) {
-      var a = par.split(':'), n = parseInt(a[1], 10), ids = String(a[0]).split('.'), k = porId[ids[0]], precio, nombre;
+      var a = par.split(':'), n = parseInt(a[1], 10), op = String(a[0]).split('!'), ids = op[0].split('.'), k = porId[ids[0]], precio, nombre;
       if (!k || k.falta || !(n >= 1 && n <= CONFIG.MAX_UNIDADES)) { throw new Error('Producto inválido: ' + par); }
       if (ids.length === 1) {
-        if (typeof k.precio !== 'number' || !k.wompi_link) { throw new Error('Producto sin precio: ' + par); }
+        if (typeof k.precio !== 'number') { throw new Error('Producto sin precio: ' + par); }
         precio = k.precio; nombre = (k.unidad && k.unidad[0]) || k.nombre;
+        if (k.elige) {
+          var elegidos = op.slice(1).map(function (j) { return k.elige.de[parseInt(j, 10)]; }).filter(Boolean);
+          if (elegidos.length !== k.elige.n) { throw new Error('Falta elegir en ' + nombre); }
+          nombre += ' (' + elegidos.join(' y ') + ')';
+        }
       } else {
         var c = (k.contenido || [])[parseInt(ids[1], 10)];
         if (!c || typeof c.p !== 'number') { throw new Error('Producto sin precio: ' + par); }
