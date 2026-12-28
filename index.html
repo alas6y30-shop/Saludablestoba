@@ -608,7 +608,7 @@ function start(C){
   A.querySelectorAll('[data-pz]').forEach(c=>{const i=+c.dataset.pz,v=tamano(k,i),en=j=>cart.some(x=>x.k==k.id&&x.i==j);c.checked=en(i)||(v>=0&&en(v));
    if(v>=0){const l=c.closest('label');if(c.checked)l._tz=en(i)?i:v;const z=l._tz??i;l.querySelectorAll('[data-tz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tz==z));l.querySelector('em').textContent=cop(k.contenido[z].p)}});
   const lleno=d.dist>=tot,pc=pctKit(k),sig=k.descuento.tramos.find(x=>x[0]>d.n&&x[0]-d.n<tot-d.dist),nivel=lleno?99:k.descuento.tramos.filter(x=>x[0]<=d.n).length;
-  const falta=lleno?'Lleva todos los productos del kit.':sig?`Agregue ${sig[0]-d.n} más y gana ${sig[1]} % de descuento.`:cart.some(x=>x.k==k.id&&k.contenido[x.i].de!=null&&!k.contenido[x.i].cubre)?`Con los aceites de 20 ml, lleva el kit completo por ${cop(k.descuento.completo)}.`:`Agregue ${tot-d.dist==1?'el producto que falta':`los ${tot-d.dist} que faltan`} y lleva el kit completo por ${cop(k.descuento.completo)}.`;
+  const falta=lleno?'Lleva todos los productos del kit.':sig?`Agregue ${sig[0]-d.n} más y gana ${sig[1]} % de descuento.`:cart.some(x=>x.k==k.id&&k.contenido[x.i].de!=null&&!k.contenido[x.i].cubre)?`Con los aceites de 200 ml, lleva el kit completo por ${cop(k.descuento.completo)}.`:`Agregue ${tot-d.dist==1?'el producto que falta':`los ${tot-d.dist} que faltan`} y lleva el kit completo por ${cop(k.descuento.completo)}.`;
   const T=k.descuento.tramos,gano=lleno?pc:nivel?T[nivel-1][1]:0;
   A.querySelector('.bar i').style.width=Math.min(100,d.n/T.at(-1)[0]*100)+'%';
   A.querySelectorAll('.bar span').forEach(e=>e.classList.toggle('on',d.n>=+e.dataset.n));
