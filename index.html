@@ -147,7 +147,7 @@ section{padding:84px 0}
 .incl li.noimg{display:flex;gap:10px;align-items:baseline}.incl li.noimg:before{content:"";flex:0 0 7px;height:7px;border-radius:50%;background:var(--g,#24594c);transform:translateY(-2px)}
 .cards.two{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center}
 .ok{display:flex;gap:8px;align-items:center;font-size:14px;color:#3d4842;margin:6px 0 0}
-.ok svg{width:16px;height:16px;flex:none}
+.ok.avs{color:var(--g);font-weight:700;font-size:15px}.ok svg{width:16px;height:16px;flex:none}
 .note{font-size:14px;color:var(--mut);margin:14px 0 0}
 /* product cards with hover swap */
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px}
@@ -529,6 +529,11 @@ function start(C){
  $('waGift').href=wa('Hola Tobá, quiero hacer un pedido especial.');
  $('waFoot').href=$('wa').href;$('waTop').href=$('wa').href; if(WA)$('waNum').textContent='+'+WA;
  for(const a of [$('wa'),$('waGift'),$('waFoot'),$('waTop')])a.addEventListener('click',()=>{ev('toba-whatsapp','WhatsApp');eng()});
+ // Aviso con hora límite ("aviso" en tienda.json): sale en los kits que nombra y desaparece solo al llegar esa hora.
+ const AV=C.aviso||{},avOn=id=>Date.now()<Date.parse(AV.hasta)&&AV.kits.includes(id);
+ const avHTML=k=>avOn(k.id)?`<p class="ok avs">${check}${esc(AV.t)}</p>`:'';
+ const avFin=()=>{if(!(Date.now()<Date.parse(AV.hasta)))document.querySelectorAll('.avs').forEach(e=>e.remove())};
+ if(AV.hasta){setTimeout(avFin,Math.min(2e9,Math.max(0,Date.parse(AV.hasta)-Date.now()+500)));document.addEventListener('visibilitychange',avFin)}
  const kitHTML=k=>`
  <article class="kit fade" id="kit-${esc(k.id)}">
   <div class="gal">
@@ -538,6 +543,7 @@ function start(C){
   <div class="info">
    <h3>${esc(k.nombre)}</h3>
    <p class="price${k.precio||k.precio_texto?'':' soon'}">${k.precio?cop(k.precio):(k.precio_texto?esc(k.precio_texto):'Precio disponible muy pronto')}</p>
+   ${avHTML(k)}
    <p class="ok">${check}Pago seguro con tarjeta, PSE o Nequi</p>
    <p class="ok">${check}${esc(k.medidas)}</p>${(k.entrega||C.entrega)?`<p class="ok">${check}${esc(k.entrega||C.entrega)}</p>`:''}${OBS?`<p class="ok">${check}De obsequio con su compra: ${obsMin}.</p>`:''}
    ${k.wompi_link&&k.precio&&k.unidad?`<div class="qty" data-q="${esc(k.id)}"><span class="ql">Cantidad</span><div class="qc"><button type="button" data-d="-1" aria-label="Quitar una">−</button><output id="q-${esc(k.id)}" aria-live="polite">1</output><button type="button" data-d="1" aria-label="Agregar una">+</button></div><span class="qt" id="qt-${esc(k.id)}">Total ${cop(k.precio)}</span></div>`:''}
@@ -564,7 +570,7 @@ function start(C){
  const cuenta=(b,p,v)=>v?`<span class="cu"><span>Precio sin descuento</span><s>${cop(b)}</s></span><span class="cu ds"><span>Descuento ${p} %</span><b>−${cop(v)}</b></span><span class="cu pa"><span>Usted paga</span><b>${cop(b-v)}</b></span>`:`<span class="cu pa"><span>Usted paga</span><b>${cop(b)}</b></span>`;
  const sumaKit=k=>k.contenido.reduce((s,c)=>s+(c.extra?0:c.p),0),pctKit=k=>Math.round((1-k.descuento.completo/sumaKit(k))*100);
  const armaHTML=k=>`<article class="arma" id="kit-${esc(k.id)}" data-arma="${esc(k.id)}">
-  <h3>${esc(k.nombre)}</h3><p class="lema">${esc(k.lema)}</p>${k.entrega?`<p class="ok">${check}${esc(k.entrega)}</p>`:''}${k.falta?`<p class="fal">Borrador, sin publicar. Falta: ${esc(k.falta.join(', '))}</p>`:''}
+  <h3>${esc(k.nombre)}</h3><p class="lema">${esc(k.lema)}</p>${avHTML(k)}${k.entrega?`<p class="ok">${check}${esc(k.entrega)}</p>`:''}${k.falta?`<p class="fal">Borrador, sin publicar. Falta: ${esc(k.falta.join(', '))}</p>`:''}
   <div class="ag"><div class="al">${[0,1].map(x=>(x&&k.contenido.some(c=>aparte(k,c)&&c.de==null)?'<p class="small">Para sumarle a su kit</p>':'')+orden(k).map(([c,i])=>aparte(k,c)==!!x?`<label><input type="checkbox" data-pz="${i}"><span>${c.img?`<img src="${esc(c.img)}" alt="" width="640" height="800" loading="lazy">`:''}<b>${esc(c.n||c.t)}</b>${c.d?`<small>${esc(c.d)}</small>`:''}${efecto(c.e)}${c.extra&&!aparte(k,c)?'<small class="su">Se suma aparte del kit completo</small>':''}${tamano(k,i)>=0?`<span class="tz" role="group" aria-label="Tamaño de ${esc(c.n||c.t)}">${[[i,'Grande'],[tamano(k,i),'Pequeño']].map(([j,t],n)=>`<button type="button" data-tz="${j}" aria-pressed="${n==0}">${esc(k.contenido[j].tam||t)} ${cop(k.contenido[j].p)}</button>`).join('')}</span>`:''}</span><em>${cop(c.p)}</em></label>`:'').join('')).join('')}</div>
   <div class="ar"><p class="inv"></p><div class="bar" aria-hidden="true"><i></i>${k.descuento.tramos.map(([n,p])=>`<span data-n="${n}" style="left:${n/k.descuento.tramos.at(-1)[0]*100}%"><b>${p} %</b><small>${n}<br>productos</small></span>`).join('')}</div><p class="kc"><b>Kit completo: ${k.contenido.filter(c=>!c.extra).length} productos</b>${cuenta(sumaKit(k),pctKit(k),sumaKit(k)-k.descuento.completo)}</p>${OBS?`<p class="ob"><b>De obsequio con su compra:</b> ${obsMin}.<small>${esc(OBS.d)}</small></p>`:''}
   <div class="as" aria-live="polite"></div>
@@ -628,7 +634,7 @@ function start(C){
   A._niv=nivel;
   A.querySelector('[data-todo]').hidden=lleno});
  const envio=()=>entrega=='recoger'||typeof DOM.valor!='number'?0:(sub()>=DOM.gratis_desde?0:DOM.valor);
- const delivNote=()=>entrega=='recoger'?'Recoger en '+(DOM.direccion_recoger||'nuestro punto')+(DOM.horario_recoger?', '+DOM.horario_recoger:'')+'. Le avisamos por WhatsApp cuando esté listo.':(envio()?'Domicilio en Bogotá: '+cop(envio())+'. Gratis en pedidos desde '+cop(DOM.gratis_desde)+'.':'Domicilio gratis en Bogotá.')+(window.TOBA_24?' Pedidos hasta el jueves 24, 3 pm: se entregan ese mismo día.':'');
+ const delivNote=()=>entrega=='recoger'?'Recoger en '+(DOM.direccion_recoger||'nuestro punto')+(DOM.horario_recoger?', '+DOM.horario_recoger:'')+'. Le avisamos por WhatsApp cuando esté listo.':(envio()?'Domicilio en Bogotá: '+cop(envio())+'. Gratis en pedidos desde '+cop(DOM.gratis_desde)+'.':'Domicilio gratis en Bogotá.')+(window.TOBA_24?' Pedidos hasta el jueves 24, 3 pm: se entregan ese mismo día.':'')+(entrega!='recoger'&&cart.some(x=>avOn(x.k))?' '+AV.carrito:'');
  const waMsg=()=>'Hola Tobá, quiero hacer este pedido:\n'+cart.map(x=>{const f=itemInfo(x);return '• '+x.q+' × '+f.n+' · '+cop(f.p*x.q)+(f.k.id=='bordados'?' (le escribo el nombre para bordar)':'')}).join('\n')+(OBS?'\n• Obsequio: '+OBS.t:'')+(desc()?'\n• Descuento del kit'+pctDesc()+' · −'+cop(desc()):'')+(envio()?'\n• Domicilio · '+cop(envio()):'')+'\nTotal: '+cop(total())+'\n'+delivNote();
 const entSel=()=>typeof DOM.valor=='number'?`<div class="ent" role="radiogroup" aria-label="Entrega"><label><input type="radio" name="ent" value="domicilio"${entrega=='domicilio'?' checked':''}><span>Domicilio en Bogotá</span><b>${sub()>=DOM.gratis_desde?'Gratis':cop(DOM.valor)}</b></label>${DOM.recoger?`<label><input type="radio" name="ent" value="recoger"${entrega=='recoger'?' checked':''}><span>Recoger en ${esc(DOM.direccion_recoger||'nuestro punto')}</span><b>$0</b></label>`:''}</div>`:'';
  const pctDesc=()=>{const k=C.kits.find(k=>k.descuento&&kitDesc(k).valor);if(!k)return '';const n=kitDesc(k).n;return ` (${k.descuento.tramos.filter(t=>t[0]<=n).at(-1)[1]} %)`};
