@@ -24,8 +24,8 @@
 <script data-goatcounter="https://celularsincuento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Outfit:wght@300;400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/portada-ano-nuevo.webp" media="(min-width:761px)">
-<link rel="preload" as="image" href="img/portada-ano-nuevo-m.webp" media="(max-width:760px)">
+<link rel="preload" as="image" href="img/portada-kit-pausa.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/portada-kit-pausa-m.webp" media="(max-width:760px)">
 <style>
 :root{--g:#24594c;--g2:#1d4a3f;--lg:#4c9a3c;--red:#a8283c;--ink:#1a1f1c;--mut:#66756d;--paper:#f7f5f1;--line:#e6e3dc;--h:Montserrat,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -251,15 +251,15 @@ footer .brand .wm{fill:#fff}
 
 <header class="hero">
  <div class="hpic on">
- <picture><img src="img/portada-ano-nuevo.webp" width="2400" height="1260" alt="Productos del Kit de iniciación del año: sales marinas, Shampoo rojo, aceites de lavanda y almendra, bomba de baño, pinda ayurvédica e infusiones frutales"><span class="cr">Algunos productos del kit</span></picture>
+ <picture><img src="img/portada-kit-pausa.webp" width="2400" height="1260" alt="Piezas del Kit Pausa Tobá: aceites de lavanda y rosa mosqueta, estropajo ecológico e infusión frutal"><span class="cr">Algunas piezas del kit</span></picture>
  <aside class="cam" aria-label="Campaña de inicio de año"><div class="cin">
   <p class="ct">Inicie el año <br>con el cuerpo <br>y la mente listos <br><em>para lo mejor</em></p>
-  <a class="cfoto" href="#kit-inicio-ano"><img src="img/portada-ano-nuevo-m.webp" width="1200" height="630" alt="Productos del Kit de iniciación del año: sales marinas, Shampoo rojo, aceites de lavanda y almendra, bomba de baño, pinda ayurvédica e infusiones frutales"><span class="cr">Algunos productos del kit</span></a>
-  <p class="ck">Kit de iniciación del año</p>
-  <div class="cp"><p class="cv">$179.900</p><p class="cx"><s>$211.600</s><br>15 % ya descontado</p></div>
-  <p class="ci">Completo, con 15 productos, o ármelo a su gusto.</p>
-  <p class="cd" id="camd">Domicilio gratis en Bogotá</p>
-  <a class="cb" href="#kit-inicio-ano">Armar mi kit</a>
+  <a class="cfoto" href="#kit-pausa"><img src="img/portada-kit-pausa-m.webp" width="1200" height="630" alt="Piezas del Kit Pausa Tobá: aceites de lavanda y rosa mosqueta, estropajo ecológico e infusión frutal"><span class="cr">Algunas piezas del kit</span></a>
+  <p class="ck">Kit Pausa Tobá</p>
+  <div class="cp"><p class="cv">$69.900</p><p class="cx">Domicilio gratis<br>en Bogotá</p></div>
+  <p class="ci">2 aceites a su elección, bomba exfoliante, estropajo, bomba para pies y 3 infusiones frutales.</p>
+  <p class="cd" id="camd" hidden></p>
+  <a class="cb" href="#kit-pausa">Elegir mis aceites</a>
  </div></aside>
  </div>
  <div class="w"><div class="box">
@@ -427,7 +427,7 @@ function start(C){
  const AV=C.aviso||{},avOn=id=>Date.now()<Date.parse(AV.hasta)&&AV.kits.includes(id);
  const avHTML=k=>avOn(k.id)?`<p class="ok avs">${check}${esc(AV.t)}</p>`:'';
  // El mismo aviso reemplaza, mientras dura, la franja de arriba y la línea de entrega de la portada.
- const avPon=[];if(Date.now()<Date.parse(AV.hasta))for(const i of ['ann','camd']){const e=$(i),o=e.innerHTML;e.textContent=i=='ann'?AV.carrito:AV.t;avPon.push(()=>{e.innerHTML=o})}
+ const avPon=[];if(Date.now()<Date.parse(AV.hasta))for(const i of ['ann','camd']){const e=$(i),o=e.innerHTML,h=e.hidden;e.textContent=i=='ann'?AV.carrito:AV.t;e.hidden=false;avPon.push(()=>{e.innerHTML=o;e.hidden=h})}
  const avFin=()=>{if(!(Date.now()<Date.parse(AV.hasta))){document.querySelectorAll('.avs').forEach(e=>e.remove());avPon.forEach(f=>f())}};
  if(AV.hasta){setTimeout(avFin,Math.min(2e9,Math.max(0,Date.parse(AV.hasta)-Date.now()+500)));document.addEventListener('visibilitychange',avFin)}
  const kitHTML=k=>`
