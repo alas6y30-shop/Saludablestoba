@@ -267,7 +267,7 @@
   {"id": "compresa-semillas", "seccion": "compresas", "nombre": "Compresa de semillas", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []},
   {"id": "compresa-peluche", "seccion": "compresas", "nombre": "Compresa de peluche", "falta": ["precio", "foto"], "precio": null, "wompi_link": "", "imagenes": [], "contenido": []}
  ],
- "entrega": "Domicilio incluido en Bogotá en este kit. Seguimos recibiendo pedidos de Navidad: después del pago le agendamos la entrega por WhatsApp.",
+ "entrega": "Domicilio incluido en Bogotá en este kit. Después del pago le agendamos la entrega por WhatsApp.",
  "obsequio": {"t": "Dos hojas para escribir lo que ya se fue y lo que vendrá", "d": "En «Lo que ya se fue», escriba lo que agradece y despide del 2026. En «Lo que vendrá», lo que quiere recibir en el 2027. Guarde esta última en un lugar especial y léala el próximo diciembre.", "e": "El 2026 cerrado con gratitud y el 2027 con un deseo escrito."},
  "aviso": {"hasta": "2026-12-29T18:00:00-05:00", "kits": ["inicio-ano", "pausa"], "t": "Pida hoy hasta las 6 p. m. y recíbalo mañana, miércoles 30, en Bogotá.", "carrito": "Kits pedidos hoy hasta las 6 p. m.: entrega mañana, miércoles 30, en Bogotá."},
  "wompi_descuento": true,
